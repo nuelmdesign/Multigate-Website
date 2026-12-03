@@ -52,5 +52,15 @@ Decision: use what is in the build (every row above resolved as build wins). The
 | Licences / Country panel / Nigeria selected | `egarqYKdy50DNE4hVitrev` | `108:123` | The detail panel as built: index, close, dot silhouette with crosshair and ruler, country, licence rows, previous and next |
 | Assets / Flags used by the globe labels | `egarqYKdy50DNE4hVitrev` | `109:123` | Source flags (flag-icons set) used in the labels |
 
-Not represented in Figma: motion (reveals, pinned sideways scroll, live swaying objects, globe drag and fly-to), the other six country panels (same layout as Nigeria), the phone layouts and the tablet layout.
+Phone layouts (390 wide, added the same day, drawn from the built phone pages):
+
+| Figma frame | File | Node | Notes |
+|---|---|---|---|
+| About / Phone 390 (matches build, Dec 2026) | `5U0OoBowY9jEki6Cvx6ci6` | `4348:100` | Whole page: nav, hero, story, Vision and Mission, core values (first card shown), Executive Team, Board, perks, footer |
+| Licences / Phone 390 (matches build, Dec 2026) | `egarqYKdy50DNE4hVitrev` | `111:123` | Hero, globe at rest, country chips, certifications, footer |
+| Licences / Phone 390, Nigeria selected (matches build, Dec 2026) | `egarqYKdy50DNE4hVitrev` | `111:338` | Globe zoomed on Nigeria, selected chip, detail card |
+
+How these frames are made: shapes, rules and text are editable layers (one text layer per line, with the right font, weight and tracking); they are positioned absolutely, not auto-layout. Photos, illustrations, the globe and the country silhouette are placed as images exported from the build. They are a faithful reference for developers, not a component library.
+
+Not represented in Figma: motion (reveals, pinned sideways scroll, live swaying objects, globe drag and fly-to), the other six country panels (same layout as Nigeria), the open phone menu sheet, the other four core-value cards on the phone carousel, and the tablet layout.
 Ethiopia: not added, because the build and the compliance table have no Ethiopia licence.
