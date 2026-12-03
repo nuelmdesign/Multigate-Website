@@ -1,0 +1,42 @@
+# Design vs build audit: About and Licences
+
+Compared on 3 December 2026.
+
+- About: Figma file `5U0OoBowY9jEki6Cvx6ci6`, frame **About Us** (`3846:2702`) against `about.html`.
+- Licences: Figma file `egarqYKdy50DNE4hVitrev`, frame **Licensing and Registration** (`60:430`) against `licences.html`.
+
+"Rec" is a suggested winner. The decision is the design lead's. D = design wins (change the build), B = build wins (update Figma), ? = needs a decision or information.
+
+## About
+
+| # | Item | Figma | Build | Rec |
+|---|------|-------|-------|-----|
+| A1 | Nav over the hero | White bar on the navy hero, five items including Resources | Transparent over the hero, white logo and links, ghost Sign In and white Book a Review; Resources sits inside Company; About us is linked | B |
+| A2 | Mission and Vision order | Mission, then Vision | Vision, then Mission (EN comment) | B |
+| A3 | Team structure | "Our Team. The people behind Multigate.", four leads, 16 staff names | "Our Executive Team" and "Our Board of Directors", each with a body line, photo cards and full-width hairlines; no staff list; no overall title | B |
+| A4 | Board of Directors | Not designed | Four cards. Aisha Babangida, Dayo Okusami and Nwabueze Amiaka use a grey placeholder. Eghosa is "Founder & CEO" here and "Founder & Group CEO" in the committee | ? |
+| A5 | Group body lines | Not in Figma | "The people who lead Multigate day to day, across operations, risk, compliance and legal." and "The directors who guide our strategy and hold the business to account." (written by Claude, unapproved) | ? |
+| A6 | Core values section | Static illustrations in five cards | Live swaying 3D wireframes, pinned section that scrolls sideways, clickable dots, objects drift against the cards | B |
+| A7 | Perks | Six perks | Same six, same copy | none |
+| A8 | Phone layout | Not designed | Built for under 768px | B |
+| A9 | Tablet layout (768 to 1199px) | Not designed | Not built (scaled desktop) | ? |
+
+## Licences
+
+| # | Item | Figma | Build | Rec |
+|---|------|-------|-------|-----|
+| L1 | Hero button | "See open roles" | "Book a Review" | ? |
+| L2 | How licences are shown | Grid of cards under "Our Regulatory Licenses & Approvals" | Interactive globe; click a country for a detail panel; heading removed | B |
+| L3 | Ethiopia | Card: "Ethiopia : Approved FX & B2B Remittance service provider" | Not in the build and not in the licence table supplied (seven countries) | ? |
+| L4 | Licence wording | e.g. "Nigerian International Money Transfer Operator (IMTO)", "Kenya: Approved FX&B2B Remittance Service Provider", "Mozambique: Local Revenue Account Approved", "End of Remittances to Banks, Mobile Wallets and OTC Cash Pick-ups" | Wording from the compliance table, split into Licence or No-objection approval, with Regulator and Held by | ? |
+| L5 | Spelling | "License" | "Licence" (British, as the rest of the site) | B |
+| L6 | Hero line "seven markets" | Says seven | Says seven (becomes eight if Ethiopia is added) | ? |
+| L7 | Certifications | Six cards: NDPR, PCI DSS, ISO 22301, ISO-IEC 20000, ISO-IEC 27001, Swift | Same six, same copy and logos | none |
+| L8 | Globe and detail panel | Not designed | Built (desktop, tablet, phone) | B |
+
+## Site-wide
+
+| # | Item | Figma | Build | Rec |
+|---|------|-------|-------|-----|
+| S1 | Footer Trust links | Licences, Certifications, Swift | Licences links to the page; the other two go nowhere yet | ? |
+| S2 | Motion, sound switch, booking dialog | Not shown | Built | B (document in Figma notes) |
