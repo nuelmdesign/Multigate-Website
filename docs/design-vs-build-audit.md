@@ -40,3 +40,17 @@ Compared on 3 December 2026.
 |---|------|-------|-------|-----|
 | S1 | Footer Trust links | Licences, Certifications, Swift | Licences links to the page; the other two go nowhere yet | ? |
 | S2 | Motion, sound switch, booking dialog | Not shown | Built | B (document in Figma notes) |
+
+## Figma updated to match the build (3 December 2026)
+
+Decision: use what is in the build (every row above resolved as build wins). The original frames were left untouched; the changes were made on copies placed to the right of each original, so nothing is lost and the two can be compared.
+
+| Figma frame | File | Node | What changed |
+|---|---|---|---|
+| About Us (matches build, Dec 2026) | `5U0OoBowY9jEki6Cvx6ci6` | `4339:78` | Transparent hero nav with ghost Sign In and white Book a Review; Resources folded into Company; Vision above Mission; team rebuilt as Our Executive Team and Our Board of Directors with body lines, placeholder portraits, hairlines; staff list removed; sections below moved up |
+| Licensing and Registration (matches build, Dec 2026) | `egarqYKdy50DNE4hVitrev` | `103:123` | Same hero nav; hero button now Book a Review; card grid replaced by the globe section (sphere, land dots, licensed countries, pins, labels, legend, hint); certifications and footer follow |
+| Licences / Country panel / Nigeria selected | `egarqYKdy50DNE4hVitrev` | `108:123` | The detail panel as built: index, close, dot silhouette with crosshair and ruler, country, licence rows, previous and next |
+| Assets / Flags used by the globe labels | `egarqYKdy50DNE4hVitrev` | `109:123` | Source flags (flag-icons set) used in the labels |
+
+Not represented in Figma: motion (reveals, pinned sideways scroll, live swaying objects, globe drag and fly-to), the other six country panels (same layout as Nigeria), the phone layouts and the tablet layout.
+Ethiopia: not added, because the build and the compliance table have no Ethiopia licence.
