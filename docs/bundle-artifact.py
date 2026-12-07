@@ -27,5 +27,5 @@ def build(page, out):
     left = len(re.findall(r'assets/(?!fonts)', h))
     open(out, 'w').write(h)
     print(out, len(h) // 1024, 'KB; leftover asset refs:', left)
-for page, name in (('index.html', 'index.html'), ('about.html', 'about.html'), ('licences.html', 'licences.html')):
+for page, name in (('index.html', 'index.html'), ('about.html', 'about.html'), ('licences.html', 'licences.html'), ('blog.html', 'blog.html')):
     build(page, OUT + name)
