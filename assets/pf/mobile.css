@@ -170,3 +170,8 @@
   #pm-news .pm-pill.sm { margin: 0 20px 34px; }
 }
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) { .pm-hg { animation: none; transform: translateX(-50%); } .pm-ht h1, .pm-ht p, .pm-ht .pm-pill { animation: none; } .pm-rv { opacity: 1; transform: none; transition: none; } }
+
+@media (max-width: 767px) {
+  .pm-logo img.pm-wm { width: auto; height: 19px; }
+  .pm-flogo img.pm-wm { width: auto; height: 24px; filter: none; }
+}

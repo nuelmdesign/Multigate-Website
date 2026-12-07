@@ -155,7 +155,7 @@
     box.className += ' pf2';
     box.innerHTML =
       '<div class="pf2-top">' +
-        '<div class="pf2-logo"><img src="assets/pf/header-77157.svg" alt=""><span>Multigate</span></div>' +
+        '<div class="pf2-logo"><img class="pf-wm" src="assets/pf/logo-white.png" alt="Multigate"></div>' +
         '<p class="pf2-tag">The trusted network powering African treasury and trade.</p>' +
         '<div class="pf-fc pf2-c" style="left:640px">' + grp('Platform', ['Multigate system', 'Payables Financing', 'For banks']) + grp('Trust', ['Licences', 'Certifications', 'Swift']) + '</div>' +
         '<div class="pf-fc pf2-c" style="left:865px">' + grp('Network', ['Coverage', 'Financiers', 'For payment companies and platforms', 'Developers']) + grp('Company', ['About', 'Leadership', 'Insights', 'Careers']) + '</div>' +
