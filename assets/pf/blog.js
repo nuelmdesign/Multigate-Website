@@ -275,7 +275,7 @@
       { l: 'Institutions', i: [['Financiers', 'Fund supplier invoices that large buyers have already approved', 'coin'], ['Banks', 'Give corporate clients ERP connectivity and ISO 20022 messaging, ready-made', 'bank'], ['Financial Institutions', 'Collect, pay out and convert in African currencies through one API', 'users']] }] },
     { name: 'Company', feat: { img: 'assets/pf/scrollh-800c1.svg', t: 'Building the network', c: 'Reflections from our team on Africa’s treasury and trade network.' }, secs: [
       { l: 'Company', i: [['About us', 'Who we are and why we built Multigate', 'users', 'about.html'], ['Leadership', 'The people building the network', 'users'], ['Careers', 'Join the team', 'brief']] },
-      { l: 'Resources', i: [['Insights', 'News, analysis and expert views', 'doc', 'blog.html'], ['Trust Centre', 'Licences, certifications and security', 'shield', 'licences.html']] }] }
+      { l: 'Resources', i: [['News and Insights', 'News, analysis and expert views', 'doc', 'blog.html'], ['Trust Centre', 'Licences, certifications and security', 'shield', 'licences.html']] }] }
   ];
   window.PF_MENUS = MENUS;
   function megaMenu() {
@@ -367,6 +367,7 @@
     gridFit();
   }
   tabs.forEach(function (t) { t.addEventListener('click', function () { setFilter(t.getAttribute('data-f')); }); });
+  (function () { var h = (location.hash || '').slice(1).toLowerCase(); tabs.forEach(function (t) { if (h && t.getAttribute('data-f').toLowerCase() === h) setFilter(t.getAttribute('data-f')); }); })();
   more.addEventListener('click', function () {
     more.classList.add('done'); more.disabled = true; more.firstElementChild.textContent = 'You are up to date';
   });

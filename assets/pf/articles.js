@@ -7,7 +7,7 @@
   var EJIKE = { n: 'Ejike Ngene', r: 'Chief Operating Officer', img: 'assets/pf/blog/avatar.png' };
 
   var A = [
-    { slug: 'why-african-treasury-needs-a-system-that-thinks', cat: 'Finance', read: 6, au: EJIKE, card: 'hero',
+    { slug: 'why-african-treasury-needs-a-system-that-thinks', cat: 'Insights', read: 6, au: EJIKE, card: 'hero',
       title: 'Why African treasury needs a system that thinks', graphic: 'Intelligent Treasury Management Systems.',
       dek: 'Treasury teams across the continent run on spreadsheets, bank portals and goodwill. A system that can reason across all of it changes what the team is able to do.',
       body: [
@@ -30,7 +30,7 @@
         ['p', 'As more settlement moves to real time, the gap between teams that can see and act instantly and teams that cannot will widen. Treasury stops being a back-office function that reports on the past and becomes a front-line capability that shapes growth. The companies that get there first will do it by trusting a system with the routine, and keeping their people for the judgement calls.'],
       ] },
 
-    { slug: 'reflections-on-building-africas-treasury-and-trade-network', cat: 'Finance', read: 5, au: TEAM, card: 'c1',
+    { slug: 'reflections-on-building-africas-treasury-and-trade-network', cat: 'Insights', read: 5, au: TEAM, card: 'c1',
       title: 'Reflections on Building Africa’s Treasury and Trade Network', graphic: 'Building the network, one corridor at a time.',
       dek: 'Building treasury and trade infrastructure in Africa has shown us the complexity, the responsibility, and the immense opportunity firsthand.',
       body: [
@@ -71,7 +71,7 @@
           'Start with a small, well-controlled flow and expand as confidence grows.']],
       ] },
 
-    { slug: 'how-cfos-can-lead-in-economically-turbulent-times', cat: 'Finance', read: 5, au: TEAM, card: 'c3',
+    { slug: 'how-cfos-can-lead-in-economically-turbulent-times', cat: 'Insights', read: 5, au: TEAM, card: 'c3',
       title: 'How CFOs Can Lead in Economically Turbulent Times', graphic: 'Leading finance through volatility.',
       dek: 'Trade and supply chain disruptions, currency volatility, and regulatory changes require adaptability and vigilant financial oversight.',
       body: [
@@ -90,7 +90,7 @@
         ['p', 'None of this requires predicting the next shock. It requires visibility, options and a team that knows what it will do. That is what vigilant oversight looks like in practice.'],
       ] },
 
-    { slug: 'multigate-obtains-regulatory-approval-for-remittances-to-kenya', cat: 'Finance', read: 4, au: TEAM, card: 'c4',
+    { slug: 'multigate-obtains-regulatory-approval-for-remittances-to-kenya', cat: 'Company', read: 4, au: TEAM, card: 'c4',
       title: 'Multigate Obtains Regulatory Approval for Remittances to Kenya', graphic: 'Cleared for remittances to Kenya.',
       dek: 'A new licence lets Multigate move money to Kenya directly, for businesses and the people they pay.',
       body: [
@@ -128,7 +128,7 @@
         ['p', 'We build in this market and believe the ideas coming out of it will matter well beyond it. If you are working on the same problems, whether as a bank, a fintech, a regulator or a corporate, we would like to hear from you.'],
       ] },
 
-    { slug: 'multigate-qualifies-as-licensed-swift-business-application-provider', cat: 'Finance', read: 4, au: TEAM, card: 'c6',
+    { slug: 'multigate-qualifies-as-licensed-swift-business-application-provider', cat: 'Company', read: 4, au: TEAM, card: 'c6',
       title: 'Multigate Qualifies as Licensed Swift Business Application Provider', graphic: 'Licensed to connect to Swift.',
       dek: 'Qualifying as a licensed Swift business application provider means closer integration with the network banks already trust.',
       body: [
@@ -145,10 +145,91 @@
         ['q', 'Banks do not adopt software on enthusiasm. They adopt it on evidence, and standards are how that evidence is shared.'],
         ['h', 'What comes next'],
         ['p', 'We will continue to align our product with the standards our banking partners use, and to expand the ways customers can connect. If your institution would like to discuss integrating with Multigate over Swift, our team would be glad to help.'],
+      ] },
+
+    { slug: 'named-virtual-accounts-give-every-customer-their-own-account', cat: 'Product', read: 4, au: TEAM, card: 'c7',
+      title: 'Named Virtual Accounts: Give Every Customer Their Own Account', graphic: 'Every customer, their own account.',
+      dek: 'Named virtual accounts give each of your customers account details of their own, under your brand, with a separate balance and transaction history.',
+      body: [
+        ['p', 'Most businesses that collect money across African markets end up with the same problem: dozens of customers paying into one account, and a finance team left to work out who paid what. Named virtual accounts are built to remove that problem at the source.'],
+        ['h', 'What they are'],
+        ['p', 'A named virtual account is a set of account details issued to one customer, one platform user or one entity. Payments sent to those details are credited to that account alone, with its own balance and its own transaction history, while the funds stay connected to your underlying banking.'],
+        ['p', 'Because each account carries your customer’s name, the people paying into it see something they recognise and trust.'],
+        ['h', 'Why it matters'],
+        ['ul', [
+          '**Reconciliation without the detective work.** Every incoming payment arrives already matched to the customer it belongs to.',
+          '**A better experience for your customers.** They get dedicated account details under your brand, not a shared reference number.',
+          '**Clear records.** Each account keeps its own history, which makes statements, audits and disputes far simpler.',
+          '**Control stays with you.** Accounts are issued and managed from the same platform you use to see and move your cash.']],
+        ['h', 'Who it is for'],
+        ['p', 'Named virtual accounts suit any business that collects from many payers: platforms and marketplaces that hold funds for their users, distributors who bill hundreds of retailers, and payment companies that need to offer local account details in several countries without opening a bank account in each one.'],
+        ['q', 'The best reconciliation process is the one you never have to run, because every payment already knows where it belongs.'],
+        ['h', 'How it fits with the rest of Multigate'],
+        ['p', 'Named virtual accounts work alongside cash visibility and payments and FX. Money collected into customer accounts appears in your live cash position, can be converted between currencies, and can be paid onwards to beneficiaries across our markets, all from one screen.'],
+        ['p', 'If you would like to see how named accounts could work for your business, our team can walk you through the set-up for your markets.'],
+      ] },
+
+    { slug: 'payables-financing-get-suppliers-paid-early-and-keep-your-terms', cat: 'Product', read: 5, au: TEAM, card: 'c8',
+      title: 'Payables Financing: Get Suppliers Paid Early and Keep Your Terms', graphic: 'Suppliers paid early. Your terms unchanged.',
+      dek: 'Payables Financing gives eligible suppliers early payment on invoices you have already approved, while your own payment terms stay exactly as they are.',
+      body: [
+        ['p', 'Long payment cycles are a quiet tax on African supply chains. A supplier delivers goods, the invoice is approved, and then they wait weeks or months for money they have already earned. Many borrow at high rates in the meantime just to keep operating.'],
+        ['p', 'Payables Financing is designed to break that trade-off. Buyers keep the payment terms they have negotiated. Suppliers get paid early.'],
+        ['h', 'How it works'],
+        ['ul', [
+          '**You approve an invoice**, as you normally would.',
+          '**The supplier is offered early payment** on that approved invoice, funded by participating banks and lenders.',
+          '**The supplier chooses.** They take the early payment when they need the cash, or wait for the original due date.',
+          '**You pay on the original terms.** Your payment date does not change.']],
+        ['h', 'Why it works for buyers'],
+        ['p', 'Buyers strengthen their supply chain without spending their own balance sheet. Suppliers stay healthier, deliveries are steadier, and relationships improve, all without renegotiating terms or paying earlier than planned.'],
+        ['h', 'Why it works for suppliers'],
+        ['p', 'Because the invoice has already been approved by a creditworthy buyer, the cost of early payment reflects that buyer’s standing rather than the supplier’s own. For many small and mid-sized suppliers, that is a better price than they could reach on their own.'],
+        ['q', 'The invoice is already approved. The only thing left to decide is how long the supplier has to wait for it.'],
+        ['h', 'Funded by a network, not a single lender'],
+        ['p', 'Early payment is provided by participating banks and lenders on the Multigate network. That spreads the funding, keeps pricing competitive and means the programme can grow as more financiers join.'],
+        ['p', 'If you are a corporate buyer interested in offering this to your suppliers, or a financier interested in funding approved invoices, speak to our team.'],
+      ] },
+
+    { slug: 'why-we-joined-multigate', cat: 'People', read: 5, au: TEAM, card: 'c9',
+      title: 'Why We Joined Multigate', graphic: 'Why we joined.',
+      dek: 'Four people from across the team on what drew them to Multigate, and what keeps them here.',
+      body: [
+        ['p', 'Nobody on this team arrived by the same road. Some of us came from banks, some from startups, some from the companies that struggle with these problems every day. Here are four of us, from four different parts of the business, on why we said yes.'],
+        ['h', 'Engineering: “I wanted hard problems that matter”'],
+        ['p', 'I had worked on payments before, and I knew how much of it is plumbing nobody sees. What drew me here was the chance to build that plumbing for markets where it barely exists. Every integration is different, every country has its own rules, and when it works, a business somewhere gets paid on time. That is a hard problem worth solving.'],
+        ['h', 'Treasury operations: “I used to be the customer”'],
+        ['p', 'Before Multigate I ran cash for a company with accounts in five countries. I spent my mornings in bank portals and my evenings in spreadsheets. When I saw what this team was building, I recognised every frustration. Joining felt less like changing jobs and more like finally fixing the thing I had complained about for years.'],
+        ['h', 'Partnerships: “Trust is built one conversation at a time”'],
+        ['p', 'Banks and regulators do not move on slide decks. They move when they believe you will still be there, behaving the same way, in three years. I joined because the company treats that seriously, and because the people here would rather be thorough than fast when it counts.'],
+        ['h', 'Compliance: “Doing it properly is the product”'],
+        ['p', 'In a lot of places, compliance is the team that says no. Here it is part of how we decide what to build and how. Being trusted to shape that, rather than police it afterwards, is why I stayed past my first year.'],
+        ['q', 'We came for different reasons. We stay for the same one: the work is real, and it makes money move for people who needed it to.'],
+        ['h', 'Come and join us'],
+        ['p', 'If any of this sounds like you, we would like to hear from you. We are always interested in people who care about getting the details right.'],
+      ] },
+
+    { slug: 'a-day-in-the-life-of-multigates-treasury-operations-team', cat: 'People', read: 4, au: TEAM, card: 'c10',
+      title: 'A Day in the Life of Multigate’s Treasury Operations Team', graphic: 'A day in the life.',
+      dek: 'From the first balance check to the last payment run, here is what a normal day looks like for the team that keeps money moving.',
+      body: [
+        ['p', 'There is no such thing as a typical day in treasury operations, but there is a rhythm. This is what it looks like from the inside.'],
+        ['h', 'Early morning: check the picture'],
+        ['p', 'The day starts before the first meeting, with the view of cash. Overnight balances across banks and currencies are reviewed, any failed or pending payments are flagged, and the team agrees on what needs attention first. A quiet dashboard is the best start to a day.'],
+        ['h', 'Mid-morning: approvals and exceptions'],
+        ['p', 'Payments move through approval. Most go through cleanly. The ones that do not, a mismatched reference, a beneficiary detail that does not look right, a limit about to be crossed, get the team’s full attention. Catching them early is the whole job.'],
+        ['h', 'Lunchtime: the markets wake up'],
+        ['p', 'Different corridors have different rhythms. While one market is winding down, another is in full swing. Someone is always watching settlement, in whatever time zone the money happens to be in.'],
+        ['q', 'Good operations work is mostly invisible. If we did our jobs well, nobody noticed.'],
+        ['h', 'Afternoon: talking to partners and customers'],
+        ['p', 'Calls with banking partners, questions from customers about a payment status, conversations with product about what the team keeps running into. The best feature ideas we have started as a frustration someone mentioned on a Tuesday afternoon.'],
+        ['h', 'End of day: reconcile and hand over'],
+        ['p', 'Accounts are reconciled, open items are written up, and the handover goes to whoever is covering the next window. Then, for a few minutes, everyone gets to look at a clean screen and go home.'],
+        ['p', 'It is detailed, sometimes stressful and occasionally very satisfying work. If you like being the person who makes sure things arrive, you would fit right in.'],
       ] }
   ];
 
-  var IMG = { c1: 'assets/pf/blog/c1.png', c2: 'assets/pf/blog/c2.png', c3: 'assets/pf/blog/c3.png', c4: 'assets/pf/blog/c4.png', c5: 'assets/pf/blog/c5.png', c6: 'assets/pf/blog/c6.png' };
+  var IMG = { c1: 'assets/pf/blog/c1.png', c2: 'assets/pf/blog/c2.png', c3: 'assets/pf/blog/c3.png', c4: 'assets/pf/blog/c4.png', c5: 'assets/pf/blog/c5.png', c6: 'assets/pf/blog/c6.png', c7: 'assets/pf/blog/c7.png', c8: 'assets/pf/blog/c8.png', c9: 'assets/pf/blog/c9.png', c10: 'assets/pf/blog/c10.png' };
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
   var inl = function (s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); };
   var eb = function (t) { return '<span class="ar-eb"><i></i>' + t + '</span>'; };
@@ -164,9 +245,11 @@
   }
   /* the three "Don't miss these" cards: the next three articles after this one, wrapping round */
   function related(a) {
-    var i = A.indexOf(a), out = [];
-    for (var k = 1; out.length < 3; k++) { var r = A[(i + k) % A.length]; if (r !== a && r.card !== 'hero') out.push(r); }
-    return out;
+    var pool = A.filter(function (r) { return r !== a && r.card !== 'hero'; });
+    var i = A.indexOf(a);
+    var after = function (r) { return (A.indexOf(r) - i + A.length) % A.length; };
+    pool.sort(function (x, y) { return (x.cat === a.cat ? 0 : 1) - (y.cat === a.cat ? 0 : 1) || after(x) - after(y); });
+    return pool.slice(0, 3);
   }
   function cards(a, phone) {
     return related(a).map(function (r) {

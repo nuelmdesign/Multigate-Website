@@ -74,6 +74,7 @@
       be.hidden = n !== 0; bmore.style.display = n ? '' : 'none';
     });
   });
+  (function () { var h = (location.hash || '').slice(1).toLowerCase(); bt.forEach(function (t) { if (h && t.getAttribute('data-f').toLowerCase() === h) t.click(); }); })();
   bmore.addEventListener('click', function () { bmore.disabled = true; bmore.firstChild.textContent = 'You are up to date'; bmore.classList.add('done'); });
 
   /* ---------- footer: closing call to action, collapsible link groups, socials, legal ---------- */
