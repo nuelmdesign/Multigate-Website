@@ -271,3 +271,10 @@ video.pf-vid { position: absolute; object-fit: cover; }
 #pf-nav.dark .pf-navin [class*="rounded-[200px]"]:first-child, #pf-nav.dark .pf-navin [class*="rounded-[200px]"]:first-child * { color: #fff !important; }
 #pf-nav.dark .pf-navin [class*="rounded-[200px]"]:last-child { background: #fff !important; }
 #pf-nav.dark .pf-navin [class*="rounded-[200px]"]:last-child, #pf-nav.dark .pf-navin [class*="rounded-[200px]"]:last-child * { color: #041431 !important; }
+
+/* landing hero: dark version (Figma, Dec 2026) */
+#header { background: #051636 !important; }
+#header [data-name="Linear"] { background: none !important; }
+#header [data-name="Bottom Fade"] { background: none !important; }
+.pf-ht p { color: #fff !important; }
+.pf-ht > div:nth-child(2) p { color: rgba(255,255,255,.82) !important; }

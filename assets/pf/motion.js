@@ -117,6 +117,7 @@
   var globeWrap = heroRoot.children[0], globeImg = globeWrap.firstElementChild;
   var linear = heroRoot.children[2];
   var heroText = linear.children[2], curve = linear.children[3];
+  heroText.classList.add('pf-ht');
   var hHead = heroText.children[0].firstElementChild || heroText.children[0], hSub = heroText.children[1], hBtn = heroText.children[2];
   var glows = [linear.children[0], linear.children[1]];
 
@@ -289,7 +290,7 @@
     if (menuOpen) { nav.classList.remove('hide'); if (Math.abs(sy - menuY) > 40 && window.__pfCloseMenu) window.__pfCloseMenu(); } else if (sy > 160 && dy > 4) nav.classList.add('hide'); else if (dy < -4 || sy <= 160) nav.classList.remove('hide');
     var covering = null;
     ids.forEach(function (id) { var r = sec[id].getBoundingClientRect(); if (r.top <= 40 && r.bottom > 40) covering = id; });
-    nav.classList.toggle('dark', !menuOpen && (covering === 'mission' || covering === 'scrollh' || covering === 'footer'));
+    nav.classList.toggle('dark', !menuOpen && (covering === 'header' || covering === 'mission' || covering === 'scrollh' || covering === 'footer'));
 
     // hero text drifts slightly slower than the page
     heroText.style.translate = '0 ' + (sy * .1 - 44) + 'px';
@@ -659,7 +660,7 @@
       }
       // graticule
       var i, j, pts;
-      for (var lat = -75; lat <= 75; lat += 15) { pts = []; for (j = -180; j <= 180; j += 3) pts.push(j, lat); path(pts, 'rgba(19,98,245,.22)', 1); }
+      for (var lat = -75; lat <= 75; lat += 15) { pts = []; for (j = -180; j <= 180; j += 3) pts.push(j, lat); path(pts, 'rgba(19,98,245,.3)', 1); }
       for (var lon = -180; lon < 180; lon += 4) { pts = []; for (j = -84; j <= 84; j += 6) pts.push(lon, j); path(pts, lon % 20 ? 'rgba(19,98,245,.16)' : 'rgba(19,98,245,.26)', 1); }
       G.oth.forEach(function (r) { path(r, 'rgba(60,120,250,.42)', 1); });
       G.afr.forEach(function (r) { path(r, 'rgba(19,98,245,.78)', 1.7); });
@@ -718,8 +719,7 @@
     var grad = 'linear-gradient(to bottom, rgba(255,255,255,0) 22.222%, #f0f5ff 60.36%)';
     var after = globeWrap.nextSibling;
     var mk = function (css) { var d = document.createElement('div'); d.className = 'pf-bleed'; d.style.cssText = 'position:absolute;pointer-events:none;' + css; heroRoot.insertBefore(d, after); return d; };
-    mk('left:-3000px;width:3000px;bottom:0;height:503px;background:' + grad);
-    mk('left:1440px;width:3000px;bottom:0;height:503px;background:' + grad);
+    mk('left:-3000px;width:7440px;bottom:0;height:503px;background:radial-gradient(ellipse 50% 60% at 50% 100%, rgba(19,98,245,.40), rgba(19,98,245,.14) 45%, rgba(5,22,54,0) 75%)');
     var navy = mk('left:1440px;width:3000px;top:841px;height:105px;background:#041431'); heroRoot.appendChild(navy);
   }
 
