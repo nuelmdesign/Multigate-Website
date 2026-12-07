@@ -345,7 +345,7 @@
   var flow = $('.bl-flow', sec.grid), grid = $('.bl-grid', sec.grid), cards = $$('.bl-card', grid), tabs = $$('.bl-tab', sec.grid);
   var empty = $('.bl-empty', sec.grid), more = $('.bl-more', sec.grid);
   var feat = $('.bl-feat', sec.feature);
-  [feat].concat(cards).concat($$('a[href="#"]', sec.grid)).forEach(function (a) { if (a) a.addEventListener('click', function (e) { e.preventDefault(); }); });
+  $$('a[href="#"]', sec.grid).forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
 
   function gridFit() {
     var tot = 80 + flow.getBoundingClientRect().height / S + 50;

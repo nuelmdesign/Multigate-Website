@@ -1,0 +1,63 @@
+/* Article page. Desktop is laid out on the 1440 canvas (text column 640 wide, centred); phone (<768px) is fluid inside #ar-m. */
+.ar-eb { display: inline-flex; align-items: center; gap: 12px; padding: 0; font: 500 12px/20px "JetBrains Mono", monospace; letter-spacing: .48px; text-transform: uppercase; color: #76797f; white-space: nowrap; }
+.ar-eb i { width: 8px; height: 8px; background: #3375fb; display: block; flex: none; }
+
+.ar-flow { position: absolute; left: 0; top: 0; width: 1440px; padding-bottom: 0; }
+.ar-hero { margin: 24px 100px 0; height: 520px; }
+.ar-hz { position: relative; height: 100%; overflow: hidden; background: linear-gradient(118deg, #051636 0%, #0e3f9c 100%); }
+.ar-map { position: absolute; left: -90px; top: 60px; width: 1420px; height: auto; max-width: none; opacity: .5; display: block; }
+.ar-hz p { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 760px; margin: 0; text-align: center; font: 400 64px/70px "PT Serif", Georgia, serif; letter-spacing: -2.6px; color: #fff; }
+
+.ar-col { width: 640px; margin: 72px auto 0; }
+.ar-back { display: flex; width: fit-content; align-items: center; gap: 8px; margin-bottom: 40px; font: 500 14px/20px "DM Sans", sans-serif; letter-spacing: -.14px; color: #76797f; text-decoration: none; transition: color .25s; }
+.ar-back:hover { color: #1362f5; }
+.ar-col h1 { margin: 20px 0 0; font: 400 56px/62px "PT Serif", Georgia, serif; letter-spacing: -2.2px; color: #232426; }
+.ar-dek { margin: 28px 0 0; font: 400 20px/30px "DM Sans", sans-serif; letter-spacing: -.2px; color: #76797f; }
+.ar-by { margin-top: 32px; padding-bottom: 40px; border-bottom: 1px solid #eff0f2; display: flex; align-items: center; gap: 12px; }
+.ar-by img { width: 40px; height: 40px; border-radius: 50%; display: block; }
+.ar-by p { margin: 0; white-space: nowrap; }
+.ar-by .n { font: 500 16px/24px "DM Sans", sans-serif; color: #232426; letter-spacing: -.08px; }
+.ar-by .r { font: 400 14px/20px "DM Sans", sans-serif; color: #76797f; }
+.ar-rt { margin-left: auto; font: 500 12px/20px "JetBrains Mono", monospace; letter-spacing: .48px; text-transform: uppercase; color: #76797f; }
+
+.ar-body { padding-top: 48px; }
+.ar-body p, .ar-body li { font: 400 18px/30px "DM Sans", sans-serif; letter-spacing: -.1px; color: #232426; }
+.ar-body p { margin: 0 0 24px; }
+.ar-body b { font-weight: 600; }
+.ar-body h2 { margin: 56px 0 20px; font: 500 28px/34px "DM Sans", sans-serif; letter-spacing: -.9px; color: #232426; }
+.ar-body ul { margin: 0 0 24px; padding: 0; list-style: none; }
+.ar-body li { position: relative; padding-left: 24px; margin-bottom: 14px; }
+.ar-body li::before { content: ""; position: absolute; left: 0; top: 12px; width: 8px; height: 8px; background: #3375fb; }
+.ar-body blockquote { margin: 48px 0; padding: 4px 0 4px 28px; border-left: 3px solid #1362f5; font: 400 28px/36px "PT Serif", Georgia, serif; letter-spacing: -.9px; color: #232426; }
+.ar-end { margin-top: 56px; display: inline-flex; align-items: center; justify-content: space-between; min-width: 220px; height: 56px; padding: 0 24px; border-radius: 500px; background: #1362f5; color: #fff; text-decoration: none; font: 500 14px/20px "DM Sans", sans-serif; letter-spacing: -.28px; transition: background .25s; }
+.ar-end i { width: 6px; height: 6px; border-radius: 50%; background: #fff; margin-left: 24px; transition: transform .3s; }
+.ar-end:hover { background: #0e54d6; }
+.ar-end:hover i { transform: scale(1.5); }
+
+.ar-more { margin: 160px 100px 0; padding-top: 0; }
+.ar-more h2 { margin: 0 0 72px; text-align: center; font: 400 48px/54px "PT Serif", Georgia, serif; letter-spacing: -2px; color: #232426; }
+.ar-cards { display: grid; grid-template-columns: repeat(3, 391.3px); gap: 80px 30px; justify-content: start; }
+
+@media (max-width: 767px) {
+  #art { display: none !important; }
+  #ar-m { background: #fff; padding: 80px 20px 72px; }
+  #ar-m .ar-hero { margin: 0; height: auto; }
+  #ar-m .ar-col .ar-eb { display: flex; }
+  #ar-m .ar-hz { aspect-ratio: 740 / 424; }
+  #ar-m .ar-map { left: -37.8%; top: 8.25%; width: 175.8%; }
+  #ar-m .ar-hz p { width: 80%; font-size: 26px; line-height: 1.12; letter-spacing: -.04em; }
+  #ar-m .ar-col { width: auto; margin: 36px 0 0; }
+  #ar-m .ar-back { margin-bottom: 28px; }
+  #ar-m .ar-col h1 { margin-top: 16px; font-size: 34px; line-height: 1.12; letter-spacing: -.045em; }
+  #ar-m .ar-dek { margin-top: 20px; font-size: 17px; line-height: 1.5; }
+  #ar-m .ar-by { margin-top: 24px; padding-bottom: 28px; flex-wrap: wrap; }
+  #ar-m .ar-rt { margin-left: 0; flex-basis: 100%; }
+  #ar-m .ar-body { padding-top: 32px; }
+  #ar-m .ar-body p, #ar-m .ar-body li { font-size: 16.5px; line-height: 1.65; }
+  #ar-m .ar-body h2 { margin: 40px 0 16px; font-size: 23px; line-height: 1.25; letter-spacing: -.03em; }
+  #ar-m .ar-body blockquote { margin: 36px 0; padding-left: 20px; font-size: 23px; line-height: 1.3; letter-spacing: -.035em; }
+  #ar-m .ar-end { margin-top: 40px; }
+  #ar-m .ar-more { margin: 88px 0 0; }
+  #ar-m .ar-more h2 { margin-bottom: 40px; font-size: 34px; line-height: 1.12; letter-spacing: -.045em; }
+  #ar-m .bm-cards { margin-top: 0; }
+}

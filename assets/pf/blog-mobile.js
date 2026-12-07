@@ -50,17 +50,17 @@
 
   var arrow = '<span class="pm-dot"></span>';
   var txt = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
-  var posts = $$('.bl-card').map(function (c) { return { c: c.getAttribute('data-c'), img: c.querySelector('img').getAttribute('src'), t: txt(c.querySelector('h3')), b: txt(c.querySelector('p')) }; });
+  var posts = $$('.bl-card').map(function (c) { return { h: c.getAttribute('href'), c: c.getAttribute('data-c'), img: c.querySelector('img').getAttribute('src'), t: txt(c.querySelector('h3')), b: txt(c.querySelector('p')) }; });
   var tabsD = $$('.bl-tab').map(function (t) { return { f: t.getAttribute('data-f'), n: txt(t.querySelector('span')), k: txt(t.querySelector('sup')) }; });
   var fe = document.querySelector('.bl-feat');
   var FT = { l: txt(fe.querySelector('.bl-fl')), t: txt(fe.querySelector('h2')), n: txt(fe.querySelector('.n')), r: txt(fe.querySelector('.r')), z: txt(fe.querySelector('.bl-fz p')) };
   var eb = function (t) { return '<span class="bm-eb"><i></i>' + t + '</span>'; };
   var top = el('div', 'pm');
   top.innerHTML =
-    '<section id="bm-feat"><a class="bm-fa pm-rv" href="#"><div class="bm-fz"><img src="assets/pf/about/mapbase.svg" alt=""><p>' + FT.z + '</p></div>' +
+    '<section id="bm-feat"><a class="bm-fa pm-rv" href="' + fe.getAttribute('href') + '"><div class="bm-fz"><img src="assets/pf/about/mapbase.svg" alt=""><p>' + FT.z + '</p></div>' +
     '<div class="bm-ft"><p class="l">' + FT.l + '</p><h2>' + FT.t + '</h2><div class="bm-au"><img src="assets/pf/blog/avatar.png" alt=""><div><p class="n">' + FT.n + '</p><p class="r">' + FT.r + '</p></div></div></div></a></section>' +
     '<section id="bm-list"><div class="bm-tabs pm-rv" id="bm-tabs">' + tabsD.map(function (t, i) { return '<button type="button" data-f="' + t.f + '" class="' + (i ? '' : 'on') + '"><span>' + t.n + '</span><sup>' + t.k + '</sup></button>'; }).join('') + '</div>' +
-    '<div class="bm-cards" id="bm-cards">' + posts.map(function (p) { return '<a class="bm-card pm-rv" href="#" data-c="' + p.c + '"><div class="bm-img"><img src="' + p.img + '" alt=""></div>' + eb(p.c) + '<h3>' + p.t + '</h3><p>' + p.b + '</p></a>'; }).join('') + '</div>' +
+    '<div class="bm-cards" id="bm-cards">' + posts.map(function (p) { return '<a class="bm-card pm-rv" href="' + p.h + '" data-c="' + p.c + '"><div class="bm-img"><img src="' + p.img + '" alt=""></div>' + eb(p.c) + '<h3>' + p.t + '</h3><p>' + p.b + '</p></a>'; }).join('') + '</div>' +
     '<p class="bm-empty" id="bm-empty" hidden>Nothing in this category yet.</p>' +
     '<button type="button" class="pm-pill bm-more pm-rv" id="bm-more">Load More<span class="pm-dot"></span></button></section>';
   var hdr = document.getElementById('header'); hdr.parentNode.insertBefore(top, hdr);
