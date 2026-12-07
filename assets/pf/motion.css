@@ -278,3 +278,5 @@ video.pf-vid { position: absolute; object-fit: cover; }
 #header [data-name="Bottom Fade"] { background: none !important; }
 .pf-ht p { color: #fff !important; }
 .pf-ht > div:nth-child(2) p { color: rgba(255,255,255,.82) !important; }
+/* dark nav: the white "Book a Review" pill turns blue on hover and its text must go white */
+#pf-nav.dark .pf-navin [class*="rounded-[200px]"].pf-btn.hov, #pf-nav.dark .pf-navin [class*="rounded-[200px]"].pf-btn.hov * { color: #fff !important; }
