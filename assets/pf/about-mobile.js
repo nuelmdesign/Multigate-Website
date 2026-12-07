@@ -57,6 +57,7 @@
   var vals = $$('.pf-vc').map(function (c) { var p = ps(c); return { t: p[0], d: p[1], img: c.querySelector('img').src }; });
   var leads = $$('.pf-leads > div').map(function (d) { var p = ps(d); return { n: p[0], r: p[1], box: d.firstElementChild }; });
   var board = $$('.pf-board > div').map(function (d) { var p = ps(d); return { n: p[0], r: p[1], box: d.firstElementChild }; });
+  var staff = $$('.pf-people > div').map(function (d) { var p = ps(d); return { n: p[0], r: p[1] }; });
   var perks = $$('.pf-perk').map(function (c) { var p = ps(c); return { t: p[0], d: p[1], img: c.querySelector('img').src }; });
   var story = $$('#story p').filter(function (p) { return /leading-\[30px\]/.test(p.className) && txt(p).replace(/​/g, ''); }).map(txt);
   var QUOTE = txt($$('#story p').filter(function (p) { return txt(p).indexOf('“Every') === 0; })[0]);
@@ -72,9 +73,9 @@
     '<div class="ab-eb lt"><i></i>Company</div><h1>Building Trust, Unlocking Potential &amp; Driving Prosperity</h1><p>' + HSUB + '</p>' +
     '<a class="pm-pill" href="#">See open roles' + arrow + '</a></div><img class="ab-curve" src="' + IMG.curve + '" alt=""></section>' +
 
-    '<section id="ab-story">' + eb('Our story', 'dk') + '<h2 class="ab-h pm-rv" style="--d:70ms">A Note from Our Founder</h2>' +
+    '<section id="ab-story">' + eb('Our purpose', 'dk') + '<h2 class="ab-h pm-rv" style="--d:70ms">' + txt($$('.ab2-ph')[0]) + '</h2>' +
     '<div class="ab-copy">' + story.map(function (t, i) { return '<p class="pm-rv" style="--d:' + (i * 60) + 'ms">' + t + '</p>'; }).join('') + '</div>' +
-    '<div class="ab-sig pm-rv"><span>Eghosa</span><b>Eghosa Nehikhare</b></div>' +
+    '<div class="ab-mapw pm-rv"><img class="ab-map" src="assets/pf/about/mapbase.svg" alt=""></div>' +
     '<blockquote class="ab-q pm-rv">' + QUOTE + '</blockquote>' +
     '<div class="ab-mv">' + eb('Our vision', 'dk') + '<p class="ab-mvt pm-rv" style="--d:70ms">' + VISION + '</p></div>' +
     '<div class="ab-mv">' + eb('Our mission', 'dk') + '<p class="ab-mvt pm-rv" style="--d:70ms">' + MISSION + '</p></div></section>' +
@@ -83,10 +84,11 @@
     '<p class="ab-vp pm-rv" style="--d:140ms">Treasury and trade run on trust. These five values guide how we build, how we make decisions and how we treat the businesses and institutions we work with.</p>' +
     '<div class="ab-vs" id="ab-vs">' + vals.map(function (v) { return '<div class="ab-vc"><div class="ab-vi"><img src="' + v.img + '" alt=""></div><h3>' + v.t + '</h3><p>' + v.d + '</p></div>'; }).join('') + '</div>' +
     '<div class="ab-dots" id="ab-dots">' + vals.map(function (v, i) { return '<button type="button" aria-label="Value ' + (i + 1) + '"></button>'; }).join('') + '</div>' +
-    '<p class="ab-vn pm-rv">They apply to our whole team, from engineering to customer support.</p></section>' +
+    '</section>' +
 
         '<section id="ab-team">' +
-    '<h3 class="ab-gh pm-rv">Our Executive Team</h3><p class="ab-gp pm-rv">The people who lead Multigate day to day, across operations, risk, compliance and legal.</p>' + '<div class="ab-leads">' + leads.map(function (l, i) { return '<div class="ab-ld pm-rv" style="--d:' + ((i % 2) * 90) + 'ms"><div class="ab-ph"><div class="ab-phz"></div></div><h3>' + l.n + '</h3><p>' + l.r + '</p></div>'; }).join('') + '</div>' +
+    eb('The team', 'dk') + '<h2 class="ab-h pm-rv" style="--d:70ms">Our Team. The people behind Multigate.</h2>' + '<div class="ab-leads">' + leads.map(function (l, i) { return '<div class="ab-ld pm-rv" style="--d:' + ((i % 2) * 90) + 'ms"><div class="ab-ph"><div class="ab-phz"></div></div><h3>' + l.n + '</h3><p>' + l.r + '</p></div>'; }).join('') + '</div>' +
+    '<div class="ab-staff">' + staff.map(function (s, i) { return '<div class="pm-rv" style="--d:' + ((i % 2) * 60) + 'ms"><b>' + s.n + '</b><span>' + s.r + '</span></div>'; }).join('') + '</div>' +
     '<div class="ab-hr"></div>' + '<h3 class="ab-gh ab-gh2 pm-rv">Our Board of Directors</h3><p class="ab-gp pm-rv">The directors who guide our strategy and hold the business to account.</p>' + '<div class="ab-leads">' + board.map(function (l, i) { return '<div class="ab-ld pm-rv" style="--d:' + ((i % 2) * 90) + 'ms"><div class="ab-ph"><div class="ab-phz"></div></div><h3>' + l.n + '</h3><p>' + l.r + '</p></div>'; }).join('') + '</div>' +
     '<div class="ab-hr ab-hr2"></div></section>' +
 

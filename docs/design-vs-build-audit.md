@@ -64,3 +64,8 @@ How these frames are made: shapes, rules and text are editable layers (one text 
 
 Not represented in Figma: motion (reveals, pinned sideways scroll, live swaying objects, globe drag and fly-to), the other six country panels (same layout as Nigeria), the open phone menu sheet, the other four core-value cards on the phone carousel, and the tablet layout.
 Ethiopia: not added, because the build and the compliance table have no Ethiopia licence.
+
+## About page rebuilt to the updated design (7 December 2026)
+
+Figma node `117:78` (file `egarqYKdy50DNE4hVitrev`) is now the source of truth for About. Built: Our purpose section with the dot world map (replaces the founder note), centred core-values heading with the card row below (fits the viewport, scrolls sideways when pinned), "Our Team. The people behind Multigate." with the executive row, the 16-name staff list, a divider, then the Board of Directors. Phone layout updated to match.
+Not reproduced: the faint diagonal hero pattern; hero kept at 800 tall (Figma 737). Values dots removed (not in the design).

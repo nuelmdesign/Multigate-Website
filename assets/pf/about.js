@@ -355,7 +355,7 @@
     var w = document.createElement('div'); w.style.cssText = 'position:absolute;left:88px;top:76px;width:340px;height:340px';
     if (window.PF_V3D.mount(w, VKEYS[i], 340)) { old.style.display = 'none'; c.appendChild(w); c._art = w; }
   });
-  var travel = 1899, vCur = 0, vTar = 0, vBusy = false, vActive = -1;
+  var travel = 1899, VS = 1, vCur = 0, vTar = 0, vBusy = false, vActive = -1;
   function paintDots(a) {
     if (a === vActive) return; vActive = a;
     vdots.forEach(function (d, i) {
@@ -368,7 +368,7 @@
     d.style.cursor = 'pointer'; d.setAttribute('role', 'button'); d.setAttribute('aria-label', 'Value ' + (i + 1));
     d.addEventListener('click', function () {
       var top = vpin.getBoundingClientRect().top + scrollY - Math.max(0, (vh - H('values') * S) / 2) * 0;
-      var to = top + (i / 4) * travel * S;
+      var to = top + (i / 4) * travel * VS;
       scrollTo({ top: to, behavior: reduce ? 'auto' : 'smooth' });
     });
   });
@@ -398,10 +398,16 @@
     fit(); layoutNav();
     var cw = document.documentElement.clientWidth;
     var right = S < 1 ? 1440 : (cw + 1440) / 2;                     // right edge of the viewport, in design pixels
-    travel = Math.max(0, 2700 - (right - 639) + 80);
-    var hs = H('values') * S;
+    VS = Math.min(S, vh / H('values'));
+    vIn.style.zoom = VS;
+    vt.style.transform = 'none';
+    var hs = H('values') * VS;
+    sec.values.style.height = hs + 'px';
     sec.values.style.top = Math.max(0, (vh - hs) / 2) + 'px';
-    vpin.style.height = (hs + travel * S) + 'px';
+    var tr = vt.getBoundingClientRect();
+    travel = Math.max(0, (tr.right + 100 * VS - cw) / VS);
+    vpin.style.height = (hs + travel * VS) + 'px';
+    vRender();
     crewFit();
   }
 
@@ -416,10 +422,10 @@
     var cta = $$('a', hero).filter(function (a) { return /open roles/.test(a.textContent); })[0]; rise(cta, { y: 20, delay: 980, trigger: false });
     rise(navEl, { y: -14, delay: 0, trigger: false });
 
-    rise(eb(P('Our Story', story)), { y: 16 });
-    words(P('A Note from', story), { each: 70 });
+    rise(eb(P('Our purpose', story)), { y: 16 });
+    words(P('Connecting Africa', story), { each: 55 });
     $$('p', story).filter(function (p) { return /leading-\[30px\]/.test(p.className) && p.textContent.replace(/​/g, '').trim(); }).forEach(function (p, i) { rise(p, { y: 26, delay: 120 + i * 110 }); });
-    var sig = P('Eghosa', story);
+    var sig = null; $$('.ab2-map', story).forEach(function (m) { rise(m, { y: 40, dur: 1400, trigger: m }); });
     if (sig) { sig.style.clipPath = 'inset(0 100% 0 0)'; var sg = function () { sig.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], { duration: 1500, delay: 300, easing: EASE_IO, fill: 'both' }).onfinish = function () { sig.style.clipPath = 'none'; }; }; onView(sig, sg); }
     rise(sig && sig.nextElementSibling, { y: 14, delay: 700, trigger: sig });
     words(P('“Every network', story), { each: 55, dur: 1100 });
@@ -427,13 +433,14 @@
     words(P('We connect', story), { each: 40 });
     words(P('To be the', story), { each: 55 });
 
-    var vl = $('.pf-vl', sec.values);
+    var vl = $('.ab2-vh', sec.values);
     if (vl) { rise(eb(P('Our core values', vl)), { y: 16, trigger: vl }); words(P('Five values', vl), { each: 60, trigger: vl }); rise(P('Treasury and trade', vl), { y: 20, delay: 300, trigger: vl }); }
 
     rise(eb(P('The team', crew)), { y: 16 });
     words(P('Our Team.', crew), { each: 60 });
     $$('.pf-leads > div', crew).forEach(function (d, i) { rise(d, { y: 46, delay: i * 120, trigger: $('.pf-leads', crew), dur: 1100 }); });
-    $$('.pf-grp > p', crew).forEach(function (g) { rise(g, { y: 20, trigger: g }); });
+    $$('.pf-grp > div:first-child > p', crew).forEach(function (g) { rise(g, { y: 20, trigger: g }); });
+    $$('.pf-people > div', crew).forEach(function (d, i) { rise(d, { y: 24, delay: (i % 4) * 90, trigger: d }); });
     $$('.pf-board > div', crew).forEach(function (d, i) { rise(d, { y: 46, delay: i * 120, trigger: $('.pf-board', crew), dur: 1100 }); });
     words(P('A few reasons', crew), { each: 55 });
     var viewAll = $$('a', crew).filter(function (a) { return /View All/.test(a.textContent); })[0]; rise(viewAll, { y: 18, delay: 200 });
@@ -453,7 +460,7 @@
     [['header', sec.header], ['values', vpin], ['footer', sec.footer]].forEach(function (x) { var r = x[1].getBoundingClientRect(); if (r.top <= 40 && r.bottom > 40) covering = x[0]; });
     nav.classList.toggle('dark', !menuOpen && covering != null);
     var r = vpin.getBoundingClientRect();
-    vTar = clamp(-r.top / Math.max(1, travel * S), 0, 1);
+    vTar = clamp(-r.top / Math.max(1, travel * VS), 0, 1);
     if (!vBusy) { vBusy = true; requestAnimationFrame(vRender); }
     var hh = $('[class*="left-[380px]"]', inn('header')); if (hh) hh.style.translate = '0 ' + clamp(sy * .12, 0, 120) + 'px';
   }
