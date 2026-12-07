@@ -69,3 +69,9 @@ Ethiopia: not added, because the build and the compliance table have no Ethiopia
 
 Figma node `117:78` (file `egarqYKdy50DNE4hVitrev`) is now the source of truth for About. Built: Our purpose section with the dot world map (replaces the founder note), centred core-values heading with the card row below (fits the viewport, scrolls sideways when pinned), "Our Team. The people behind Multigate." with the executive row, the 16-name staff list, a divider, then the Board of Directors. Phone layout updated to match.
 Not reproduced: the faint diagonal hero pattern; hero kept at 800 tall (Figma 737). Values dots removed (not in the design).
+
+## About page: type scale update and interactive map (7 December 2026)
+
+Figma `117:78` re-read after the text sizes were fixed. Build now follows it: hero 737 tall with 44/48 headline; Our purpose heading 32/38 and body 16/22; quote, Vision and Mission 32/38; values heading 32/38 and intro 18/26 (copy: "Our values", "Five core values that guide how we work and serve."); team title and Board heading 32/38; executive names 20/28 with 14/24 roles; staff list 16/24; Board body 18/26. Vertical positions were checked against the Figma text positions (within a few pixels).
+Skipped: the Inter paragraph "At the heart of everything we do…" exists in the Figma layer list but does not render in Figma, so it is not in the build.
+Interactive map (not in Figma): dots swell and turn blue under the pointer; the seven licensed markets (Nigeria, Canada, Kenya, Mozambique, Uganda, Ghana, Mauritius) are pulsing pins that open a card linking to the licences page. Pin positions are placed by eye on the dot map, so check them.

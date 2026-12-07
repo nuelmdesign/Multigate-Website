@@ -390,7 +390,7 @@
   /* team: both groups are always shown; the section height follows its content */
   var flow = $('.pf-crewflow', sec.crew);
   function crewFit() {
-    var tot = 150 + flow.getBoundingClientRect().height / S + 157;
+    var tot = 100 + flow.getBoundingClientRect().height / S + 150;
     sec.crew.style.setProperty('--h', tot + 'px'); sec.crew.style.height = tot * S + 'px'; inn('crew').style.height = tot + 'px';
   }
 

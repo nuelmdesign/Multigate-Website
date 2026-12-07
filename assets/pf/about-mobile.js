@@ -75,13 +75,13 @@
 
     '<section id="ab-story">' + eb('Our purpose', 'dk') + '<h2 class="ab-h pm-rv" style="--d:70ms">' + txt($$('.ab2-ph')[0]) + '</h2>' +
     '<div class="ab-copy">' + story.map(function (t, i) { return '<p class="pm-rv" style="--d:' + (i * 60) + 'ms">' + t + '</p>'; }).join('') + '</div>' +
-    '<div class="ab-mapw pm-rv"><img class="ab-map" src="assets/pf/about/mapbase.svg" alt=""></div>' +
+    '<div class="ab-mapw pm-rv"><div class="ab2-map ab-map"></div></div>' +
     '<blockquote class="ab-q pm-rv">' + QUOTE + '</blockquote>' +
     '<div class="ab-mv">' + eb('Our vision', 'dk') + '<p class="ab-mvt pm-rv" style="--d:70ms">' + VISION + '</p></div>' +
     '<div class="ab-mv">' + eb('Our mission', 'dk') + '<p class="ab-mvt pm-rv" style="--d:70ms">' + MISSION + '</p></div></section>' +
 
-    '<section id="ab-values">' + eb('Our core values', 'lt') + '<h2 class="ab-h lt pm-rv" style="--d:70ms">Five values that guide how we work and serve.</h2>' +
-    '<p class="ab-vp pm-rv" style="--d:140ms">Treasury and trade run on trust. These five values guide how we build, how we make decisions and how we treat the businesses and institutions we work with.</p>' +
+    '<section id="ab-values">' + eb('Our values', 'lt') + '<h2 class="ab-h lt pm-rv" style="--d:70ms">Five core values that guide how we work and serve.</h2>' +
+    '<p class="ab-vp pm-rv" style="--d:140ms">Treasury and trade run on trust. These five values guide how we build, how we make decisions and how we treat the institutions we work with.</p>' +
     '<div class="ab-vs" id="ab-vs">' + vals.map(function (v) { return '<div class="ab-vc"><div class="ab-vi"><img src="' + v.img + '" alt=""></div><h3>' + v.t + '</h3><p>' + v.d + '</p></div>'; }).join('') + '</div>' +
     '<div class="ab-dots" id="ab-dots">' + vals.map(function (v, i) { return '<button type="button" aria-label="Value ' + (i + 1) + '"></button>'; }).join('') + '</div>' +
     '</section>' +
@@ -96,6 +96,7 @@
     '<a class="pm-pill pm-rv" style="--d:80ms" href="#">View All Roles' + arrow + '</a>' +
     '<div class="ab-pk">' + perks.map(function (p, i) { return '<div class="ab-pc pm-rv" style="--d:' + ((i % 2) * 70) + 'ms"><div class="ab-pi"><img src="' + p.img + '" alt=""></div><div><h3>' + p.t + '</h3><p>' + p.d + '</p></div></div>'; }).join('') + '</div></section>';
   var hdr = document.getElementById('header'); hdr.parentNode.insertBefore(top, hdr);
+  if (window.ABMap) $$('.ab2-map', top).forEach(window.ABMap.mount);
   $$('.pm-pill', top).forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); }); });
 
   /* real photo boxes (cut-out portrait over its glow), scaled to the card width */

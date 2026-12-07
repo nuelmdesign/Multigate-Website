@@ -92,7 +92,7 @@
 }
 @media (max-width: 767px) {
   .ab-mapw { margin: 36px -20px 8px; overflow: hidden; }
-  .ab-map { display: block; width: 190%; max-width: none; margin-left: -45%; height: auto; }
+  .ab-map { position: relative; display: block; width: 190%; max-width: none; margin-left: -45%; aspect-ratio: 1440 / 468; }
   .ab-staff { margin: 44px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 12px; }
   .ab-staff b { display: block; font: 500 16px/1.3 "DM Sans", sans-serif; color: #232426; }
   .ab-staff span { display: block; margin-top: 2px; font: 400 14px/1.35 "DM Sans", sans-serif; color: #76797f; }
