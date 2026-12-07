@@ -175,3 +175,12 @@
   .pm-logo img.pm-wm { width: auto; height: 19px; }
   .pm-flogo img.pm-wm { width: auto; height: 24px; filter: none; }
 }
+
+@media (max-width: 767px) {
+  #pm-nav { background: transparent; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; transition: transform .45s cubic-bezier(.2,.7,.2,1), color .3s; }
+  #pm-nav .pm-logo img, #pm-nav .pm-bookbtn, #pm-nav .pm-burger, #pm-nav .pm-burger i { transition: filter .3s, background-color .3s, color .3s, border-color .3s; }
+  #pm-nav.pm-dark .pm-logo img.pm-wm { filter: brightness(0) invert(1); }
+  #pm-nav.pm-dark .pm-bookbtn { background: #fff; color: #041431; }
+  #pm-nav.pm-dark .pm-burger { background: transparent; border-color: rgba(255,255,255,.3); }
+  #pm-nav.pm-dark .pm-burger i { background: #fff; }
+}

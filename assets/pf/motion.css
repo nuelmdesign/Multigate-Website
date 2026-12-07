@@ -282,3 +282,7 @@ video.pf-vid { position: absolute; object-fit: cover; }
 #pf-nav.dark .pf-navin [class*="rounded-[200px]"].pf-btn.hov, #pf-nav.dark .pf-navin [class*="rounded-[200px]"].pf-btn.hov * { color: #fff !important; }
 
 .pf2-logo img.pf-wm { width: auto; height: 26px; filter: none; }
+
+/* transparent nav: no fill, rule or blur at any scroll position; text and buttons adapt through .dark (set by navadapt.js).
+   The open mega menu keeps its white bar. */
+#pf-nav:not(.menu), #pf-nav.stuck:not(.menu), #pf-nav.dark.stuck:not(.menu) { background: transparent; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
