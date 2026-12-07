@@ -401,6 +401,9 @@
     VS = Math.min(S, vh / H('values'));
     vIn.style.zoom = VS;
     vt.style.transform = 'none';
+    /* keep the heading block at the same on-screen size as the other 32px headings, even when the section is shrunk to fit a short window */
+    var vh_ = $('.ab2-vh', sec.values);
+    if (vh_) { var kk = Math.min(S / VS, 1.4); vh_.style.zoom = kk; vh_.style.width = (1440 / kk) + 'px'; vh_.style.top = ((100 - 40 * (kk - 1) / .4) / kk) + 'px'; }
     var hs = H('values') * VS;
     sec.values.style.height = hs + 'px';
     sec.values.style.top = Math.max(0, (vh - hs) / 2) + 'px';
