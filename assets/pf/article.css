@@ -84,3 +84,5 @@ body.ar-dark { background: #020b1c; }
 @media (max-width: 767px) {
   .ar-dark #ar-m { background: #020b1c; }
 }
+
+.ar-dark #header { background: #020b1c !important; }

@@ -80,3 +80,6 @@
   .bm-more.done { background: #eff0f2; color: #76797f; cursor: default; }
   .bm-more.done .pm-dot { display: none; }
 }
+
+/* motion.css paints every #header navy (the landing hero); on this page the header band is just the nav strip over white */
+#header { background: #fff !important; }
