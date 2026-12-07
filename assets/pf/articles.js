@@ -173,7 +173,7 @@
       var href = 'article.html#' + r.slug;
       return phone
         ? '<a class="bm-card pm-rv" href="' + href + '"><div class="bm-img"><img src="' + IMG[r.card] + '" alt=""></div><span class="bm-eb"><i></i>' + r.cat + '</span><h3>' + esc(r.title) + '</h3><p>' + esc(r.dek) + '</p></a>'
-        : '<a class="bl-card" href="' + href + '"><div class="bl-img"><img src="' + IMG[r.card] + '" alt="" width="391" height="276"></div><div class="bl-ct">' + eb(r.cat).replace('ar-eb', 'bl-eb') + '<h3>' + esc(r.title) + '</h3></div><p>' + esc(r.dek) + '</p></a>';
+        : '<a class="bl-card pf-news" href="' + href + '"><div class="bl-img"><img class="pf-img" src="' + IMG[r.card] + '" alt="" width="391" height="276"></div><div class="bl-ct">' + eb(r.cat).replace('ar-eb', 'bl-eb') + '<h3><span class="pf-ul">' + esc(r.title) + '</span></h3></div><p>' + esc(r.dek) + '</p></a>';
     }).join('');
   }
   function html(a, phone) {

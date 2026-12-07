@@ -213,6 +213,7 @@
     var ncar = late.querySelector('#pm-ncar2'), arts = $$('#scrollv .pf-news'), az = Math.min(1, 300 / 391);
     arts.forEach(function (a) { a.style.opacity = ''; a.style.zoom = az; var w = el('div', 'pm-item'); w.appendChild(a); ncar.appendChild(w); });
     dots(ncar, late.querySelector('#pm-ndots'), arts.length);
+    var da = late.querySelector('#pm-news .pm-pill'); if (da) da.addEventListener('click', function () { location.href = 'blog.html'; });
   })();
 
   /* ---------- reveal on scroll ---------- */

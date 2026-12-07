@@ -8,7 +8,6 @@
 .bl-ft { position: absolute; left: 44px; top: 240px; width: 416px; }
 .bl-fl { margin: 0; font: 500 14px/24px "JetBrains Mono", monospace; color: #232426; }
 .bl-ft h2 { margin: 16px 0 0; width: 384px; font: 400 28px/34px "PT Serif", Georgia, serif; letter-spacing: -.56px; color: #232426; transition: color .3s; }
-.bl-feat:hover .bl-ft h2 { color: #1362f5; }
 .bl-au { margin-top: 28px; display: flex; align-items: center; gap: 12px; }
 .bl-au img { width: 40px; height: 40px; border-radius: 50%; display: block; }
 .bl-au p { margin: 0; white-space: nowrap; }
@@ -32,11 +31,9 @@
 .bl-grid { display: grid; grid-template-columns: repeat(3, 391.3px); gap: 80px 30px; width: 100%; justify-content: start; }
 .bl-card { display: block; color: inherit; text-decoration: none; }
 .bl-img { width: 391.3px; height: 276px; overflow: hidden; margin-bottom: 33.5px; background: #eff0f2; }
-.bl-img img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
-.bl-card:hover .bl-img img { transform: scale(1.045); }
+.bl-img img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .bl-ct { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
 .bl-ct h3 { margin: 0; font: 400 28px/34px "PT Serif", Georgia, serif; letter-spacing: -1.5px; color: #232426; transition: color .3s; }
-.bl-card:hover h3 { color: #1362f5; }
 .bl-card > p { margin: 32px 0 0; font: 500 18px/24px "DM Sans", sans-serif; letter-spacing: -.32px; color: #76797f; }
 .bl-empty { margin: 0; font: 500 18px/24px "DM Sans", sans-serif; color: #76797f; padding: 40px 0; }
 .bl-more { display: flex; align-items: center; justify-content: space-between; min-width: 180px; height: 56px; padding: 0 24px; border: 0; border-radius: 500px; background: #1362f5; color: #fff; cursor: pointer; font: 500 14px/20px "DM Sans", sans-serif; letter-spacing: -.28px; transition: background .25s; }

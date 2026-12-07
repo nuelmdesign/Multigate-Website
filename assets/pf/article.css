@@ -79,7 +79,6 @@ body.ar-dark { background: #020b1c; }
 .ar-dark .bl-eb, .ar-dark .bm-eb { color: #8f96a6; }
 .ar-dark .bl-img, .ar-dark .bm-img { background: #0a1630; }
 .ar-dark .bl-card h3, .ar-dark .bm-card h3 { color: #fff; }
-.ar-dark .bl-card:hover h3 { color: #6aa0ff; }
 .ar-dark .bl-card > p, .ar-dark .bm-card p { color: #9aa1b1; }
 @media (max-width: 767px) {
   .ar-dark #ar-m { background: #020b1c; }

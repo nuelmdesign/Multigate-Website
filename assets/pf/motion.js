@@ -929,6 +929,20 @@
   }
 
 
+  /* the three news cards open their article; Discover All opens News and Insights */
+  function linkNews() {
+    var slugs = ['reflections-on-building-africas-treasury-and-trade-network', 'treasury-used-to-run-on-the-business-day', 'how-cfos-can-lead-in-economically-turbulent-times'];
+    [].slice.call(news.children[1].children).forEach(function (a, i) {
+      if (!slugs[i]) return;
+      var go = function () { location.href = 'article.html#' + slugs[i]; };
+      a.classList.add('pf-news'); a.setAttribute('role', 'link'); a.tabIndex = 0;
+      a.addEventListener('click', go);
+      a.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+    });
+    var all = news.children[0].firstElementChild.children[1];
+    if (all) { all.style.cursor = 'pointer'; all.setAttribute('role', 'link'); all.tabIndex = 0; var g = function () { location.href = 'blog.html'; }; all.addEventListener('click', g); all.addEventListener('keydown', function (e) { if (e.key === 'Enter') g(); }); }
+  }
+
   function padEighty() {
     proof.style.paddingTop = '110px';
     grid.style.zoom = '1.0526';
@@ -1099,7 +1113,7 @@
   window.__pfBook = openBooking;
 
   /* ================= boot ================= */
-  problemSwipe(); fixLogos(); padEighty(); bleedHero(); footerBleed(); marquee(); blueLine(); netClip(); padClips(); stackInit(); layout(); setup(); buttons(); countUps(); dashLive(); fxVideo(); dotClicks(); shiftInit(); useCaseControl(); footerRebuild(); soundToggle(); hoverFx(); megaMenu(); cardArrows(); problemMotion(); lottieCards(); heroGlobe();
+  problemSwipe(); fixLogos(); padEighty(); bleedHero(); footerBleed(); marquee(); blueLine(); netClip(); padClips(); stackInit(); layout(); setup(); linkNews(); buttons(); countUps(); dashLive(); fxVideo(); dotClicks(); shiftInit(); useCaseControl(); footerRebuild(); soundToggle(); hoverFx(); megaMenu(); cardArrows(); problemMotion(); lottieCards(); heroGlobe();
   dotGlobe();
   aurora(ftRoot, ftRoot.children[1], [-1300, 980, 4040, 401], { blend: 'screen', opacity: .1, c1: [.05, .25, 1], c2: [.1, .85, 1] });
   aurora(linear, linear.children[0], [0, 0, 1440, 503], { opacity: .12, c1: [.45, .65, 1], c2: [.35, .85, 1] });
