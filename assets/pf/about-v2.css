@@ -11,7 +11,7 @@
 #story [class*="text-[40px]"] p { line-height: 38px !important; }
 #story [class*="text-[32px]"] p { line-height: 38px !important; }
 
-#values .ab2-vh p:nth-of-type(2) { font-size: 32px !important; line-height: 38px !important; }
+#values .ab2-vh > p:first-of-type { font-size: 32px !important; line-height: 38px !important; }
 
 #crew .pf-team > div:first-child > div:first-child > p { font-size: 32px !important; line-height: 38px !important; }
 #crew .pf-leads [class*="text-[24px]"], #crew .pf-board [class*="text-[24px]"] { font-size: 20px !important; }
