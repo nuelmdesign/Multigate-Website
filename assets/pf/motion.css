@@ -286,3 +286,14 @@ video.pf-vid { position: absolute; object-fit: cover; }
 /* transparent nav: no fill, rule or blur at any scroll position; text and buttons adapt through .dark (set by navadapt.js).
    The open mega menu keeps its white bar. */
 #pf-nav:not(.menu), #pf-nav.stuck:not(.menu), #pf-nav.dark.stuck:not(.menu) { background: transparent; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* footer v4: left-aligned call to action (copy and button on the right), ribbon below, big tone-on-tone wordmark at the foot */
+.pf-cta { left: 80px !important; top: 84px !important; width: 1280px !important; display: grid !important; grid-template-columns: 640px 1fr; column-gap: 80px; align-items: end !important; gap: 0 80px; }
+.pf-cta-t { display: contents !important; }
+.pf-cta-t > :first-child { grid-column: 1; grid-row: 1 / span 2; max-width: 600px; width: auto !important; min-width: 0 !important; text-align: left; }
+.pf-cta-t > :first-child p { text-align: left; }
+.pf-cta-t > :nth-child(2) { grid-column: 2; grid-row: 1; width: auto !important; max-width: 430px; text-align: left; }
+.pf-cta > :nth-child(2) { grid-column: 2; grid-row: 2; justify-self: start; margin-top: 24px; }
+.pf2 { top: 650px !important; }
+.pf-bigwm { position: absolute; left: 70px; top: 1296px; width: 1280px; height: 354px; overflow: visible; pointer-events: none; user-select: none; }
+.pf-bigwm span { display: inline-block; white-space: nowrap; font: 500 100px/1 "DM Sans", sans-serif; letter-spacing: -.045em; color: rgba(120,160,230,.09); line-height: .92; }

@@ -201,7 +201,7 @@
     // footer
     words(ftRoot.querySelector('[class*="text-[84px]"] p'), { each: 60, dur: 1200 });
     var fcol = ftRoot.querySelector('[class*="text-[84px]"]').parentNode;
-    rise(fcol.children[1], { delay: 400, y: 20 }); rise(fcol.parentNode.children[1], { delay: 650, y: 20, scale: .94, trigger: fcol });
+    rise(fcol.children[1], { delay: 400, y: 20 }); rise(fcol.parentNode.children[1], { delay: 650, y: 20, scale: .94, trigger: fcol.parentNode });
     $$('p.absolute', ftRoot).forEach(function (p, i) { rise(p, { y: 16, delay: (i % 5) * 50, dur: 800, trigger: sec.footer }); });
     // grid-rule lines draw in
   }
@@ -780,7 +780,7 @@
     });
     var base = ftRoot.children[0]; if (base) { base.style.left = '-3000px'; base.style.right = '-3000px'; base.style.display = 'none'; }
     var glow = kids.filter(function (k) { return /h-\[520px\]/.test(k.className); })[0];
-    if (glow) { glow.style.top = '1263px'; glow.style.left = '-1500px'; glow.style.width = '4440px'; glow.style.opacity = '.42'; }
+    if (glow) { glow.style.top = '1582px'; glow.style.left = '-1500px'; glow.style.width = '4440px'; glow.style.opacity = '.42'; }
   }
 
 
@@ -843,6 +843,13 @@
       '<div class="pf2-bot"><span>© 2026 Multigate Holdings Ltd</span><div class="pf-fsoc"><a href="#" aria-label="LinkedIn">' + li + '</a></div></div>' +
       '<p class="pf2-legal">Multigate is the trading name of the group headed by Multigate Holdings Ltd (Abu Dhabi Global Market). Regulated group companies: Multigate Network Pay Inc — licensed by the Central Bank of Nigeria as an International Money Transfer Operator, and registered with FINTRAC as a Money Services Business and with the Bank of Canada as a payment service provider; Multigate Network (MU) Ltd — licensed by the Financial Services Commission, Mauritius, for payment intermediary services. Financing is provided by participating Financiers; Multigate does not lend.</p>';
     ftRoot.appendChild(box);
+    /* footer direction: left-aligned call to action with its copy and button on the right, ribbon beneath, oversized tone-on-tone wordmark at the foot */
+    var tw = ftRoot.querySelector('[class*="text-[84px]"]').parentNode, cta = tw.parentNode;
+    cta.classList.add('pf-cta'); tw.classList.add('pf-cta-t');
+    var wm = document.createElement('div'); wm.className = 'pf-bigwm'; wm.setAttribute('aria-hidden', 'true'); wm.innerHTML = '<span>Multigate</span>'; ftRoot.appendChild(wm);
+    var fitWm = function () { var sp = wm.firstChild; sp.style.fontSize = '100px'; var w = sp.getBoundingClientRect().width / (zoomOf(ftRoot)); if (w > 0) sp.style.fontSize = (100 * 1272 / w) + 'px'; };
+    function zoomOf(el) { var r = el.getBoundingClientRect(); return el.offsetWidth ? r.width / el.offsetWidth : 1; }
+    fitWm(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWm); addEventListener('resize', fitWm);
     box.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function (e) { if (a.getAttribute('href') === '#') e.preventDefault(); }); });
     var f = box.querySelector('.pf-news-f'); if (f) f.addEventListener('submit', function (e) { e.preventDefault(); var v = f.querySelector('input').value.trim(); if (!/^\S+@\S+\.\S+$/.test(v)) { f.classList.add('bad'); return; } f.classList.remove('bad'); f.hidden = true; box.querySelector('.pf-news-ok').hidden = false; });
     if (!reduce) {
@@ -1117,7 +1124,7 @@
   /* ================= boot ================= */
   problemSwipe(); fixLogos(); padEighty(); bleedHero(); footerBleed(); marquee(); blueLine(); netClip(); padClips(); stackInit(); layout(); setup(); linkNews(); buttons(); countUps(); dashLive(); fxVideo(); dotClicks(); shiftInit(); useCaseControl(); footerRebuild(); soundToggle(); hoverFx(); megaMenu(); cardArrows(); problemMotion(); lottieCards(); heroGlobe();
   dotGlobe();
-  aurora(ftRoot, ftRoot.children[1], [-1300, 980, 4040, 401], { blend: 'screen', opacity: .1, c1: [.05, .25, 1], c2: [.1, .85, 1] });
+  aurora(ftRoot, ftRoot.children[1], [-1300, 1300, 4040, 400], { blend: 'screen', opacity: .1, c1: [.05, .25, 1], c2: [.1, .85, 1] });
   aurora(linear, linear.children[0], [0, 0, 1440, 503], { opacity: .12, c1: [.45, .65, 1], c2: [.35, .85, 1] });
   var rafPending = false;
   function req() { if (!rafPending) { rafPending = true; requestAnimationFrame(function () { rafPending = false; update(); }); } }

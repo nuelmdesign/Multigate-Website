@@ -49,8 +49,8 @@
      No dots are removed anywhere, so there is no clear box around the text and the heading simply rests on the footer. */
   function shape(u, t) {
     if (phone) return { c: HD * .5 + Math.sin(u * 5) * 6, h: 40 + 24 * Math.abs(Math.sin(u * 3.2)) };
-    var dx = Math.abs(u - .5) * WD, g = Math.max(0, (dx - 300) / (WD / 2 - 300)), e = Math.pow(g, 1.6);
-    var top = 492 - 430 * e + Math.sin(u * 6 + t * .3) * (7 + 22 * e), th = 104 + 86 * e;
+    var dx = Math.abs(u - .5) * WD, g = Math.min(1, dx / (WD / 2)), e = Math.pow(g, 1.8);
+    var top = 450 - 150 * e + Math.sin(u * 6 + t * .3) * (6 + 14 * e), th = 100 + 70 * e;
     return { c: top + th / 2, h: th / 2 };
   }
 
