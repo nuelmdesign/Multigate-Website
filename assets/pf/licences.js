@@ -103,7 +103,7 @@
     });
     var base = ftRoot.children[0]; if (base) { base.style.left = '-3000px'; base.style.right = '-3000px'; base.style.display = 'none'; }
     var glow = kids.filter(function (k) { return /h-\[520px\]/.test(k.className); })[0];
-    if (glow) { glow.style.top = '1263px'; glow.style.left = '-1500px'; glow.style.width = '4440px'; glow.style.opacity = '.42'; }
+    if (glow) { glow.style.top = '1083px'; glow.style.left = '-1500px'; glow.style.width = '4440px'; glow.style.opacity = '.42'; }
   }
 
 
@@ -157,14 +157,18 @@
       '<div class="pf2-top">' +
         '<div class="pf2-logo"><img class="pf-wm" src="assets/pf/logo-white.png" alt="Multigate"></div>' +
         '<p class="pf2-tag">The trusted network powering African treasury and trade.</p>' +
-        '<div class="pf-fc pf2-c" style="left:640px">' + grp('Platform', ['Multigate system', 'Payables Financing', 'For banks']) + grp('Trust', ['Licences', 'Certifications', 'Swift']) + '</div>' +
-        '<div class="pf-fc pf2-c" style="left:865px">' + grp('Network', ['Coverage', 'Financiers', 'For payment companies and platforms', 'Developers']) + grp('Company', ['About', 'Leadership', 'Insights', 'Careers']) + '</div>' +
-        '<div class="pf-fc pf2-c" style="left:1090px">' + grp('Get started', ['Book a Review', 'Sign In']) + '</div>' +
+        '<div class="pf-fc pf2-c" style="left:480px">' + grp('Platform', ['Multigate system', 'Payables Financing', 'For banks']) + '</div>' +
+        '<div class="pf-fc pf2-c" style="left:660px">' + grp('Network', ['Coverage', 'Financiers', 'For payment companies and platforms', 'Developers']) + '</div>' +
+        '<div class="pf-fc pf2-c" style="left:840px">' + grp('Trust', ['Licences', 'Certifications', 'Swift']) + '</div>' +
+        '<div class="pf-fc pf2-c" style="left:1020px">' + grp('Company', ['About', 'Leadership', 'Insights', 'Careers']) + '</div>' +
+        '<div class="pf-fc pf2-c" style="left:1200px">' + grp('Get started', ['Book a Review', 'Sign In']) + '</div>' +
       '</div>' +
       '<div class="pf-frule"></div>' +
       '<div class="pf2-bot"><span>© 2026 Multigate Holdings Ltd</span><div class="pf-fsoc"><a href="#" aria-label="LinkedIn">' + li + '</a></div></div>' +
       '<p class="pf2-legal">Multigate is the trading name of the group headed by Multigate Holdings Ltd (Abu Dhabi Global Market). Regulated group companies: Multigate Network Pay Inc — licensed by the Central Bank of Nigeria as an International Money Transfer Operator, and registered with FINTRAC as a Money Services Business and with the Bank of Canada as a payment service provider; Multigate Network (MU) Ltd — licensed by the Financial Services Commission, Mauritius, for payment intermediary services. Financing is provided by participating Financiers; Multigate does not lend.</p>';
     ftRoot.appendChild(box);
+    var tw = ftRoot.querySelector('[class*="text-[84px]"]').parentNode, cta = tw.parentNode;   /* footer direction: left-aligned call to action, copy and button on the right */
+    cta.classList.add('pf-cta'); tw.classList.add('pf-cta-t');
     box.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function (e) { if (a.getAttribute('href') === '#') e.preventDefault(); }); });
     var f = box.querySelector('.pf-news-f'); if (f) f.addEventListener('submit', function (e) { e.preventDefault(); var v = f.querySelector('input').value.trim(); if (!/^\S+@\S+\.\S+$/.test(v)) { f.classList.add('bad'); return; } f.classList.remove('bad'); f.hidden = true; box.querySelector('.pf-news-ok').hidden = false; });
     if (!reduce) {
