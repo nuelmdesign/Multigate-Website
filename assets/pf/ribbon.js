@@ -45,16 +45,13 @@
   size(); addEventListener('resize', function () { size(); if (reduce) draw(4); });
 
   /* where the band runs, in canvas px: it rises at both edges and passes low in the middle, under the button */
-  function shape(u) {
+  /* the band is a bowl: flat and low under the button, rising only out beyond the text on both sides, to the screen edges.
+     No dots are removed anywhere, so there is no clear box around the text and the heading simply rests on the footer. */
+  function shape(u, t) {
     if (phone) return { c: HD * .5 + Math.sin(u * 5) * 6, h: 40 + 24 * Math.abs(Math.sin(u * 3.2)) };
-    var e = Math.pow(Math.abs(u - .5) * 2, 2.2);
-    return { c: 520 - 372 * e, h: 62 + 92 * e };   /* middle at footer y 540, under the button; the arms climb to both screen edges */
-  }
-  /* no dots behind the text block: a feathered rectangle around the heading, paragraph and button (design px, centred) */
-  function clear(x, y) {
-    if (phone) return 1;
-    var cx = WD / 2, dx = Math.max(cx - 290 - x, x - (cx + 290), 0), dy = Math.max(40 - y, y - 436, 0);
-    return sm(0, 34, Math.hypot(dx, dy));
+    var dx = Math.abs(u - .5) * WD, g = Math.max(0, (dx - 300) / (WD / 2 - 300)), e = Math.pow(g, 1.6);
+    var top = 492 - 430 * e + Math.sin(u * 6 + t * .3) * (7 + 22 * e), th = 104 + 86 * e;
+    return { c: top + th / 2, h: th / 2 };
   }
 
   function draw(t) {
@@ -64,14 +61,14 @@
     for (var layer = 0; layer < 2; layer++) {
       var ph = layer * 2.3, gap = layer ? 9 : 7;
       for (var x = 0; x <= WD; x += step) {
-        var u = x / WD, s = shape(u);
+        var u = x / WD, s = shape(u, t);
         var bulge = st.mx < 0 ? 0 : Math.exp(-Math.pow((u - st.sx) / .14, 2)) * (phone ? 10 : 22);
-        var c = s.c + (layer ? 12 : -8) + Math.sin(u * 6 + t * (.3 + layer * .08) + ph) * (phone ? 8 : 16) - bulge * .5;
-        var half = s.h * (layer ? .78 : 1) * (.7 + .3 * Math.sin(u * 4.2 + t * .22 + ph * 1.5)) + bulge;
+        var c = s.c + (layer ? 8 : 0) + (phone ? Math.sin(u * 6 + t * (.3 + layer * .08) + ph) * 8 : 0) - bulge * .4;
+        var half = s.h * (layer ? .8 : 1) * (phone ? .7 + .3 * Math.sin(u * 4.2 + t * .22 + ph * 1.5) : 1) + bulge * .6;
         var top = c - half, n = Math.max(2, Math.floor(half * 2 / gap));
         for (var i = 0; i <= n; i++) {
           var k = i / n, y = top + k * half * 2, m = 1 - Math.abs(k - .5) * 2;
-          var f = clear(x, y); if (f < .02) continue;
+          var f = 1;
           var col = mix(mix(DEEP, BLUE, Math.pow(m, 1.1)), TINT, Math.pow(m, 3.2) * .85);
           var pocket = sm(.55, 1, Math.sin(u * 7 - t * .35 + layer * 2) * .5 + .5) * Math.pow(m, 3);
           col = mix(col, MINT, pocket * .55);
