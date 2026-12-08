@@ -27,6 +27,19 @@
     }
     return 0;
   }
+
+  /* Nav shape (desktop, 1441px and wider): at the top it runs edge to edge with a slim side margin; once the page scrolls it
+     condenses into a centred glass bar that floats over whatever passes beneath. Below 1441px the scaled design layout is kept. */
+  var st = document.createElement('style');
+  st.textContent =
+    '@media (min-width:1441px){' +
+    '#pf-nav:not(.menu) .pf-navin > div{width:100% !important;max-width:none !important;padding-left:32px !important;padding-right:32px !important;margin:0 auto !important;border-radius:0;border-bottom:1px solid transparent !important;' +
+    'transition:width .5s cubic-bezier(.2,.7,.2,1),margin .5s cubic-bezier(.2,.7,.2,1),padding .5s cubic-bezier(.2,.7,.2,1),border-radius .5s,background-color .4s,box-shadow .4s}' +
+    '#pf-nav:not(.menu).cmp .pf-navin > div{width:1120px !important;max-width:calc(100% - 64px) !important;margin:14px auto 0 !important;padding:8px 20px !important;border-radius:20px;' +
+    'background:rgba(255,255,255,.6) !important;-webkit-backdrop-filter:saturate(1.8) blur(22px);backdrop-filter:saturate(1.8) blur(22px);box-shadow:0 0 0 1px rgba(4,20,49,.06),0 8px 28px rgba(4,20,49,.07)}' +
+    '#pf-nav.dark:not(.menu).cmp .pf-navin > div{background:rgba(5,22,54,.5) !important;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 8px 28px rgba(0,0,0,.25)}' +
+    '}';
+  document.head.appendChild(st);
   function run() {
     raf = 0;
     var desk = document.getElementById('pf-nav'), ph = document.getElementById('pm-nav');
@@ -36,6 +49,7 @@
     var w = document.documentElement.clientWidth, score = 0;
     [.12, .5, .88].forEach(function (f) { score += probe(Math.round(w * f), y, navEl); });
     var dark = score >= 2;
+    if (desk) desk.classList.toggle('cmp', scrollY > 40);
     if (desk && desk.offsetHeight) desk.classList.toggle('dark', dark && !desk.classList.contains('menu'));
     if (ph) {
       var sheet = document.getElementById('pm-sheet');
