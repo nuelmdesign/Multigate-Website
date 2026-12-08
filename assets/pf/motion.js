@@ -293,7 +293,9 @@
     nav.classList.toggle('dark', !menuOpen && (covering === 'header' || covering === 'mission' || covering === 'scrollh' || covering === 'footer'));
 
     // hero text drifts slightly slower than the page
-    heroText.style.translate = '0 ' + (sy * .1 - 44) + 'px';
+    /* on a short window lift the block so the heading, subtext and button always sit inside the first screen (design px: button bottom is at 832) */
+    var lift = Math.max(0, Math.min(430, 832 - (vh / S - 56)));
+    heroText.style.translate = '0 ' + (sy * .1 - 44 - lift) + 'px';
 
     var rr = cardsRow.getBoundingClientRect(), cy = rr.top + rr.height / 2;
     // problem cards: moved by horizontal swipe / drag only (see problemSwipe)
