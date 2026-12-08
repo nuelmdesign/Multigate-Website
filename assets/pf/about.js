@@ -107,7 +107,7 @@
   }
 
 
-  var sfx = { on: true, ctx: null, last: 0 };
+  var sfx = { on: false, ctx: null, last: 0 };
   try { if (localStorage.getItem('pf-sound') === 'off') sfx.on = false; } catch (e) {}
   function unlockAudio() {
     if (!sfx.ctx) { try { sfx.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
@@ -469,7 +469,7 @@
   }
 
   /* ================= boot ================= */
-  buttons(); footerBleed(); footerRebuild(); soundToggle(); hoverFx(); megaMenu(); reveals(); layout();
+  buttons(); footerBleed(); footerRebuild(); hoverFx(); megaMenu(); reveals(); layout();
   /* mark the current page in the menu */
   var cur = null;
   addEventListener('scroll', function () { if (!rafPending) { rafPending = true; requestAnimationFrame(function () { rafPending = false; update(); }); } }, { passive: true });

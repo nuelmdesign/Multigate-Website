@@ -785,7 +785,7 @@
 
 
   /* ---------- footer: real link columns that light up as a group, newsletter, legal; plus a soft hover tick ---------- */
-  var sfx = { on: true, ctx: null, last: 0 };
+  var sfx = { on: false, ctx: null, last: 0 };
   try { if (localStorage.getItem('pf-sound') === 'off') sfx.on = false; } catch (e) {}
   function unlockAudio() {
     if (!sfx.ctx) { try { sfx.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
@@ -1120,7 +1120,7 @@
   window.__pfBook = openBooking;
 
   /* ================= boot ================= */
-  problemSwipe(); fixLogos(); padEighty(); bleedHero(); footerBleed(); marquee(); blueLine(); netClip(); padClips(); stackInit(); layout(); setup(); linkNews(); buttons(); countUps(); dashLive(); fxVideo(); dotClicks(); shiftInit(); useCaseControl(); footerRebuild(); soundToggle(); hoverFx(); megaMenu(); cardArrows(); problemMotion(); lottieCards(); heroGlobe();
+  problemSwipe(); fixLogos(); padEighty(); bleedHero(); footerBleed(); marquee(); blueLine(); netClip(); padClips(); stackInit(); layout(); setup(); linkNews(); buttons(); countUps(); dashLive(); fxVideo(); dotClicks(); shiftInit(); useCaseControl(); footerRebuild(); hoverFx(); megaMenu(); cardArrows(); problemMotion(); lottieCards(); heroGlobe();
   dotGlobe();
   aurora(ftRoot, ftRoot.children[1], [-1300, 800, 4040, 400], { blend: 'screen', opacity: .1, c1: [.05, .25, 1], c2: [.1, .85, 1] });
   aurora(linear, linear.children[0], [0, 0, 1440, 503], { opacity: .12, c1: [.45, .65, 1], c2: [.35, .85, 1] });

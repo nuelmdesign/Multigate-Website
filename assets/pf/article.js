@@ -107,7 +107,7 @@
   }
 
 
-  var sfx = { on: true, ctx: null, last: 0 };
+  var sfx = { on: false, ctx: null, last: 0 };
   try { if (localStorage.getItem('pf-sound') === 'off') sfx.on = false; } catch (e) {}
   function unlockAudio() {
     if (!sfx.ctx) { try { sfx.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
@@ -375,7 +375,7 @@
   }
 
   /* ================= boot ================= */
-  render(); buttons(); footerBleed(); footerRebuild(); soundToggle(); hoverFx(); megaMenu(); reveals(); layout();
+  render(); buttons(); footerBleed(); footerRebuild(); hoverFx(); megaMenu(); reveals(); layout();
   addEventListener('hashchange', function () { render(); layout(); scrollTo(0, 0); update(); });
   addEventListener('scroll', function () { if (!rafPending) { rafPending = true; requestAnimationFrame(function () { rafPending = false; update(); }); } }, { passive: true });
   addEventListener('resize', function () { vh = innerHeight; setTimeout(function () { layout(); update(); }, 30); });
