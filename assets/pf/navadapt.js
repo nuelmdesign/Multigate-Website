@@ -32,6 +32,7 @@
      condenses into a centred glass bar that floats over whatever passes beneath. Below 1441px the scaled design layout is kept. */
   var st = document.createElement('style');
   st.textContent =
+    '#pf-nav .pf-navin > div > div:last-child{gap:8px !important}' +
     '@media (min-width:1441px){' +
     '#pf-nav:not(.menu) .pf-navin > div{width:100% !important;max-width:none !important;padding-left:32px !important;padding-right:32px !important;margin:0 auto !important;border-radius:0;border-bottom:1px solid transparent !important;' +
     'transition:width .5s cubic-bezier(.2,.7,.2,1),margin .5s cubic-bezier(.2,.7,.2,1),padding .5s cubic-bezier(.2,.7,.2,1),border-radius .5s,background-color .4s,box-shadow .4s}' +
