@@ -22,12 +22,12 @@
 .bl-feat:hover .bl-go { opacity: 1; transform: none; }
 
 /* filter and grid */
-.bl-flow { position: absolute; left: 100px; top: 80px; width: 1240px; display: flex; flex-direction: column; gap: 80px; align-items: center; }
-.bl-tabs { align-self: stretch; display: flex; gap: 24px; align-items: flex-end; }
-.bl-tab { padding: 0; border: 0; background: none; cursor: pointer; font: 500 32px/40px "DM Sans", sans-serif; letter-spacing: -.64px; color: #bec1c9; transition: color .25s; white-space: nowrap; }
-.bl-tab:hover { color: #76797f; }
-.bl-tab.on { color: #232426; }
-.bl-tab sup { margin-left: 6px; font: 500 12px/1 "JetBrains Mono", monospace; letter-spacing: 0; vertical-align: super; opacity: .8; }
+.bl-flow { position: absolute; left: 100px; top: 80px; width: 1240px; display: flex; flex-direction: column; gap: 56px; align-items: center; }
+.bl-tabs { align-self: stretch; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.bl-tab { height: 48px; padding: 0 26px; border: 0; border-radius: 999px; background: transparent; cursor: pointer; font: 500 17px/1 "DM Sans", sans-serif; letter-spacing: -.17px; color: #76797f; transition: background-color .25s, color .25s; white-space: nowrap; }
+.bl-tab:hover { background: #f3f3f5; color: #232426; }
+.bl-tab.on, .bl-tab.on:hover { background: #1362f5; color: #fff; }
+.bl-tab sup { display: none; }
 .bl-grid { display: grid; grid-template-columns: repeat(3, 391.3px); gap: 80px 30px; width: 100%; justify-content: start; }
 .bl-card { display: block; color: inherit; text-decoration: none; }
 .bl-img { width: 391.3px; height: 276px; overflow: hidden; margin-bottom: 33.5px; background: #eff0f2; }
@@ -60,11 +60,12 @@
   .bm-au .n { font: 500 15.5px/22px "DM Sans", sans-serif; color: #232426; }
   .bm-au .r { font: 400 13.5px/18px "DM Sans", sans-serif; color: #76797f; }
   #bm-list { background: #fff; padding: 44px 20px 72px; }
-  .bm-tabs { display: flex; gap: 10px; margin: 0 -20px; padding: 2px 20px 6px; overflow-x: auto; scrollbar-width: none; }
+  .bm-tabs { display: flex; gap: 6px; margin: 0 -20px; padding: 2px 20px 6px; overflow-x: auto; scrollbar-width: none; }
   .bm-tabs::-webkit-scrollbar { display: none; }
-  .bm-tabs button { flex: none; height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid #eff0f2; background: #fff; font: 500 15px/1 "DM Sans", sans-serif; color: #76797f; cursor: pointer; transition: background .25s, color .25s; }
-  .bm-tabs button sup { margin-left: 6px; font: 500 10.5px/1 "JetBrains Mono", monospace; vertical-align: super; opacity: .75; }
-  .bm-tabs button.on { background: #041431; border-color: #041431; color: #fff; }
+  .bm-tabs button { flex: none; height: 42px; padding: 0 20px; border-radius: 999px; border: 0; background: transparent; font: 500 15px/1 "DM Sans", sans-serif; color: #76797f; cursor: pointer; transition: background .25s, color .25s; }
+  .bm-tabs button sup { display: none; }
+  .bm-tabs button:active { background: #f3f3f5; }
+  .bm-tabs button.on { background: #1362f5; color: #fff; }
   .bm-cards { margin-top: 28px; display: flex; flex-direction: column; gap: 44px; }
   .bm-card { display: block; color: inherit; text-decoration: none; }
   .bm-img { aspect-ratio: 391 / 276; overflow: hidden; background: #eff0f2; margin-bottom: 20px; }
