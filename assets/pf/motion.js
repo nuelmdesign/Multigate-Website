@@ -780,7 +780,7 @@
     });
     var base = ftRoot.children[0]; if (base) { base.style.left = '-3000px'; base.style.right = '-3000px'; base.style.display = 'none'; }
     var glow = kids.filter(function (k) { return /h-\[520px\]/.test(k.className); })[0];
-    if (glow) { glow.style.top = '1303px'; glow.style.left = '-1500px'; glow.style.width = '4440px'; glow.style.opacity = '.42'; }
+    if (glow) { glow.style.top = '1083px'; glow.style.left = '-1500px'; glow.style.width = '4440px'; glow.style.opacity = '.42'; }
   }
 
 
@@ -835,9 +835,11 @@
       '<div class="pf2-top">' +
         '<div class="pf2-logo"><img class="pf-wm" src="assets/pf/logo-white.png" alt="Multigate"></div>' +
         '<p class="pf2-tag">The trusted network powering African treasury and trade.</p>' +
-        '<div class="pf-fc pf2-c" style="left:640px">' + grp('Platform', ['Multigate system', 'Payables Financing', 'For banks']) + grp('Trust', ['Licences', 'Certifications', 'Swift']) + '</div>' +
-        '<div class="pf-fc pf2-c" style="left:865px">' + grp('Network', ['Coverage', 'Financiers', 'For payment companies and platforms', 'Developers']) + grp('Company', ['About', 'Leadership', 'Insights', 'Careers']) + '</div>' +
-        '<div class="pf-fc pf2-c" style="left:1090px">' + grp('Get started', ['Book a Review', 'Sign In']) + '</div>' +
+        '<div class="pf-fc pf2-c" style="left:480px">' + grp('Platform', ['Multigate system', 'Payables Financing', 'For banks']) + '</div>' +
+        '<div class="pf-fc pf2-c" style="left:660px">' + grp('Network', ['Coverage', 'Financiers', 'For payment companies and platforms', 'Developers']) + '</div>' +
+        '<div class="pf-fc pf2-c" style="left:840px">' + grp('Trust', ['Licences', 'Certifications', 'Swift']) + '</div>' +
+        '<div class="pf-fc pf2-c" style="left:1020px">' + grp('Company', ['About', 'Leadership', 'Insights', 'Careers']) + '</div>' +
+        '<div class="pf-fc pf2-c" style="left:1200px">' + grp('Get started', ['Book a Review', 'Sign In']) + '</div>' +
       '</div>' +
       '<div class="pf-frule"></div>' +
       '<div class="pf2-bot"><span>© 2026 Multigate Holdings Ltd</span><div class="pf-fsoc"><a href="#" aria-label="LinkedIn">' + li + '</a></div></div>' +
@@ -1120,7 +1122,7 @@
   /* ================= boot ================= */
   problemSwipe(); fixLogos(); padEighty(); bleedHero(); footerBleed(); marquee(); blueLine(); netClip(); padClips(); stackInit(); layout(); setup(); linkNews(); buttons(); countUps(); dashLive(); fxVideo(); dotClicks(); shiftInit(); useCaseControl(); footerRebuild(); soundToggle(); hoverFx(); megaMenu(); cardArrows(); problemMotion(); lottieCards(); heroGlobe();
   dotGlobe();
-  aurora(ftRoot, ftRoot.children[1], [-1300, 1020, 4040, 400], { blend: 'screen', opacity: .1, c1: [.05, .25, 1], c2: [.1, .85, 1] });
+  aurora(ftRoot, ftRoot.children[1], [-1300, 800, 4040, 400], { blend: 'screen', opacity: .1, c1: [.05, .25, 1], c2: [.1, .85, 1] });
   aurora(linear, linear.children[0], [0, 0, 1440, 503], { opacity: .12, c1: [.45, .65, 1], c2: [.35, .85, 1] });
   var rafPending = false;
   function req() { if (!rafPending) { rafPending = true; requestAnimationFrame(function () { rafPending = false; update(); }); } }
