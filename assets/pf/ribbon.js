@@ -28,7 +28,7 @@
     cv = document.createElement('canvas');
     cv.setAttribute('aria-hidden', 'true');
     cv.style.cssText = 'position:absolute;left:0;width:100%;pointer-events:none;display:block;z-index:0';
-    sec.insertBefore(cv, inner);
+    sec.appendChild(cv);   /* last child: the page scripts treat the section's first child as the footer canvas */
   }
   var ctx = cv.getContext('2d');
   var st = { mx: -1, sx: .5, vis: false }, S = 1, WD = 1440, HD = 640, TOP = 20;   /* design px: canvas spans footer y 20 to 660 */
