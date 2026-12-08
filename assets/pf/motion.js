@@ -1038,21 +1038,21 @@
     brief: '<rect x="3" y="6" width="14" height="10" rx="1.5"/><path d="M7.5 6V4.5h5V6M3 10.5h14"/>'
   };
   var MENUS = [
-    { name: 'Product', feat: { img: 'assets/pf/scrollh-fb47a.svg', t: 'See your money', c: 'A live view of cash across every bank you use.' }, secs: [
-      { l: 'Accounts', i: [['Named virtual accounts', 'Give each customer their own account details', 'acct'], ['Cash visibility', 'One live view of cash across your banks', 'eye']] },
-      { l: 'Payments', i: [['Payments and FX', 'Collect, convert and pay across African markets', 'swap']] },
-      { l: 'Financing', i: [['Payables Financing', 'Get suppliers paid early while you keep your terms', 'coin']] },
-      { l: 'Treasury', i: [['Treasury management system', 'See and control your money across your banks', 'chart']] }] },
-    { name: 'Solutions', feat: { img: 'assets/pf/scrollh-8918e.svg', t: 'Pay suppliers early', c: 'Early payment on invoices you have already approved, with your payment terms unchanged.' }, secs: [
-      { l: 'Visibility', i: [['See your cash', 'Balances across banks and currencies in one place', 'eye'], ['Reconcile faster', 'Match incoming payments to invoices automatically', 'doc']] },
-      { l: 'Move money', i: [['Pay and collect in Africa', 'Local collections, currency conversion and payouts', 'swap'], ['Pay suppliers early', 'Early payment on approved invoices', 'coin']] },
-      { l: 'Control', i: [['Approvals and controls', 'Approve and send payments from one screen', 'shield']] }] },
-    { name: 'Who we serve', feat: { img: 'assets/pf/scrollh-ff863.svg', t: 'One network', c: 'Corporates, financiers, banks and financial institutions on one network.' }, secs: [
-      { l: 'Businesses', i: [['Corporates', 'One interface to all your banks, payments and financing', 'brief']] },
-      { l: 'Institutions', i: [['Financiers', 'Fund supplier invoices that large buyers have already approved', 'coin'], ['Banks', 'Give corporate clients ERP connectivity and ISO 20022 messaging, ready-made', 'bank'], ['Financial Institutions', 'Collect, pay out and convert in African currencies through one API', 'users']] }] },
-    { name: 'Company', feat: { img: 'assets/pf/scrollh-800c1.svg', t: 'Building the network', c: 'Reflections from our team on Africa’s treasury and trade network.' }, secs: [
-      { l: 'Company', i: [['About us', 'Who we are and why we built Multigate', 'users', 'about.html'], ['Leadership', 'The people building the network', 'users'], ['Careers', 'Join the team', 'brief']] },
-      { l: 'Resources', i: [['News and Insights', 'News, analysis and expert views', 'doc', 'blog.html'], ['Trust Centre', 'Licences, certifications and security', 'shield', 'licences.html']] }] }
+    { name: 'Product', feat: { img: 'assets/pf/scrollh-fb47a.svg', t: 'See your money', c: 'Live cash view across all your banks' }, secs: [
+      { l: 'Accounts', i: [['Named virtual accounts', 'A dedicated account per customer', 'acct'], ['Cash visibility', 'One live view across your banks', 'eye']] },
+      { l: 'Payments', i: [['Payments and FX', 'Collect, convert and pay in Africa', 'swap']] },
+      { l: 'Financing', i: [['Payables Financing', 'Get suppliers paid early', 'coin']] },
+      { l: 'Treasury', i: [['Treasury management system', 'Control your money across banks', 'chart']] }] },
+    { name: 'Solutions', feat: { img: 'assets/pf/scrollh-8918e.svg', t: 'Pay suppliers early', c: 'Early payment, terms unchanged' }, secs: [
+      { l: 'Visibility', i: [['See your cash', 'All your balances in one place', 'eye'], ['Reconcile faster', 'Match payments to invoices', 'doc']] },
+      { l: 'Move money', i: [['Pay and collect in Africa', 'Collections, FX and payouts', 'swap'], ['Pay suppliers early', 'Early pay on approved invoices', 'coin']] },
+      { l: 'Control', i: [['Approvals and controls', 'Approve and send from one screen', 'shield']] }] },
+    { name: 'Who we serve', feat: { img: 'assets/pf/scrollh-ff863.svg', t: 'One network', c: 'Corporates, banks and financiers' }, secs: [
+      { l: 'Businesses', i: [['Corporates', 'Banks, payments and financing', 'brief']] },
+      { l: 'Institutions', i: [['Financiers', 'Fund invoices buyers have approved', 'coin'], ['Banks', 'ERP connectivity and ISO 20022', 'bank'], ['Financial Institutions', 'Collections and payouts via one API', 'users']] }] },
+    { name: 'Company', feat: { img: 'assets/pf/scrollh-800c1.svg', t: 'Building the network', c: 'Reflections from our team' }, secs: [
+      { l: 'Company', i: [['About us', 'Who we are and why we exist', 'users', 'about.html'], ['Leadership', 'The people building the network', 'users'], ['Careers', 'Join the team', 'brief']] },
+      { l: 'Resources', i: [['News and Insights', 'News, analysis and expert views', 'doc', 'blog.html'], ['Trust Centre', 'Licences, certifications, security', 'shield', 'licences.html']] }] }
   ];
   window.PF_MENUS = MENUS;
   function megaMenu() {
