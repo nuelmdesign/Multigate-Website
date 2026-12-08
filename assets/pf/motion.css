@@ -312,7 +312,7 @@ video.pf-vid { position: absolute; object-fit: cover; }
 /* mega menu v3: a floating rounded card under the navigation bar (icon, title, description, featured story) */
 #pf-mbd { background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 #pf-ind { display: none !important; }
-#pf-mega { left: 0; right: auto; width: max-content; max-width: calc(100vw - 32px); background: #fff; border: 1px solid #e8eaee; border-radius: 22px; overflow: hidden;
+#pf-mega { left: 0; right: auto; width: max-content; background: #fff; border: 1px solid #e8eaee; border-radius: 22px; overflow: hidden;
   box-shadow: 0 24px 60px -20px rgba(4,20,49,.22), 0 2px 8px rgba(4,20,49,.05); clip-path: none; transform: translateY(-8px) scale(.985); transform-origin: 30px 0; opacity: 0; visibility: hidden;
   transition: opacity .25s, transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s .35s, left .35s cubic-bezier(.2,.7,.2,1); }
 #pf-mega.open { transform: none; opacity: 1; visibility: visible; transition: opacity .25s, transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s, left .35s cubic-bezier(.2,.7,.2,1); }

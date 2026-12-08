@@ -1083,7 +1083,8 @@
       var r = navEl.getBoundingClientRect(), z = S < 1 ? S : 1;
       panel.style.zoom = z === 1 ? '' : z;
       panel.style.top = (r.bottom + 8) / z + 'px'; bd.style.top = r.bottom + 'px';
-      var w = panel.getBoundingClientRect().width / z, vw = document.documentElement.clientWidth / z;
+      var vw = document.documentElement.clientWidth / z; panel.style.maxWidth = (vw - 32) + 'px';
+      var w = panel.offsetWidth;
       var t = menuIdx >= 0 ? items[menuIdx].getBoundingClientRect() : null;
       var left = t ? t.left / z - 30 : 16;
       panel.style.left = Math.max(16, Math.min(left, vw - w - 16)) + 'px';
