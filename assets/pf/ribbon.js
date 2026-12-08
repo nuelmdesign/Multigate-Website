@@ -36,7 +36,7 @@
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     if (phone) { W = cv.offsetWidth; H = cv.offsetHeight; WD = W; HD = H; S = 1; }
     else {
-      var cw = document.documentElement.clientWidth; S = Math.min(1, cw / 1440); WD = cw / S; HD = 640;
+      var cw = document.documentElement.clientWidth; S = Math.min(1.33, cw / 1440); WD = cw / S; HD = 640;
       cv.style.top = TOP * S + 'px'; cv.style.height = HD * S + 'px';
       W = cw; H = HD * S;
     }

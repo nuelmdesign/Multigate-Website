@@ -2,11 +2,11 @@
 (function () {
   var W = 1440;
   function fit() {
-    var s = Math.min(1, document.documentElement.clientWidth / W);
+    var s = Math.min(1.33, document.documentElement.clientWidth / W);
     document.querySelectorAll('.pf-sec').forEach(function (sec) {
       var h = parseFloat(sec.style.getPropertyValue('--h'));
       var inner = sec.firstElementChild;
-      inner.style.zoom = s < 1 ? s : '';
+      inner.style.zoom = s !== 1 ? s : '';
       sec.style.height = h * s + 'px';
       inner.style.marginLeft = s < 1 ? '0' : '';
     });

@@ -15,7 +15,7 @@
   if (!sec.header) return;
   var inn = function (id) { return sec[id].firstElementChild; };
   var S = 1, vh = innerHeight, sy = 0;
-  var fit = function () { S = Math.min(1, document.documentElement.clientWidth / W); };
+  var fit = function () { S = Math.min(1.33, document.documentElement.clientWidth / W); };
   var H = function (id) { return parseFloat(sec[id].style.getPropertyValue('--h')); };
 
   /* ---------- helpers ---------- */
@@ -81,7 +81,7 @@
   var navIn = document.createElement('div'); navIn.className = 'pf-navin';
   nav.appendChild(navIn); document.body.appendChild(nav); navIn.appendChild(navEl);
   Object.assign(navEl.style, { paddingLeft: '80px', paddingRight: '80px', position: 'relative', left: '0', top: '0', transform: 'none', background: 'transparent', borderBottom: '0', transformOrigin: '0 0' });
-  var navH = function () { return 80 * S; };
+  var navH = function () { return 80 * Math.min(S, 1); };
   function layoutNav() {
     navIn.style.height = navH() + 'px';
     navEl.style.transform = S < 1 ? 'scale(' + S + ')' : 'none';
@@ -221,13 +221,13 @@
       var blue = /18, 97, 242|19, 98, 245/.test(bg);
       b.style.setProperty('--hf', blue ? '#041431' : (/4, 20, 49/.test(bg) ? '#1262f3' : '#041431'));
       var enter = function (e) {
-        var r = b.getBoundingClientRect(), k = S < 1 ? S : 1;
+        var r = b.getBoundingClientRect(), k = S;
         b.style.setProperty('--x', (e.clientX - r.left) / k + 'px'); b.style.setProperty('--y', (e.clientY - r.top) / k + 'px');
         b.style.setProperty('--d', Math.hypot(r.width, r.height) / k * 2.3 + 'px'); b.classList.add('hov');
       };
       b.addEventListener('pointerenter', enter);
       b.addEventListener('pointerleave', function (e) {
-        var r = b.getBoundingClientRect(), k = S < 1 ? S : 1;
+        var r = b.getBoundingClientRect(), k = S;
         b.style.setProperty('--x', (e.clientX - r.left) / k + 'px'); b.style.setProperty('--y', (e.clientY - r.top) / k + 'px'); b.classList.remove('hov'); b.style.transform = '';
       });
       if (b.closest('#pf-nav') == null) b.addEventListener('pointermove', function (e) {
@@ -1069,7 +1069,7 @@
     function place() {
       var r = nav.getBoundingClientRect();
       panel.style.top = r.bottom + 'px'; bd.style.top = r.bottom + 'px';
-      inner.style.zoom = S < 1 ? S : '';
+      inner.style.zoom = S !== 1 ? S : '';
     }
     function mark(i) {
       items.slice(0, 4).forEach(function (it, k) {
