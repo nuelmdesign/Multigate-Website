@@ -1,0 +1,13 @@
+/* One call-to-action size across the whole site: 44px tall, sized to its label, fully rounded, 14px label.
+   (The navigation buttons are a separate 36px size.) Change --cta-h to resize every CTA at once. */
+:root { --cta-h: 44px; }
+[class*="bg-[#1261f2]"][class*="rounded-["], [class*="bg-[#1362f5]"][class*="rounded-["], .bl-more, .ar-end {
+  box-sizing: border-box; height: var(--cta-h) !important; min-height: 0 !important; width: auto !important; min-width: 140px;
+  padding: 0 20px 0 24px !important; border-radius: 999px !important; gap: 14px; display: inline-flex; align-items: center; justify-content: space-between;
+}
+[class*="bg-[#1261f2]"][class*="rounded-["] > p, [class*="bg-[#1362f5]"][class*="rounded-["] > p { font-size: 14px !important; line-height: 1 !important; margin: 0; }
+.bl-more, .ar-end { font-size: 14px !important; line-height: 1 !important; }
+@media (max-width: 767px) {
+  .pm-pill, .pm-pill.sm { height: var(--cta-h) !important; font-size: 14px !important; }
+  .pm-pill.sm { padding: 0 22px; }
+}
