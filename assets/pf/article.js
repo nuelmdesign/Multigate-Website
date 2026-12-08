@@ -290,43 +290,54 @@
     var inner = document.createElement('div'); inner.className = 'pfm-in'; panel.appendChild(inner);
     var arrow = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
     function html(m) {
-      var cols = m.secs.map(function (sec, i) {
-        return '<div class="pfm-col"><div class="pfm-cl">' + sec.l + '</div><div class="pfm-cs">' + sec.i.map(function (it) { return '<a href="' + (it[3] || '#') + '" class="pfm-lk">' + it[0] + '</a>'; }).join('') + '</div><div class="pfm-cn">0' + (i + 1) + '</div></div>';
-      });
-      while (cols.length < 5) cols.push('<div class="pfm-col pfm-empty"></div>');
-      return cols.join('');
+      var secs = m.secs;
+      if (m.name === 'Product') secs = [{ l: 'Platform', i: [].concat.apply([], m.secs.map(function (s) { return s.i; })) }];
+      var cols = secs.map(function (sec) {
+        return '<div class="pfm-sec' + (sec.i.length > 3 ? ' two' : '') + '"><div class="pfm-l">' + sec.l + '</div><div class="pfm-items">' + sec.i.map(function (it) {
+          return '<a href="' + (it[3] || '#') + '" class="pfm-it"><span class="pfm-ico"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + (IC[it[2]] || IC.doc) + '</svg></span><span class="pfm-tx"><b>' + it[0] + '</b><i>' + it[1] + '</i></span></a>';
+        }).join('') + '</div></div>';
+      }).join('');
+      var f = m.feat;
+      var feat = f ? '<a href="#" class="pfm-feat"><div class="pfm-fl">Featured</div><div class="pfm-card"><img src="' + f.img + '" alt=""></div><b>' + f.t + '</b><p>' + f.c + '</p></a>' : '';
+      return '<div class="pfm-main">' + cols + '</div>' + feat;
     }
+    /* the panel is a floating rounded card just under the navigation bar, lined up under the item that opened it */
     function place() {
-      var r = nav.getBoundingClientRect();
-      panel.style.top = r.bottom + 'px'; bd.style.top = r.bottom + 'px';
-      inner.style.zoom = S < 1 ? S : '';
+      var r = navEl.getBoundingClientRect(), z = S < 1 ? S : 1;
+      panel.style.zoom = z === 1 ? '' : z;
+      panel.style.top = (r.bottom + 8) / z + 'px'; bd.style.top = r.bottom + 'px';
+      var w = panel.getBoundingClientRect().width / z, vw = document.documentElement.clientWidth / z;
+      var t = menuIdx >= 0 ? items[menuIdx].getBoundingClientRect() : null;
+      var left = t ? t.left / z - 30 : 16;
+      panel.style.left = Math.max(16, Math.min(left, vw - w - 16)) + 'px';
     }
     function mark(i) {
       items.slice(0, 4).forEach(function (it, k) {
         var on = k === i, ch = it.querySelector('[class*="w-[10px]"]');
         it.setAttribute('aria-expanded', String(on)); if (ch) { ch.style.transition = 'transform .35s cubic-bezier(.2,.7,.2,1)'; ch.style.transform = on ? 'rotate(180deg)' : ''; }
       });
-      if (i >= 0) { var r = items[i].getBoundingClientRect(); ind.style.left = (r.left + r.width / 2 - 14) + 'px'; ind.style.opacity = '1'; } else ind.style.opacity = '0';
     }
     function open(i) {
-      place();
       var fresh = !menuOpen;
       if (menuIdx !== i) {
         inner.style.opacity = '0'; inner.style.transform = 'translateY(-6px)';
         setTimeout(function () {
           inner.innerHTML = html(MENUS[i]);
           $$('a', inner).forEach(function (a) { a.addEventListener('click', function (e) { if (a.getAttribute('href') === '#') e.preventDefault(); close(); }); });
-          $$('.pfm-lk', inner).forEach(function (a) { a.addEventListener('pointerenter', tick); });
+          $$('.pfm-it', inner).forEach(function (a) { a.addEventListener('pointerenter', tick); });
+          place();
           void inner.offsetWidth; inner.style.opacity = '1'; inner.style.transform = 'none';
-          $$('.pfm-col > *', inner).forEach(function (el, k) { el.style.animation = 'pfmin .55s cubic-bezier(.2,.7,.2,1) ' + (k * 22) + 'ms both'; });
-        }, fresh ? 0 : 140);
+          $$('.pfm-sec, .pfm-feat', inner).forEach(function (el, k) { el.style.animation = 'pfmin .5s cubic-bezier(.2,.7,.2,1) ' + (k * 40) + 'ms both'; });
+        }, fresh ? 0 : 120);
       }
       menuIdx = i; menuOpen = true; menuY = scrollY;
-      panel.classList.add('open'); bd.classList.add('open'); nav.classList.remove('hide', 'dark'); nav.classList.add('stuck', 'menu'); mark(i);
+      if (fresh) { inner.innerHTML = html(MENUS[i]); $$('a', inner).forEach(function (a) { a.addEventListener('click', function (e) { if (a.getAttribute('href') === '#') e.preventDefault(); close(); }); }); }
+      place();
+      panel.classList.add('open'); bd.classList.add('open'); nav.classList.remove('hide'); nav.classList.add('stuck', 'mopen'); mark(i);
     }
     function close() {
       if (!menuOpen) return;
-      menuOpen = false; menuIdx = -1; panel.classList.remove('open'); bd.classList.remove('open'); nav.classList.remove('menu'); mark(-1);
+      menuOpen = false; menuIdx = -1; panel.classList.remove('open'); bd.classList.remove('open'); nav.classList.remove('mopen'); mark(-1);
     }
     window.__pfCloseMenu = close;
     items.slice(0, 4).forEach(function (it, k) {
@@ -371,7 +382,7 @@
     nav.classList.toggle('stuck', sy > 24);
     if (menuOpen) { nav.classList.remove('hide'); if (Math.abs(sy - menuY) > 40 && window.__pfCloseMenu) window.__pfCloseMenu(); } else if (sy > 160 && dy > 4) nav.classList.add('hide'); else if (dy < -4 || sy <= 160) nav.classList.remove('hide');
     var r = sec.footer.getBoundingClientRect();
-    nav.classList.toggle('dark', !menuOpen);
+    nav.classList.toggle('dark', true);
   }
 
   /* ================= boot ================= */
