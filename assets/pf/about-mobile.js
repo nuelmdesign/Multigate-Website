@@ -75,6 +75,7 @@
 
     '<section id="ab-story">' + eb('Our purpose', 'dk') + '<h2 class="ab-h pm-rv" style="--d:70ms">' + txt($$('.ab2-ph')[0]) + '</h2>' +
     '<div class="ab-copy">' + story.map(function (t, i) { return '<p class="pm-rv" style="--d:' + (i * 60) + 'ms">' + t + '</p>'; }).join('') + '</div>' +
+    '<div class="ab-office pm-rv" role="img" aria-label="The Multigate office"><img src="assets/pf/about/office.webp" alt=""></div>' +
     '<blockquote class="ab-q pm-rv">' + QUOTE + '</blockquote>' +
     '<div class="ab-mv">' + eb('Our vision', 'dk') + '<p class="ab-mvt pm-rv" style="--d:70ms">' + VISION + '</p></div>' +
     '<div class="ab-mv">' + eb('Our mission', 'dk') + '<p class="ab-mvt pm-rv" style="--d:70ms">' + MISSION + '</p></div></section>' +

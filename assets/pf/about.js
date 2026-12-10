@@ -442,6 +442,7 @@
     rise(eb(P('Our purpose', story)), { y: 16 });
     words(P('Connecting Africa', story), { each: 55 });
     $$('p', story).filter(function (p) { return /leading-\[30px\]/.test(p.className) && p.textContent.replace(/​/g, '').trim(); }).forEach(function (p, i) { rise(p, { y: 26, delay: 120 + i * 110 }); });
+    $$('.ab2-office', story).forEach(function (o) { rise(o, { y: 40, dur: 1400, trigger: o }); });
     var sig = null; $$('.ab2-map', story).forEach(function (m) { rise(m, { y: 40, dur: 1400, trigger: m }); });
     if (sig) { sig.style.clipPath = 'inset(0 100% 0 0)'; var sg = function () { sig.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], { duration: 1500, delay: 300, easing: EASE_IO, fill: 'both' }).onfinish = function () { sig.style.clipPath = 'none'; }; }; onView(sig, sg); }
     rise(sig && sig.nextElementSibling, { y: 14, delay: 700, trigger: sig });
