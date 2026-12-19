@@ -9,7 +9,7 @@
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var P = function (txt, root) { return $$('p', root).filter(function (p) { return p.textContent.trim().indexOf(txt) === 0; })[0]; };
-  var ids = ['header', 'careers', 'footer'];
+  var ids = ['header', 'values', 'careers', 'footer'];
   var sec = {}; ids.forEach(function (i) { sec[i] = document.getElementById(i); });
   if (!sec.header) return;
   var inn = function (id) { return sec[id].firstElementChild; };
@@ -151,7 +151,7 @@
     box.style.cssText = 'position:absolute;left:80px;top:548px;width:1280px;';
     var li = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>';
     var xi = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.49l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg>';
-    var grp = function (h, links) { return '<div class="pf2-g"><h5>' + h + '</h5>' + links.map(function (l) { return '<a href="' + (l === 'About' ? 'about.html' : l === 'Licences' ? 'licences.html' : l === 'Insights' ? 'blog.html' : l === 'Careers' ? 'careers.html' : '#') + '">' + l + '</a>'; }).join('') + '</div>'; };
+    var grp = function (h, links) { return '<div class="pf2-g"><h5>' + h + '</h5>' + links.map(function (l) { return '<a href="' + (l === 'About' ? 'about.html' : l === 'Licences' ? 'licences.html' : l === 'Careers' ? 'careers.html' : l === 'Insights' ? 'blog.html' : '#') + '">' + l + '</a>'; }).join('') + '</div>'; };
     box.className += ' pf2';
     box.innerHTML =
       '<div class="pf2-top">' +
@@ -356,6 +356,33 @@
 
   window.__pfBook = openBooking;
 
+
+  /* ================= core values: the section pins and the cards travel sideways as the page scrolls (same as About) ================= */
+  var vIn = inn('values');
+  var vpin = document.createElement('div'); vpin.className = 'pf-pin'; vpin.style.cssText = 'position:relative;z-index:4;background:#fff';
+  sec.values.parentNode.insertBefore(vpin, sec.values); vpin.appendChild(sec.values);
+  sec.values.style.position = 'sticky';
+  var vt = $('.pf-vt', sec.values), vcards = $$('.pf-vc', sec.values);
+  var VKEYS = ['customer-obsession', 'excellence', 'agility-innovation', 'trust-accountability', 'empowerment-ownership'];
+  vcards.forEach(function (c, i) {
+    var old = c.children[1]; c._art = old;
+    if (!window.PF_V3D) return;
+    var w = document.createElement('div'); w.style.cssText = 'position:absolute;left:88px;top:76px;width:340px;height:340px';
+    if (window.PF_V3D.mount(w, VKEYS[i], 340)) { old.style.display = 'none'; c.appendChild(w); c._art = w; }
+  });
+  var travel = 1899, VS = 1, vCur = 0, vTar = 0, vBusy = false;
+  function vRender() {
+    vCur += (vTar - vCur) * .14;
+    if (Math.abs(vTar - vCur) < .0004) vCur = vTar;
+    vt.style.transform = 'translate3d(' + (-vCur * travel) + 'px,0,0)';
+    var cw = document.documentElement.clientWidth;
+    vcards.forEach(function (c) {
+      var r = c.getBoundingClientRect(), mid = (r.left + r.width / 2) / cw - .5;
+      if (c._art) c._art.style.transform = 'translate3d(' + (mid * -34) + 'px,0,0)';
+    });
+    vBusy = vCur !== vTar; if (vBusy) requestAnimationFrame(vRender);
+  }
+
   /* ================= Careers page ================= */
   var flow = $('.cr-flow', sec.careers), tabs = $$('.bl-tab', sec.careers), roles = $$('.cr-role', sec.careers), empty = $('.cr-empty', sec.careers);
   $$('a[href="#"]', sec.careers).forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
@@ -370,7 +397,21 @@
     var tot = flow.getBoundingClientRect().height / S;
     sec.careers.style.setProperty('--h', tot + 'px'); sec.careers.style.height = tot * S + 'px'; inn('careers').style.height = tot + 'px';
   }
-  function layout() { fit(); layoutNav(); careersFit(); }
+  function layout() {
+    fit(); layoutNav();
+    var cw = document.documentElement.clientWidth;
+    VS = Math.min(S, vh / H('values'));
+    vIn.style.zoom = VS;
+    vt.style.transform = 'none';
+    var hs = H('values') * VS;
+    sec.values.style.height = hs + 'px';
+    sec.values.style.top = Math.max(0, (vh - hs) / 2) + 'px';
+    var tr = vt.getBoundingClientRect();
+    travel = Math.max(0, (tr.right + 100 * VS - cw) / VS);
+    vpin.style.height = (hs + travel * VS) + 'px';
+    vRender();
+    careersFit();
+  }
 
   /* team filter: roles that do not match leave, the rest rise back in */
   function setFilter(f) {
@@ -388,14 +429,13 @@
 
   function reveals() {
     if (reduce) return;
+    var vl = $('.ab2-vh', sec.values);
+    if (vl) $$('p, div', vl).filter(function (n) { return n.children.length === 0 || n.tagName === 'P'; }).forEach(function (n, i) { rise(n, { y: 16, delay: i * 90, trigger: vl }); });
     $$('.cr-hd', sec.careers).forEach(function (h) { rise(h, { y: 24, trigger: h, dur: 1000 }); });
-    stagger($$('.cr-vc', sec.careers), { y: 36, each: 90, dur: 1000, group: $('.cr-vgrid', sec.careers) });
     rise($('.cr-office', sec.careers), { y: 40, dur: 1400, trigger: $('.cr-office', sec.careers) });
     stagger($$('.cr-pc', sec.careers), { y: 36, each: 90, dur: 1000, group: $('.cr-pgrid', sec.careers) });
     rise($('.cr-tabs', sec.careers), { y: 18 });
     roles.forEach(function (r, i) { rise(r, { y: 22, delay: i * 60, trigger: r, dur: 900 }); });
-    rise($('.cr-open', sec.careers), { y: 28 });
-    stagger($$('.cr-hs', sec.careers), { y: 30, each: 100, dur: 1000, group: $('.cr-hgrid', sec.careers) });
   }
 
   var lastY = 0, rafPending = false;
@@ -407,7 +447,7 @@
     nav.classList.toggle('stuck', sy > 24);
     if (menuOpen) { nav.classList.remove('hide'); if (Math.abs(sy - menuY) > 40 && window.__pfCloseMenu) window.__pfCloseMenu(); } else if (sy > 160 && dy > 4) nav.classList.add('hide'); else if (dy < -4 || sy <= 160) nav.classList.remove('hide');
     var r = sec.footer.getBoundingClientRect(), hb = sec.header.getBoundingClientRect();
-    nav.classList.toggle('dark', (r.top <= 40 && r.bottom > 40) || (hb.top <= 40 && hb.bottom - 106 * S > 40));
+    nav.classList.toggle('dark', (r.top <= 40 && r.bottom > 40) || (hb.top <= 40 && hb.bottom - 694 * S > 40));
   }
 
   /* ================= boot ================= */

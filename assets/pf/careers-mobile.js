@@ -56,21 +56,21 @@
   /* ---------- content comes from the desktop markup so there is one source of copy ---------- */
   var dsec = document.getElementById('careers');
   var hero = { eb: txt(document.querySelector('#header p.uppercase')), h: txt(document.querySelector('#header .text-\\[54px\\] p')), p: txt(document.querySelector('#header .text-\\[18px\\] p')) };
-  var vals = $$('.cr-vc', dsec).map(function (c) { return { t: txt(c.querySelector('h3')), d: txt(c.querySelector('p')), img: c.querySelector('img').getAttribute('src') }; });
+  var vsec = document.getElementById('values');
+  var vps = $$('.ab2-vh > p', vsec);
+  var VH = { e: txt($$('.ab2-vh p', vsec)[0]), h: txt(vps[0]), p: txt(vps[1]) };
+  var vals = $$('.pf-vc', vsec).map(function (c) { var p = $$('p', c); return { t: txt(p[0]), d: txt(p[1]), img: c.querySelector('img').getAttribute('src') }; });
   var perks = $$('.cr-pc', dsec).map(function (c) { return { t: txt(c.querySelector('h3')), d: txt(c.querySelector('p')), img: c.querySelector('img').getAttribute('src') }; });
-  var heads = $$('.cr-hd', dsec).map(function (h) { return { e: txt(h.querySelector('.cr-eb')), h: txt(h.querySelector('h2')), p: txt(h.querySelector('p')) }; });
+  var heads = [VH].concat($$('.cr-hd', dsec).map(function (h) { return { e: txt(h.querySelector('.cr-eb')), h: txt(h.querySelector('h2')), p: h.querySelector('p') ? txt(h.querySelector('p')) : '' }; }));
   var OFFICE = txt(dsec.querySelector('.cr-oc p'));
   var tabsD = $$('.bl-tab', dsec).map(function (t) { return { f: t.getAttribute('data-f'), n: txt(t.querySelector('span')), k: txt(t.querySelector('sup')) }; });
   var jobs = $$('.cr-role', dsec).map(function (r) { return { c: r.getAttribute('data-c'), t: txt(r.querySelector('h3')), d: txt(r.querySelector('.cr-rt p')), l: txt(r.querySelector('.cr-rl')), f: txt(r.querySelector('.cr-rf')) }; });
-  var open = { h: txt(dsec.querySelector('.cr-open h3')), p: txt(dsec.querySelector('.cr-open p')), b: txt(dsec.querySelector('.cr-btn')) };
-  var steps = $$('.cr-hs', dsec).map(function (s) { return { n: txt(s.querySelector('span')), t: txt(s.querySelector('h3')), d: txt(s.querySelector('p')) }; });
-
+  
   /* ---------- sections ---------- */
   var top = el('div', 'pm');
   top.innerHTML =
-    '<section id="ab-hero"><img class="ab-glow" src="' + IMG.glow + '" alt=""><div class="ab-ht">' +
-    '<div class="ab-eb lt"><i></i>' + hero.eb + '</div><h1>' + hero.h + '</h1><p>' + hero.p + '</p>' +
-    '<a class="pm-pill" href="#cm-roles">View Open Roles' + arrow + '</a></div><img class="ab-curve" src="' + IMG.curve + '" alt=""></section>' +
+    '<section id="cm-hero"><div class="ab-eb"><i></i>' + hero.eb + '</div><h1>' + hero.h + '</h1><p>' + hero.p + '</p>' +
+    '<a class="pm-pill" href="#cm-roles">View Open Roles' + arrow + '</a></section>' +
 
     '<section class="cm-sec" id="cm-values">' + eb(heads[0].e) + '<h2 class="cm-h pm-rv" style="--d:70ms">' + heads[0].h + '</h2><p class="cm-p pm-rv" style="--d:140ms">' + heads[0].p + '</p>' +
     '<div class="cm-vals">' + vals.map(function (v, i) { return '<div class="cm-v pm-rv" style="--d:' + (i % 2 * 60) + 'ms"><div class="im"><img src="' + v.img + '" alt=""></div><div><h3>' + v.t + '</h3><p>' + v.d + '</p></div></div>'; }).join('') + '</div>' +
@@ -83,13 +83,11 @@
     '<div class="bm-tabs pm-rv" id="cm-tabs" style="margin-top:26px">' + tabsD.map(function (t, i) { return '<button type="button" data-f="' + t.f + '" class="' + (i ? '' : 'on') + '"><span>' + t.n + '</span><sup>' + t.k + '</sup></button>'; }).join('') + '</div>' +
     '<div class="cm-list" id="cm-list">' + jobs.map(function (j) { return '<a class="cm-r pm-rv" href="#" data-c="' + j.c + '"><h3>' + j.t + '</h3><p>' + j.d + '</p><div class="cm-meta"><span>' + j.c + '</span><span>' + j.l + '</span><span>' + j.f + '</span></div></a>'; }).join('') + '</div>' +
     '<p class="bm-empty" id="cm-empty" hidden>No open roles in this team right now.</p>' +
-    '<div class="cm-open pm-rv"><h3>' + open.h + '</h3><p>' + open.p + '</p><a class="pm-pill" href="#">' + open.b + arrow + '</a></div></section>' +
+    '</section><div class="cm-end"></div>';
 
-    '<section class="cm-sec" id="cm-hire">' + eb(heads[3].e) + '<h2 class="cm-h pm-rv" style="--d:70ms">' + heads[3].h + '</h2><p class="cm-p pm-rv" style="--d:140ms">' + heads[3].p + '</p>' +
-    '<div class="cm-steps">' + steps.map(function (s, i) { return '<div class="cm-s pm-rv" style="--d:' + (i % 2 * 60) + 'ms"><span>' + s.n + '</span><div><h3>' + s.t + '</h3><p>' + s.d + '</p></div></div>'; }).join('') + '</div></section><div class="cm-end"></div>';
   var hdr = document.getElementById('header'); hdr.parentNode.insertBefore(top, hdr);
   $$('a[href="#"]', top).forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
-  var heroPill = top.querySelector('#ab-hero .pm-pill');
+  var heroPill = top.querySelector('#cm-hero .pm-pill');
   heroPill.addEventListener('click', function (e) { e.preventDefault(); document.getElementById('cm-roles').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
 
   /* team filter */
@@ -103,12 +101,6 @@
     });
   });
 
-  /* nav: transparent over the navy hero, solid white elsewhere and while the menu sheet is open */
-  var heroEl = document.getElementById('ab-hero');
-  function navTone() { nav.classList.toggle('onhero', scrollY < heroEl.offsetHeight - 70 && !sheet.classList.contains('open')); }
-  addEventListener('scroll', navTone, { passive: true }); addEventListener('resize', navTone);
-  burger.addEventListener('click', function () { setTimeout(navTone, 0); });
-  navTone();
 
   /* ---------- footer: closing call to action, collapsible link groups, socials, legal ---------- */
   var GROUPS = [['Platform', ['Multigate system', 'Payables Financing', 'For banks']], ['Network', ['Coverage', 'Financiers', 'For payment companies and platforms', 'Developers']], ['Trust', ['Licences', 'Certifications', 'Swift']], ['Company', ['About', 'Leadership', 'Insights', 'Careers']]];
@@ -118,7 +110,7 @@
   foot.innerHTML =
     '<div class="pm-fcta"><h2 class="pm-rv">Start by seeing your money.</h2><p class="pm-rv" style="--d:80ms">Learn how Multigate can help your company see its cash clearly and get suppliers paid early.</p><button class="pm-pill pm-rv" style="--d:160ms" type="button">Book a Review' + arrow + '</button></div>' +
     '<div class="pm-flogo"><img class="pm-wm" src="assets/pf/logo-white.png" alt="Multigate"></div><p class="pm-ftag">The trusted network powering African treasury and trade.</p>' +
-    GROUPS.map(function (g) { return '<div class="pm-fa"><button type="button" aria-expanded="false"><span>' + g[0] + '</span>' + PLUS + '</button><div class="pm-pan"><div><div class="pm-pan-in">' + g[1].map(function (l) { return '<a href="' + (l === 'About' ? 'about.html' : l === 'Licences' ? 'licences.html' : l === 'Insights' ? 'blog.html' : l === 'Careers' ? 'careers.html' : '#') + '">' + l + '</a>'; }).join('') + '</div></div></div></div>'; }).join('') +
+    GROUPS.map(function (g) { return '<div class="pm-fa"><button type="button" aria-expanded="false"><span>' + g[0] + '</span>' + PLUS + '</button><div class="pm-pan"><div><div class="pm-pan-in">' + g[1].map(function (l) { return '<a href="' + (l === 'About' ? 'about.html' : l === 'Licences' ? 'licences.html' : l === 'Careers' ? 'careers.html' : '#') + '">' + l + '</a>'; }).join('') + '</div></div></div></div>'; }).join('') +
     '<div class="pm-fbot"><span>© 2026 Multigate Holdings Ltd</span><div class="pm-fsoc"><a href="#" aria-label="LinkedIn">' + li + '</a></div></div>' +
     '<p class="pm-flegal">Multigate is the trading name of the group headed by Multigate Holdings Ltd (Abu Dhabi Global Market). Regulated group companies: Multigate Network Pay Inc — licensed by the Central Bank of Nigeria as an International Money Transfer Operator, and registered with FINTRAC as a Money Services Business and with the Bank of Canada as a payment service provider; Multigate Network (MU) Ltd — licensed by the Financial Services Commission, Mauritius, for payment intermediary services. Financing is provided by participating Financiers; Multigate does not lend.</p>';
   var ftr = document.getElementById('footer'); ftr.parentNode.insertBefore(foot, ftr.nextSibling);
