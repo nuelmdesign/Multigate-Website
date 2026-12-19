@@ -28,21 +28,18 @@
     return 0;
   }
 
-  /* Nav shape (desktop, 1441px and wider): at the top it runs edge to edge with a slim side margin; once the page scrolls it
-     condenses into a centred glass bar that floats over whatever passes beneath. Below 1441px the scaled design layout is kept. */
+  /* Nav shape (desktop): the bar sits on the same 1240px column as the page content. Logo on the left; the menu is pushed right so it sits
+     beside the sign-in and booking buttons. At the top it is transparent (white type over dark heroes, dark type over light pages);
+     after scrolling it hides on the way down and returns on the way up as a plain solid bar, white or navy to suit what is beneath. */
   var st = document.createElement('style');
   st.textContent =
-    '#pf-nav .pf-navin > div > div:last-child{gap:8px !important}' +
-    '#pf-nav .pf-navin *:has(> .pf-menu){position:static !important}' +
-    '#pf-nav .pf-navin .pf-menu{position:absolute !important;left:50% !important;top:50% !important;transform:translate(-50%,-50%) !important}' +
-    '@media (min-width:1441px){' +
-    '#pf-nav:not(.menu) .pf-navin > div{width:100% !important;max-width:none !important;padding-left:32px !important;padding-right:32px !important;margin:0 auto !important;border-radius:0;border-bottom:1px solid transparent !important;' +
-    'transition:width .5s cubic-bezier(.2,.7,.2,1),margin .5s cubic-bezier(.2,.7,.2,1),padding .5s cubic-bezier(.2,.7,.2,1),border-radius .5s,background-color .4s,box-shadow .4s}' +
-    '#pf-nav:not(.menu).cmp .pf-navin > div{width:1120px !important;max-width:calc(100% - 64px) !important;margin:14px auto 0 !important;padding:8px 8px 8px 28px !important;border-radius:999px;border:0 !important;' +
-    'background:rgba(255,255,255,.62) !important;-webkit-backdrop-filter:saturate(1.8) blur(22px);backdrop-filter:saturate(1.8) blur(22px);box-shadow:0 8px 30px rgba(4,20,49,.10)}' +
-    '#pf-nav.dark:not(.menu).cmp .pf-navin > div{background:rgba(5,22,54,.55) !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),0 8px 30px rgba(0,0,0,.28)}' +
-    '#pf-nav:not(.menu).cmp .pf-navin > div > div:last-child{width:auto !important;padding-left:0 !important}' +
-    '}';
+    '#pf-nav .pf-navin > div{padding-left:100px !important;padding-right:100px !important}' +
+    '@media (min-width:1441px){#pf-nav .pf-navin > div{width:1440px !important;max-width:1440px !important;margin:0 auto !important}}' +
+    '#pf-nav .pf-navin > div > div:first-child{display:contents !important}' +
+    '#pf-nav .pf-navin > div > div:last-child{gap:8px !important;width:auto !important;flex:none !important;padding-left:0 !important}' +
+    '#pf-nav .pf-navin .pf-menu{position:static !important;left:auto !important;top:auto !important;transform:none !important;margin-left:auto !important;margin-right:28px !important}' +
+    '#pf-nav:not(.menu).stuck{background:rgba(255,255,255,.95) !important;border-bottom-color:#eff0f2 !important;-webkit-backdrop-filter:saturate(1.6) blur(16px) !important;backdrop-filter:saturate(1.6) blur(16px) !important}' +
+    '#pf-nav.dark:not(.menu).stuck{background:rgba(4,20,49,.92) !important;border-bottom-color:rgba(255,255,255,.08) !important}';
   document.head.appendChild(st);
   function run() {
     raf = 0;
@@ -53,7 +50,6 @@
     var w = document.documentElement.clientWidth, score = 0;
     [.12, .5, .88].forEach(function (f) { score += probe(Math.round(w * f), y, navEl); });
     var dark = score >= 2;
-    if (desk) desk.classList.toggle('cmp', scrollY > 40);
     if (desk && desk.offsetHeight) desk.classList.toggle('dark', dark && !desk.classList.contains('menu'));
     if (ph) {
       var sheet = document.getElementById('pm-sheet');
