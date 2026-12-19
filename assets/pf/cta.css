@@ -47,3 +47,7 @@
 .mg-white::before { display: none !important; }
 .mg-white { transition: background-color .25s; }
 .mg-white:hover { background: #e4e6ea !important; }
+
+/* dots inside buttons, any of the exported sizes */
+[class*="bg-[#1261f2"][class*="rounded-["] [class*="size-[4."], [class*="bg-[#1261f2"][class*="rounded-["] [class*="size-[5."], [class*="bg-[#1261f2"][class*="rounded-["] [class*="size-[6."],
+[class*="bg-[#1362f5"][class*="rounded-["] [class*="size-[4."], [class*="bg-[#1362f5"][class*="rounded-["] [class*="size-[5."], [class*="bg-[#1362f5"][class*="rounded-["] [class*="size-[6."] { display: none !important; }
