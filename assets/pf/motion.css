@@ -343,3 +343,12 @@ video.pf-vid { position: absolute; object-fit: cover; }
 .pfm-tx { min-width: 0; }
 .pfm-tx b, .pfm-tx i, .pfm-feat b, .pfm-feat p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pfm-feat { min-width: 0; }
+
+/* mega menu v4: tighter corners and clearer type hierarchy (light grey labels, dark semibold titles, softer descriptions) */
+#pf-mega { border-radius: 8px; box-shadow: 0 20px 48px -22px rgba(4,20,49,.22), 0 1px 4px rgba(4,20,49,.05); }
+.pfm-it { border-radius: 6px; }
+.pfm-ico { width: 40px; height: 40px; border-radius: 8px; }
+.pfm-card { border-radius: 6px; }
+.pfm-l, .pfm-fl { font-weight: 400; color: #a3a7af; }
+.pfm-tx b, .pfm-feat b { font-weight: 600; color: #0b1730; letter-spacing: -.15px; }
+.pfm-tx i, .pfm-feat p { color: #7b7f86; }
