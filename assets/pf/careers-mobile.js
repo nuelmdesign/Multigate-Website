@@ -57,11 +57,11 @@
   var dsec = document.getElementById('careers');
   var hero = { eb: txt(document.querySelector('#header p.uppercase')), h: txt(document.querySelector('#header .text-\\[54px\\] p')), p: txt(document.querySelector('#header .text-\\[18px\\] p')) };
   var vsec = document.getElementById('values');
-  var vps = $$('.ab2-vh > p', vsec);
-  var VH = { e: txt($$('.ab2-vh p', vsec)[0]), h: txt(vps[0]), p: txt(vps[1]) };
-  var vals = $$('.pf-vc', vsec).map(function (c) { var p = $$('p', c); return { t: txt(p[0]), d: txt(p[1]), img: c.querySelector('img').getAttribute('src') }; });
-  var perks = $$('.cr-pc', dsec).map(function (c) { return { t: txt(c.querySelector('h3')), d: txt(c.querySelector('p')), img: c.querySelector('img').getAttribute('src') }; });
-  var heads = [VH].concat($$('.cr-hd', dsec).map(function (h) { return { e: txt(h.querySelector('.cr-eb')), h: txt(h.querySelector('h2')), p: h.querySelector('p') ? txt(h.querySelector('p')) : '' }; }));
+  var VH = { e: txt(vsec.querySelector('.cr-eb')), h: txt(vsec.querySelector('h2')), p: txt(vsec.querySelector('.cr-sl p')) };
+  var vals = $$('.cr-vr', vsec).map(function (c) { return { n: txt(c.querySelector('.cr-vn')), t: txt(c.querySelector('h3')), d: txt(c.querySelector('p')) }; });
+  var perks = $$('.cr-pc', dsec).map(function (c) { return { t: txt(c.querySelector('h3')), d: txt(c.querySelector('p')), svg: c.querySelector('.cr-pi').innerHTML }; });
+  var PH = { e: txt(document.querySelector('#perks .cr-eb')), h: txt(document.querySelector('#perks h2')) };
+  var heads = [VH, PH].concat($$('.cr-hd', dsec).map(function (h) { return { e: txt(h.querySelector('.cr-eb')), h: txt(h.querySelector('h2')), p: h.querySelector('p') ? txt(h.querySelector('p')) : '' }; }));
   var OFFICE = txt(dsec.querySelector('.cr-oc p'));
   var tabsD = $$('.bl-tab', dsec).map(function (t) { return { f: t.getAttribute('data-f'), n: txt(t.querySelector('span')), k: txt(t.querySelector('sup')) }; });
   var jobs = $$('.cr-role', dsec).map(function (r) { return { c: r.getAttribute('data-c'), t: txt(r.querySelector('h3')), d: txt(r.querySelector('.cr-rt p')), l: txt(r.querySelector('.cr-rl')), f: txt(r.querySelector('.cr-rf')) }; });
@@ -73,11 +73,11 @@
     '<a class="pm-pill" href="#cm-roles">View Open Roles' + arrow + '</a></section>' +
 
     '<section class="cm-sec" id="cm-values">' + eb(heads[0].e) + '<h2 class="cm-h pm-rv" style="--d:70ms">' + heads[0].h + '</h2><p class="cm-p pm-rv" style="--d:140ms">' + heads[0].p + '</p>' +
-    '<div class="cm-vals">' + vals.map(function (v, i) { return '<div class="cm-v pm-rv" style="--d:' + (i % 2 * 60) + 'ms"><div class="im"><img src="' + v.img + '" alt=""></div><div><h3>' + v.t + '</h3><p>' + v.d + '</p></div></div>'; }).join('') + '</div>' +
+    '<div class="cm-vals">' + vals.map(function (v, i) { return '<div class="cm-v pm-rv"><span class="n">' + v.n + '</span><div><h3>' + v.t + '</h3><p>' + v.d + '</p></div></div>'; }).join('') + '</div>' +
     '<div class="cm-office pm-rv" role="img" aria-label="The Multigate office"><img src="assets/pf/about/office.webp" alt=""><p>' + OFFICE + '</p></div></section>' +
 
-    '<section id="ab-perks"><div class="pm-rv">' + eb(heads[1].e) + '</div><h2 class="ab-h pm-rv" style="margin-top:18px">' + heads[1].h + '</h2>' +
-    '<div class="ab-pk">' + perks.map(function (p, i) { return '<div class="ab-pc pm-rv" style="--d:' + (i % 2 * 70) + 'ms"><div class="ab-pi"><img src="' + p.img + '" alt=""></div><div><h3>' + p.t + '</h3><p>' + p.d + '</p></div></div>'; }).join('') + '</div></section>' +
+    '<section class="cm-sec" id="ab-perks">' + eb(heads[1].e) + '<h2 class="cm-h pm-rv" style="--d:70ms">' + heads[1].h + '</h2>' +
+    '<div class="cm-pks">' + perks.map(function (p, i) { return '<div class="cm-pk pm-rv"><div class="ic">' + p.svg + '</div><div><h3>' + p.t + '</h3><p>' + p.d + '</p></div></div>'; }).join('') + '</div></section>' +
 
     '<section class="cm-sec cm-roles" id="cm-roles">' + eb(heads[2].e) + '<h2 class="cm-h pm-rv" style="--d:70ms">' + heads[2].h + '</h2><p class="cm-p pm-rv" style="--d:140ms">' + heads[2].p + '</p>' +
     '<div class="bm-tabs pm-rv" id="cm-tabs" style="margin-top:26px">' + tabsD.map(function (t, i) { return '<button type="button" data-f="' + t.f + '" class="' + (i ? '' : 'on') + '"><span>' + t.n + '</span><sup>' + t.k + '</sup></button>'; }).join('') + '</div>' +

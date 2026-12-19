@@ -9,7 +9,7 @@
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var P = function (txt, root) { return $$('p', root).filter(function (p) { return p.textContent.trim().indexOf(txt) === 0; })[0]; };
-  var ids = ['header', 'values', 'careers', 'footer'];
+  var ids = ['header', 'careers', 'footer'];
   var sec = {}; ids.forEach(function (i) { sec[i] = document.getElementById(i); });
   if (!sec.header) return;
   var inn = function (id) { return sec[id].firstElementChild; };
@@ -357,32 +357,6 @@
   window.__pfBook = openBooking;
 
 
-  /* ================= core values: the section pins and the cards travel sideways as the page scrolls (same as About) ================= */
-  var vIn = inn('values');
-  var vpin = document.createElement('div'); vpin.className = 'pf-pin'; vpin.style.cssText = 'position:relative;z-index:4;background:#fff';
-  sec.values.parentNode.insertBefore(vpin, sec.values); vpin.appendChild(sec.values);
-  sec.values.style.position = 'sticky';
-  var vt = $('.pf-vt', sec.values), vcards = $$('.pf-vc', sec.values);
-  var VKEYS = ['customer-obsession', 'excellence', 'agility-innovation', 'trust-accountability', 'empowerment-ownership'];
-  vcards.forEach(function (c, i) {
-    var old = c.children[1]; c._art = old;
-    if (!window.PF_V3D) return;
-    var w = document.createElement('div'); w.style.cssText = 'position:absolute;left:88px;top:76px;width:340px;height:340px';
-    if (window.PF_V3D.mount(w, VKEYS[i], 340)) { old.style.display = 'none'; c.appendChild(w); c._art = w; }
-  });
-  var travel = 1899, VS = 1, vCur = 0, vTar = 0, vBusy = false;
-  function vRender() {
-    vCur += (vTar - vCur) * .14;
-    if (Math.abs(vTar - vCur) < .0004) vCur = vTar;
-    vt.style.transform = 'translate3d(' + (-vCur * travel) + 'px,0,0)';
-    var cw = document.documentElement.clientWidth;
-    vcards.forEach(function (c) {
-      var r = c.getBoundingClientRect(), mid = (r.left + r.width / 2) / cw - .5;
-      if (c._art) c._art.style.transform = 'translate3d(' + (mid * -34) + 'px,0,0)';
-    });
-    vBusy = vCur !== vTar; if (vBusy) requestAnimationFrame(vRender);
-  }
-
   /* ================= Careers page ================= */
   var flow = $('.cr-flow', sec.careers), tabs = $$('.bl-tab', sec.careers), roles = $$('.cr-role', sec.careers), empty = $('.cr-empty', sec.careers);
   $$('a[href="#"]', sec.careers).forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
@@ -399,17 +373,6 @@
   }
   function layout() {
     fit(); layoutNav();
-    var cw = document.documentElement.clientWidth;
-    VS = Math.min(S, vh / H('values'));
-    vIn.style.zoom = VS;
-    vt.style.transform = 'none';
-    var hs = H('values') * VS;
-    sec.values.style.height = hs + 'px';
-    sec.values.style.top = Math.max(0, (vh - hs) / 2) + 'px';
-    var tr = vt.getBoundingClientRect();
-    travel = Math.max(0, (tr.right + 100 * VS - cw) / VS);
-    vpin.style.height = (hs + travel * VS) + 'px';
-    vRender();
     careersFit();
   }
 
@@ -429,11 +392,11 @@
 
   function reveals() {
     if (reduce) return;
-    var vl = $('.ab2-vh', sec.values);
-    if (vl) $$('p, div', vl).filter(function (n) { return n.children.length === 0 || n.tagName === 'P'; }).forEach(function (n, i) { rise(n, { y: 16, delay: i * 90, trigger: vl }); });
+    $$('.cr-sl', sec.careers).forEach(function (h) { $$('.cr-eb, h2, p', h).forEach(function (n, i) { rise(n, { y: 20, delay: i * 90, trigger: h, dur: 1000 }); }); });
+    $$('.cr-vr', sec.careers).forEach(function (r, i) { rise(r, { y: 24, trigger: r, dur: 900 }); });
     $$('.cr-hd', sec.careers).forEach(function (h) { rise(h, { y: 24, trigger: h, dur: 1000 }); });
     rise($('.cr-office', sec.careers), { y: 40, dur: 1400, trigger: $('.cr-office', sec.careers) });
-    stagger($$('.cr-pc', sec.careers), { y: 36, each: 90, dur: 1000, group: $('.cr-pgrid', sec.careers) });
+    stagger($$('.cr-pc', sec.careers), { y: 28, each: 80, dur: 900, group: $('.cr-pgrid', sec.careers) });
     rise($('.cr-tabs', sec.careers), { y: 18 });
     roles.forEach(function (r, i) { rise(r, { y: 22, delay: i * 60, trigger: r, dur: 900 }); });
   }
@@ -448,9 +411,6 @@
     if (menuOpen) { nav.classList.remove('hide'); if (Math.abs(sy - menuY) > 40 && window.__pfCloseMenu) window.__pfCloseMenu(); } else if (sy > 160 && dy > 4) nav.classList.add('hide'); else if (dy < -4 || sy <= 160) nav.classList.remove('hide');
     var r = sec.footer.getBoundingClientRect();
     nav.classList.toggle('dark', r.top <= 40 && r.bottom > 40);
-    var vr = vpin.getBoundingClientRect();
-    vTar = clamp(-vr.top / Math.max(1, travel * VS), 0, 1);
-    if (!vBusy) { vBusy = true; requestAnimationFrame(vRender); }
   }
 
   /* ================= boot ================= */
