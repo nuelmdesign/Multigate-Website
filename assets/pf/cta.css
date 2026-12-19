@@ -3,7 +3,7 @@
 :root { --cta-h: 44px; }
 [class*="bg-[#1261f2]"][class*="rounded-["], [class*="bg-[#1362f5]"][class*="rounded-["], .bl-more, .ar-end {
   box-sizing: border-box; height: var(--cta-h) !important; min-height: 0 !important; width: auto !important; min-width: 140px;
-  padding: 0 20px 0 24px !important; border-radius: 999px !important; gap: 14px; display: inline-flex; align-items: center; justify-content: space-between;
+  padding: 0 20px 0 24px !important; border-radius: 8px !important; gap: 14px; display: inline-flex; align-items: center; justify-content: space-between;
 }
 [class*="bg-[#1261f2]"][class*="rounded-["] > p, [class*="bg-[#1362f5]"][class*="rounded-["] > p { font-size: 16px !important; line-height: 1 !important; letter-spacing: -.5px !important; margin: 0; }
 .bl-more, .ar-end { font-size: 16px !important; line-height: 1 !important; letter-spacing: -.5px !important; }
@@ -11,3 +11,16 @@
   .pm-pill, .pm-pill.sm { height: var(--cta-h) !important; font-size: 16px !important; letter-spacing: -.5px !important; }
   .pm-pill.sm { padding: 0 22px; }
 }
+
+/* every button shares the same 8px corner radius */
+[class*="rounded-[200px]"] { border-radius: 8px !important; }
+
+/* inner-page hero: headline left, body + CTA right */
+.hl-hero p { white-space: normal !important; }
+.hl-hero a p { white-space: nowrap !important; }
+.hl-hero { width: 1240px; gap: 40px; align-items: flex-start; }
+.hl-hero .hl-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 80px; width: 100%; }
+.hl-hero .hl-h { width: 720px; flex: none; text-align: left; }
+.hl-hero .hl-r { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; width: 400px; flex: none; padding-bottom: 6px; }
+.hl-hero .hl-r > p { margin: 0; }
+.hl-hero > div:first-child { padding-left: 0 !important; }
