@@ -51,7 +51,6 @@
 .cr-role { display: grid; grid-template-columns: 1fr 190px 150px 100px 44px; align-items: center; column-gap: 24px; padding: 32px 8px; border-bottom: 1px solid #eff0f2; color: inherit; text-decoration: none; transition: background-color .3s, padding .4s cubic-bezier(.2,.7,.2,1); }
 .cr-role:hover { background: #f7f9fd; padding-left: 24px; padding-right: 24px; }
 .cr-rt h3 { margin: 0; font: 400 28px/34px "PT Serif", Georgia, serif; letter-spacing: -1.2px; color: #232426; transition: color .3s; }
-.cr-role:hover .cr-rt h3 { color: #1362f5; }
 .cr-rt p { margin: 8px 0 0; max-width: 520px; font: 400 16px/24px "DM Sans", sans-serif; color: #76797f; }
 .cr-rm { font: 500 12px/20px "JetBrains Mono", monospace; letter-spacing: .48px; text-transform: uppercase; color: #232426; }
 .cr-rl, .cr-rf { font: 500 16px/24px "DM Sans", sans-serif; letter-spacing: -.1px; color: #76797f; }
