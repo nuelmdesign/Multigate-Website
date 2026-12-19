@@ -93,11 +93,11 @@
     '<div class="ab-hr ab-hr2"></div></section>' +
 
     '<section id="ab-perks"><h2 class="ab-h pm-rv">A few reasons you’ll enjoy working at Multigate.</h2>' +
-    '<a class="pm-pill pm-rv" style="--d:80ms" href="#">View All Roles' + arrow + '</a>' +
+    '<a class="pm-pill pm-rv" style="--d:80ms" href="careers.html#roles">View All Roles' + arrow + '</a>' +
     '<div class="ab-pk">' + perks.map(function (p, i) { return '<div class="ab-pc pm-rv" style="--d:' + ((i % 2) * 70) + 'ms"><div class="ab-pi"><img src="' + p.img + '" alt=""></div><div><h3>' + p.t + '</h3><p>' + p.d + '</p></div></div>'; }).join('') + '</div></section>';
   var hdr = document.getElementById('header'); hdr.parentNode.insertBefore(top, hdr);
   if (window.ABMap) $$('.ab2-map', top).forEach(window.ABMap.mount);
-  $$('.pm-pill', top).forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); }); });
+  $$('.pm-pill', top).forEach(function (b) { if (/careers\.html/.test(b.getAttribute('href'))) return; b.addEventListener('click', function (e) { e.preventDefault(); }); });
 
   /* real photo boxes (cut-out portrait over its glow), scaled to the card width */
   var phz = $$('.ab-phz', top);
@@ -138,7 +138,7 @@
   foot.innerHTML =
     '<div class="pm-fcta"><h2 class="pm-rv">Start by seeing your money.</h2><p class="pm-rv" style="--d:80ms">Learn how Multigate can help your company see its cash clearly and get suppliers paid early.</p><button class="pm-pill pm-rv" style="--d:160ms" type="button">Book a Review' + arrow + '</button></div>' +
     '<div class="pm-flogo"><img class="pm-wm" src="assets/pf/logo-white.png" alt="Multigate"></div><p class="pm-ftag">The trusted network powering African treasury and trade.</p>' +
-    GROUPS.map(function (g) { return '<div class="pm-fa"><button type="button" aria-expanded="false"><span>' + g[0] + '</span>' + PLUS + '</button><div class="pm-pan"><div><div class="pm-pan-in">' + g[1].map(function (l) { return '<a href="' + (l === 'About' ? 'about.html' : l === 'Licences' ? 'licences.html' : '#') + '">' + l + '</a>'; }).join('') + '</div></div></div></div>'; }).join('') +
+    GROUPS.map(function (g) { return '<div class="pm-fa"><button type="button" aria-expanded="false"><span>' + g[0] + '</span>' + PLUS + '</button><div class="pm-pan"><div><div class="pm-pan-in">' + g[1].map(function (l) { return '<a href="' + (l === 'About' ? 'about.html' : l === 'Licences' ? 'licences.html' : l === 'Careers' ? 'careers.html' : '#') + '">' + l + '</a>'; }).join('') + '</div></div></div></div>'; }).join('') +
     '<div class="pm-fbot"><span>© 2026 Multigate Holdings Ltd</span><div class="pm-fsoc"><a href="#" aria-label="LinkedIn">' + li + '</a></div></div>' +
     '<p class="pm-flegal">Multigate is the trading name of the group headed by Multigate Holdings Ltd (Abu Dhabi Global Market). Regulated group companies: Multigate Network Pay Inc — licensed by the Central Bank of Nigeria as an International Money Transfer Operator, and registered with FINTRAC as a Money Services Business and with the Bank of Canada as a payment service provider; Multigate Network (MU) Ltd — licensed by the Financial Services Commission, Mauritius, for payment intermediary services. Financing is provided by participating Financiers; Multigate does not lend.</p>';
   var ftr = document.getElementById('footer'); ftr.parentNode.insertBefore(foot, ftr.nextSibling);
