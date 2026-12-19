@@ -128,7 +128,7 @@
         ['p', 'We build in this market and believe the ideas coming out of it will matter well beyond it. If you are working on the same problems, whether as a bank, a fintech, a regulator or a corporate, we would like to hear from you.'],
       ] },
 
-    { slug: 'multigate-qualifies-as-licensed-swift-business-application-provider', cat: 'Company', read: 4, au: TEAM, card: 'c6',
+    { slug: 'multigate-qualifies-as-licensed-swift-business-application-provider', cat: 'Technical', read: 4, au: TEAM, card: 'c6',
       title: 'Multigate Qualifies as Licensed Swift Business Application Provider', graphic: 'Licensed to connect to Swift.',
       dek: 'Qualifying as a licensed Swift business application provider means closer integration with the network banks already trust.',
       body: [
@@ -191,7 +191,7 @@
         ['p', 'If you are a corporate buyer interested in offering this to your suppliers, or a financier interested in funding approved invoices, speak to our team.'],
       ] },
 
-    { slug: 'why-we-joined-multigate', cat: 'People', read: 5, au: TEAM, card: 'c9',
+    { slug: 'why-we-joined-multigate', cat: 'Company', read: 5, au: TEAM, card: 'c9',
       title: 'Why We Joined Multigate', graphic: 'Why we joined.',
       dek: 'Four people from across the team on what drew them to Multigate, and what keeps them here.',
       body: [
@@ -209,7 +209,7 @@
         ['p', 'If any of this sounds like you, we would like to hear from you. We are always interested in people who care about getting the details right.'],
       ] },
 
-    { slug: 'a-day-in-the-life-of-multigates-treasury-operations-team', cat: 'People', read: 4, au: TEAM, card: 'c10',
+    { slug: 'a-day-in-the-life-of-multigates-treasury-operations-team', cat: 'Company', read: 4, au: TEAM, card: 'c10',
       title: 'A Day in the Life of Multigate’s Treasury Operations Team', graphic: 'A day in the life.',
       dek: 'From the first balance check to the last payment run, here is what a normal day looks like for the team that keeps money moving.',
       body: [
