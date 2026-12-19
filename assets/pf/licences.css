@@ -112,7 +112,7 @@
 .lm-tb td small { display: block; margin-top: 8px; font: 500 11px/1 "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: #1362f5; }
 .lm-tb td small.ap { color: #8a8d93; }
 .lm-tb tbody tr { transition: background .3s; }
-.lm-tb tbody tr:hover { background: #f8faff; }
+.lm-tb tbody tr:hover { background: #f3f3f5; }
 
 @media (max-width: 1199px) {
   .lm-in { padding: 0 40px; }

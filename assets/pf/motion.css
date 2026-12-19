@@ -220,7 +220,7 @@ video.pf-vid { position: absolute; object-fit: cover; }
 .pfm-l { padding-top: 22px; font: 400 12.5px/1 "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: #9ea0a4; }
 .pfm-items { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
 .pfm-it { display: flex; align-items: flex-start; gap: 14px; padding: 16px 12px; margin: 0 -12px; border-radius: 12px; text-decoration: none; color: inherit; transition: background-color .25s; }
-.pfm-it:hover { background: #f6f8fb; }
+.pfm-it:hover { background: #f3f3f5; }
 .pfm-ico { flex: none; width: 36px; height: 36px; border-radius: 10px; border: 1px solid #eff0f2; display: grid; place-items: center; color: #232426; background: #fff; transition: color .25s, border-color .25s; }
 .pfm-it:hover .pfm-ico { color: #1262f2; border-color: #d0e0fd; }
 .pfm-tx { flex: 1; display: grid; gap: 3px; }
@@ -324,7 +324,7 @@ video.pf-vid { position: absolute; object-fit: cover; }
 .pfm-items { display: grid; grid-template-columns: 1fr; gap: 2px; }
 .pfm-sec.two .pfm-items { grid-template-columns: 1fr 1fr; }
 .pfm-it { display: flex; align-items: center; gap: 14px; padding: 10px 12px; margin: 0; border-radius: 14px; text-decoration: none; color: inherit; transition: background-color .2s; }
-.pfm-it:hover { background: #f5f6f8; }
+.pfm-it:hover { background: #f3f3f5; }
 .pfm-ico { flex: none; width: 44px; height: 44px; border-radius: 12px; border: 0; background: #f4f5f7; display: grid; place-items: center; color: #111; transition: background-color .2s, color .2s; }
 .pfm-it:hover .pfm-ico { background: #fff; color: #1262f2; }
 .pfm-tx { display: grid; gap: 2px; }
