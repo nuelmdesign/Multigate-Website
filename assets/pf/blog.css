@@ -4,22 +4,24 @@
 [hidden] { display: none !important; }
 
 /* featured article */
-.bl-feat { position: absolute; left: 100px; top: 80px; width: 1244px; height: 464px; background: #f8f8f8; display: block; color: inherit; text-decoration: none; overflow: hidden; }
-.bl-ft { position: absolute; left: 44px; top: 240px; width: 416px; }
+.bl-feat { position: absolute; left: 100px; top: 80px; width: 1244px; height: 440px; background: #f8f8f8; display: block; color: inherit; text-decoration: none; overflow: hidden; }
+.bl-ft { position: absolute; left: 40px; top: 267px; width: 416px; }
+.bl-ar { position: absolute; left: 34px; top: 29px; width: 48px; height: 48px; border-radius: 50%; background: #1362f5; color: #fff; display: grid; place-items: center; z-index: 2; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.bl-feat:hover .bl-ar { transform: translateX(4px); }
 .bl-fl { margin: 0; font: 500 14px/24px "JetBrains Mono", monospace; color: #232426; }
-.bl-ft h2 { margin: 16px 0 0; width: 384px; font: 400 28px/34px "PT Serif", Georgia, serif; letter-spacing: -.56px; color: #232426; transition: color .3s; }
-.bl-au { margin-top: 28px; display: flex; align-items: center; gap: 12px; }
+.bl-ft h2 { margin: 0; width: 384px; font: 400 28px/34px "PT Serif", Georgia, serif; letter-spacing: -.56px; color: #232426; transition: color .3s; }
+.bl-au { margin-top: 20px; display: flex; align-items: center; gap: 12px; }
 .bl-au img { width: 40px; height: 40px; border-radius: 50%; display: block; }
 .bl-au p { margin: 0; white-space: nowrap; }
 .bl-au .n { font: 500 16px/24px "DM Sans", sans-serif; color: #232426; letter-spacing: -.08px; }
 .bl-au .r { font: 400 14px/20px "DM Sans", sans-serif; color: #76797f; }
-.bl-fi { position: absolute; left: 484px; top: 20px; width: 740px; height: 424px; overflow: hidden; }
-.bl-fz { position: absolute; inset: 0; background: linear-gradient(118deg, #051636 0%, #0e3f9c 100%); transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.bl-fi { position: absolute; left: 484px; top: 20px; width: 740px; height: 400px; overflow: hidden; }
+.bl-fz { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
 .bl-feat:hover .bl-fz { transform: scale(1.035); }
 .bl-map { position: absolute; left: -280px; top: 35px; width: 1301px; height: 423px; max-width: none; opacity: .5; display: block; }
 .bl-fz p { position: absolute; left: 109px; top: 158px; width: 522px; margin: 0; text-align: center; font: 400 48px/54px "PT Serif", Georgia, serif; letter-spacing: -2px; color: #fff; }
-.bl-go { position: absolute; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #041431; display: grid; place-items: center; opacity: 0; transform: translate(-8px, 8px); transition: opacity .3s, transform .4s cubic-bezier(.2,.7,.2,1); }
-.bl-feat:hover .bl-go { opacity: 1; transform: none; }
+.bl-go { position: absolute; right: 24px; top: 24px; width: 18px; height: 18px; color: #fff; display: block; z-index: 2; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.bl-feat:hover .bl-go { transform: translate(3px, -3px); }
 
 /* filter and grid */
 .bl-flow { position: absolute; left: 100px; top: 80px; width: 1240px; display: flex; flex-direction: column; gap: 56px; align-items: center; }
@@ -49,8 +51,8 @@
   #feature, #grid { display: none !important; }
   #bm-feat { padding: 80px 20px 0; background: #fff; }
   .bm-fa { display: block; background: #f8f8f8; padding: 12px 12px 26px; color: inherit; text-decoration: none; }
-  .bm-fz { position: relative; overflow: hidden; aspect-ratio: 740 / 424; background: linear-gradient(118deg, #051636, #0e3f9c); }
-  .bm-fz img { position: absolute; left: -37.8%; top: 8.25%; width: 175.8%; height: auto; max-width: none; opacity: .5; display: block; }
+  .bm-fz { position: relative; overflow: hidden; aspect-ratio: 740 / 400; background: #0a2218; }
+  .bm-fz img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .bm-fz p { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; padding: 0 11%; text-align: center; font: 400 24px/1.12 "PT Serif", Georgia, serif; letter-spacing: -.04em; color: #fff; }
   .bm-ft { padding: 22px 8px 0; }
   .bm-ft .l { margin: 0; font: 500 12.5px/20px "JetBrains Mono", monospace; color: #232426; }
