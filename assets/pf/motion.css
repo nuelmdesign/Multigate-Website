@@ -352,3 +352,7 @@ video.pf-vid { position: absolute; object-fit: cover; }
 .pfm-l, .pfm-fl { font-weight: 400; color: #a3a7af; }
 .pfm-tx b, .pfm-feat b { font-weight: 600; color: #0b1730; letter-spacing: -.15px; }
 .pfm-tx i, .pfm-feat p { color: #7b7f86; }
+
+/* mega menu v5: text-only items (no icon tiles) */
+.pfm-ico { display: none !important; }
+.pfm-it { gap: 0; padding: 10px 12px; }
