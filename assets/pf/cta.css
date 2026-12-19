@@ -24,3 +24,11 @@
 .hl-hero .hl-r { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; width: 400px; flex: none; padding-bottom: 6px; }
 .hl-hero .hl-r > p { margin: 0; }
 .hl-hero > div:first-child { padding-left: 0 !important; }
+
+/* landing hero: text block sits bottom-left on the 100px content column, left-aligned */
+@media (min-width: 768px) {
+  #header .pf-ht { left: 100px !important; width: 860px !important; align-items: flex-start !important; text-align: left !important; }
+  #header .pf-ht > div { text-align: left !important; }
+  #header .pf-ht > div:nth-child(1) { width: 640px !important; min-width: 0 !important; }
+  #header .pf-ht > div:nth-child(2) { width: 700px !important; }
+}
