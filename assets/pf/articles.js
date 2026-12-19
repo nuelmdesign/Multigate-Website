@@ -255,17 +255,14 @@
     return related(a).map(function (r) {
       var href = 'article.html#' + r.slug;
       return phone
-        ? '<a class="bm-card pm-rv" href="' + href + '"><div class="bm-img"><img src="' + IMG[r.card] + '" alt=""></div><span class="bm-eb"><i></i>' + r.cat + '</span><h3>' + esc(r.title) + '</h3><p>' + esc(r.dek) + '</p></a>'
-        : '<a class="bl-card pf-news" href="' + href + '"><div class="bl-img"><img class="pf-img" src="' + IMG[r.card] + '" alt="" width="391" height="276"></div><div class="bl-ct">' + eb(r.cat).replace('ar-eb', 'bl-eb') + '<h3><span class="pf-ul">' + esc(r.title) + '</span></h3></div><p>' + esc(r.dek) + '</p></a>';
+        ? '<a class="bm-card pm-rv" href="' + href + '"><div class="bm-img"><img src="' + IMG[r.card] + '" alt=""></div><span class="bm-eb"><i></i>' + r.cat + '<time>' + r.date + '</time></span><h3>' + esc(r.title) + '</h3></a>'
+        : '<a class="bl-card pf-news" href="' + href + '"><div class="bl-img"><img class="pf-img" src="' + IMG[r.card] + '" alt="" width="391" height="276"></div><div class="bl-ct">' + eb(r.cat).replace('ar-eb', 'bl-eb').replace('</span>', '<time>' + r.date + '</time></span>') + '<h3><span class="pf-ul">' + esc(r.title) + '</span></h3></div></a>';
     }).join('');
   }
   function html(a, phone) {
-    var by = '<div class="ar-by">' + (a.au.img ? '<img src="' + a.au.img + '" alt="" width="40" height="40">' : '') + '<div><p class="n">' + a.au.n + '</p><p class="r">' + a.au.r + '</p></div><span class="ar-rt">' + a.date + ' · ' + a.read + ' min read</span></div>';
-    return '<div class="ar-hero"><div class="ar-hz"><img class="ar-map" src="assets/pf/about/mapbase.svg" alt=""><p>' + esc(a.graphic) + '</p></div></div>' +
-      '<article class="ar-col"><a class="ar-back" href="blog.html"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>News and Insights</a>' +
-      eb(a.cat) + '<h1>' + esc(a.title) + '</h1><p class="ar-dek">' + esc(a.dek) + '</p>' + by +
-      '<div class="ar-body">' + body(a) + '</div>' +
-      '<a class="ar-end" href="blog.html">Back to all articles<i></i></a></article>' +
+    var by = '<div class="ar-by"><span>by ' + a.au.n + '</span><i></i><span>' + a.date + '</span></div>';
+    return '<article class="ar-col"><span class="ar-cat">' + a.cat + '</span><h1>' + esc(a.title) + '</h1>' + by +
+      '<div class="ar-body">' + body(a) + '</div></article>' +
       '<section class="ar-more"><h2>Don’t miss these</h2><div class="' + (phone ? 'bm-cards' : 'ar-cards') + '">' + cards(a, phone) + '</div></section>';
   }
 

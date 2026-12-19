@@ -369,7 +369,7 @@
   function layout() { fit(); layoutNav(); artFit(); }
   function reveals() {
     if (reduce) return;
-    rise($('.ar-hero', flow), { y: 28, dur: 1000, trigger: false, delay: 100 });
+    rise($('.ar-col', flow), { y: 28, dur: 1000, trigger: false, delay: 100 });
     $$('.ar-col > *:not(.ar-body):not(.ar-end)', flow).forEach(function (n, i) { rise(n, { y: 18, delay: 250 + i * 90, trigger: false }); });
     $$('.ar-body > *', flow).forEach(function (n) { rise(n, { y: 20, dur: 800 }); });
     rise($('.ar-more h2', flow), { y: 24 });
@@ -385,7 +385,6 @@
     nav.classList.toggle('stuck', sy > 24);
     if (menuOpen) { nav.classList.remove('hide'); if (Math.abs(sy - menuY) > 40 && window.__pfCloseMenu) window.__pfCloseMenu(); } else if (sy > 160 && dy > 4) nav.classList.add('hide'); else if (dy < -4 || sy <= 160) nav.classList.remove('hide');
     var r = sec.footer.getBoundingClientRect();
-    nav.classList.toggle('dark', true);
   }
 
   /* ================= boot ================= */
