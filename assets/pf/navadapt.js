@@ -38,8 +38,8 @@
     '#pf-nav .pf-navin > div > div:first-child{display:contents !important}' +
     '#pf-nav .pf-navin > div > div:last-child{gap:8px !important;width:auto !important;flex:none !important;padding-left:0 !important}' +
     '#pf-nav .pf-navin .pf-menu{position:static !important;left:auto !important;top:auto !important;transform:none !important;margin-left:auto !important;margin-right:28px !important}' +
-    '#pf-nav:not(.menu).stuck{background:rgba(255,255,255,.95) !important;border-bottom-color:#eff0f2 !important;-webkit-backdrop-filter:saturate(1.6) blur(16px) !important;backdrop-filter:saturate(1.6) blur(16px) !important}' +
-    '#pf-nav.dark:not(.menu).stuck{background:rgba(4,20,49,.92) !important;border-bottom-color:rgba(255,255,255,.08) !important}' +
+    '#pf-nav:not(.menu).stuck{background:rgba(250,250,250,.55) !important;border-bottom-color:transparent !important;-webkit-backdrop-filter:saturate(1.4) blur(14px) !important;backdrop-filter:saturate(1.4) blur(14px) !important}' +
+    '#pf-nav.dark:not(.menu).stuck{background:rgba(4,20,49,.6) !important;border-bottom-color:transparent !important;-webkit-backdrop-filter:saturate(1.4) blur(14px) !important;backdrop-filter:saturate(1.4) blur(14px) !important}' +
     '#pf-nav.mopen:not(.menu){background:#fff !important;border-bottom-color:#eff0f2 !important}' +
     /* no chevrons on the menu items: the dropdown opens on hover */
     '#pf-nav .pf-menu [class*="w-[10px]"]{display:none !important}' +
