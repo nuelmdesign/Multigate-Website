@@ -46,7 +46,25 @@
 
 /* open roles */
 .cr-roles { scroll-margin-top: 100px; }
-.cr-tabs { justify-content: center; }
+/* role filters */
+.cr-fbar { display: flex; gap: 20px; align-items: center; margin-bottom: -8px; }
+.cr-f { position: relative; height: 64px; box-sizing: border-box; border: 1px solid #d5d8df; border-radius: 16px; background: #fff; display: flex; align-items: center; transition: border-color .25s; }
+.cr-f:focus-within { border-color: #041431; }
+.cr-fi { flex: none; color: #232426; }
+.cr-fs { flex: 1; gap: 14px; padding: 0 24px; cursor: text; }
+.cr-fs input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font: 500 17px/1 "DM Sans", sans-serif; letter-spacing: -.1px; color: #232426; -webkit-appearance: none; appearance: none; }
+.cr-fs input::placeholder { color: #9ea0a4; }
+.cr-fs input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.cr-fd[data-k="team"] { width: 320px; }
+.cr-fd[data-k="loc"] { width: 280px; }
+.cr-fb { width: 100%; height: 100%; padding: 0 22px; display: flex; align-items: center; gap: 14px; border: 0; background: transparent; cursor: pointer; font: 500 17px/1 "DM Sans", sans-serif; letter-spacing: -.1px; color: #232426; text-align: left; border-radius: 16px; }
+.cr-fv { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cr-fc { flex: none; color: #232426; }
+.cr-fl { position: absolute; z-index: 30; top: calc(100% + 8px); left: 0; min-width: 100%; max-height: 460px; overflow: auto; margin: 0; padding: 8px; list-style: none; background: #fff; border: 1px solid #e6e8ee; border-radius: 16px; box-shadow: 0 24px 48px -20px rgba(4,20,49,.22); }
+.cr-fl li { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 14px; border-radius: 10px; cursor: pointer; font: 500 16px/22px "DM Sans", sans-serif; color: #5b5e64; outline: 0; white-space: nowrap; }
+.cr-fl li i { font: 500 12px/1 "JetBrains Mono", monospace; font-style: normal; color: #9ea0a4; }
+.cr-fl li:hover, .cr-fl li:focus-visible { background: #f8f8fa; color: #041431; }
+.cr-fl li[aria-selected="true"] { color: #041431; font-weight: 600; }
 .cr-list { border-top: 1px solid #eff0f2; margin-top: -8px; }
 .cr-role { display: grid; grid-template-columns: 1fr 190px 150px 100px 44px; align-items: center; column-gap: 24px; padding: 32px 8px; border-bottom: 1px solid #eff0f2; color: inherit; text-decoration: none; transition: background-color .3s, padding .4s cubic-bezier(.2,.7,.2,1); }
 .cr-role:hover { background: #f8f8fa; padding-left: 24px; padding-right: 24px; }
@@ -56,7 +74,9 @@
 .cr-rl, .cr-rf { font: 500 16px/24px "DM Sans", sans-serif; letter-spacing: -.1px; color: #76797f; }
 .cr-go { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #e3e5e8; display: grid; place-items: center; color: #232426; transition: background-color .3s, color .3s, border-color .3s, transform .4s cubic-bezier(.2,.7,.2,1); }
 .cr-role:hover .cr-go { background: #1362f5; border-color: #1362f5; color: #fff; transform: rotate(45deg); }
-.cr-empty { margin: 0; padding: 40px 0; font: 500 18px/24px "DM Sans", sans-serif; color: #76797f; text-align: center; }
+.cr-empty { padding: 56px 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.cr-empty p { margin: 0; font: 500 18px/24px "DM Sans", sans-serif; color: #76797f; }
+.cr-clr, #cm-clr { border: 0; background: transparent; padding: 0; cursor: pointer; font: 600 16px/24px "DM Sans", sans-serif; color: #1362f5; text-decoration: underline; text-underline-offset: 4px; }
 .cr-open { display: flex; align-items: center; justify-content: space-between; gap: 48px; margin-top: 24px; padding: 40px 48px; background: #f7f9fd; }
 .cr-open h3 { margin: 0; font: 400 28px/34px "PT Serif", Georgia, serif; letter-spacing: -1.2px; color: #232426; }
 .cr-open p { margin: 10px 0 0; max-width: 560px; font: 400 16px/24px "DM Sans", sans-serif; color: #76797f; }
@@ -76,14 +96,17 @@
 /* phone: the desktop section is hidden and careers-mobile.js builds the stack below */
 @media (max-width: 767px) {
   #careers, .pf-pin, #values { display: none !important; }
-  .bm-tabs { display: flex; gap: 6px; margin: 0 -20px; padding: 2px 20px 6px; overflow-x: auto; scrollbar-width: none; }
-  .bm-tabs::-webkit-scrollbar { display: none; }
-  .bm-tabs button { flex: none; height: 42px; padding: 0 20px; border-radius: 999px; border: 0; background: transparent; font: 500 15px/1 "DM Sans", sans-serif; color: #76797f; cursor: pointer; transition: background .25s, color .25s; }
-  .bm-tabs button sup { margin-left: 7px; font: 500 11px/1 "JetBrains Mono", monospace; vertical-align: 1px; opacity: .6; }
-  .bm-tabs button.on sup { opacity: .75; }
-  .bm-tabs button:active { background: #f3f3f5; }
-  .bm-tabs button.on { background: #1362f5; color: #fff; }
-  .bm-empty { margin: 36px 0 0; font: 500 16px/1.5 "DM Sans", sans-serif; color: #76797f; }
+  .cm-fbar { margin-top: 26px; display: flex; flex-direction: column; gap: 10px; }
+  .cm-fs, .cm-fsel { position: relative; display: flex; align-items: center; height: 52px; box-sizing: border-box; border: 1px solid #d5d8df; border-radius: 14px; background: #fff; color: #232426; }
+  .cm-fs { gap: 12px; padding: 0 16px; }
+  .cm-fs input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font: 500 16px/1 "DM Sans", sans-serif; color: #232426; -webkit-appearance: none; appearance: none; }
+  .cm-fs input::placeholder { color: #9ea0a4; }
+  .cm-fr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cm-fsel select { width: 100%; height: 100%; padding: 0 38px 0 16px; border: 0; border-radius: 14px; background: transparent; font: 500 15px/1 "DM Sans", sans-serif; color: #232426; -webkit-appearance: none; appearance: none; outline: 0; text-overflow: ellipsis; }
+  .cm-fsel::after { content: ""; position: absolute; right: 16px; top: 50%; width: 7px; height: 7px; margin-top: -6px; border-right: 1.7px solid #232426; border-bottom: 1.7px solid #232426; transform: rotate(45deg); pointer-events: none; }
+  .cm-fs:focus-within, .cm-fsel:focus-within { border-color: #041431; }
+  .bm-empty { margin: 36px 0 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .bm-empty p { margin: 0; font: 500 16px/1.5 "DM Sans", sans-serif; color: #76797f; }
   .cm-sec { padding: 64px 20px 0; background: #fff; }
   .cm-sec .ab-eb { margin-bottom: 0; }
   .cm-h { margin: 18px 0 0; font: 400 32px/1.14 "PT Serif", Georgia, serif; letter-spacing: -.045em; color: #232426; }

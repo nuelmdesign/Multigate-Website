@@ -63,7 +63,8 @@
   var PH = { e: txt(document.querySelector('#perks .cr-eb')), h: txt(document.querySelector('#perks h2')) };
   var heads = [VH, PH].concat($$('.cr-hd', dsec).map(function (h) { return { e: txt(h.querySelector('.cr-eb')), h: txt(h.querySelector('h2')), p: h.querySelector('p') ? txt(h.querySelector('p')) : '' }; }));
   var OFFICE = txt(dsec.querySelector('.cr-oc p'));
-  var tabsD = $$('.bl-tab', dsec).map(function (t) { return { f: t.getAttribute('data-f'), n: txt(t.querySelector('span')), k: txt(t.querySelector('sup')) }; });
+  var teamsD = $$('.cr-fd[data-k="team"] li', dsec).map(function (o) { return { v: o.getAttribute('data-v'), n: txt(o.querySelector('span')) }; });
+  var locsD = $$('.cr-fd[data-k="loc"] li', dsec).map(function (o) { return { v: o.getAttribute('data-v'), n: txt(o.querySelector('span')) }; });
   var jobs = $$('.cr-role', dsec).map(function (r) { return { c: r.getAttribute('data-c'), t: txt(r.querySelector('h3')), d: txt(r.querySelector('.cr-rt p')), l: txt(r.querySelector('.cr-rl')), f: txt(r.querySelector('.cr-rf')) }; });
   
   /* ---------- sections ---------- */
@@ -81,9 +82,11 @@
     '<div class="cm-pks">' + perks.map(function (p, i) { return '<div class="cm-pk pm-rv"><div class="ic">' + p.svg + '</div><div><h3>' + p.t + '</h3><p>' + p.d + '</p></div></div>'; }).join('') + '</div></section>' +
 
     '<section class="cm-sec cm-roles" id="cm-roles">' + eb(heads[2].e) + '<h2 class="cm-h pm-rv" style="--d:70ms">' + heads[2].h + '</h2><p class="cm-p pm-rv" style="--d:140ms">' + heads[2].p + '</p>' +
-    '<div class="bm-tabs pm-rv" id="cm-tabs" style="margin-top:26px">' + tabsD.map(function (t, i) { return '<button type="button" data-f="' + t.f + '" class="' + (i ? '' : 'on') + '"><span>' + t.n + '</span><sup>' + t.k + '</sup></button>'; }).join('') + '</div>' +
-    '<div class="cm-list" id="cm-list">' + jobs.map(function (j) { return '<a class="cm-r pm-rv" href="#" data-c="' + j.c + '"><h3>' + j.t + '</h3><p>' + j.d + '</p><div class="cm-meta"><span>' + j.c + '</span><span>' + j.l + '</span><span>' + j.f + '</span></div></a>'; }).join('') + '</div>' +
-    '<p class="bm-empty" id="cm-empty" hidden>No open roles in this team right now.</p>' +
+    '<div class="cm-fbar pm-rv" id="cm-fbar"><label class="cm-fs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="cm-q" placeholder="Search for a job" autocomplete="off" aria-label="Search for a job"></label>' +
+    '<div class="cm-fr"><label class="cm-fsel"><select id="cm-team" aria-label="Team">' + teamsD.map(function (t) { return '<option value="' + t.v + '">' + t.n + '</option>'; }).join('') + '</select></label>' +
+    '<label class="cm-fsel"><select id="cm-loc" aria-label="Location">' + locsD.map(function (t) { return '<option value="' + t.v + '">' + t.n + '</option>'; }).join('') + '</select></label></div></div>' +
+    '<div class="cm-list" id="cm-list">' + jobs.map(function (j) { return '<a class="cm-r pm-rv" href="#" data-c="' + j.c + '" data-l="' + j.l + '"><h3>' + j.t + '</h3><p>' + j.d + '</p><div class="cm-meta"><span>' + j.c + '</span><span>' + j.l + '</span><span>' + j.f + '</span></div></a>'; }).join('') + '</div>' +
+    '<div class="bm-empty" id="cm-empty" hidden><p>No roles match your search.</p><button type="button" id="cm-clr">Clear filters</button></div>' +
     '</section><div class="cm-end"></div>';
 
   var hdr = document.getElementById('header'); hdr.parentNode.insertBefore(top, hdr);
@@ -91,17 +94,18 @@
   var heroPill = top.querySelector('#ab-hero .pm-pill');
   heroPill.addEventListener('click', function (e) { e.preventDefault(); document.getElementById('cm-roles').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
 
-  /* team filter */
-  var ct = $$('#cm-tabs button'), cr = $$('.cm-r', top), ce = document.getElementById('cm-empty');
-  ct.forEach(function (t) {
-    t.addEventListener('click', function () {
-      var f = t.getAttribute('data-f'), n = 0;
-      ct.forEach(function (x) { x.classList.toggle('on', x === t); });
-      cr.forEach(function (c) { var ok = f === 'all' || c.getAttribute('data-c') === f; c.hidden = !ok; if (ok) { n++; c.classList.add('in'); } });
-      ce.hidden = n !== 0;
+  /* role filters */
+  var cr = $$('.cm-r', top), ce = document.getElementById('cm-empty'), cq = document.getElementById('cm-q'), cT = document.getElementById('cm-team'), cL = document.getElementById('cm-loc');
+  function cmApply() {
+    var s = cq.value.trim().toLowerCase(), n = 0;
+    cr.forEach(function (c) {
+      var ok = (cT.value === 'all' || c.getAttribute('data-c') === cT.value) && (cL.value === 'all' || c.getAttribute('data-l') === cL.value) && (!s || c.textContent.toLowerCase().indexOf(s) > -1);
+      c.hidden = !ok; if (ok) { n++; c.classList.add('in'); }
     });
-  });
-
+    ce.hidden = n !== 0;
+  }
+  [cq, cT, cL].forEach(function (x) { x.addEventListener('input', cmApply); x.addEventListener('change', cmApply); });
+  document.getElementById('cm-clr').addEventListener('click', function () { cq.value = ''; cT.value = 'all'; cL.value = 'all'; cmApply(); });
 
   /* ---------- footer: closing call to action, collapsible link groups, socials, legal ---------- */
   var GROUPS = [['Platform', ['Multigate system', 'Payables Financing', 'For banks']], ['Network', ['Coverage', 'Financiers', 'For payment companies and platforms', 'Developers']], ['Trust', ['Licences', 'Certifications', 'Swift']], ['Company', ['About', 'Leadership', 'Insights', 'Careers']]];

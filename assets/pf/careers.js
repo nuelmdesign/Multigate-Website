@@ -358,7 +358,7 @@
 
 
   /* ================= Careers page ================= */
-  var flow = $('.cr-flow', sec.careers), tabs = $$('.bl-tab', sec.careers), roles = $$('.cr-role', sec.careers), empty = $('.cr-empty', sec.careers);
+  var flow = $('.cr-flow', sec.careers), roles = $$('.cr-role', sec.careers), empty = $('.cr-empty', sec.careers);
   $$('a[href="#"]', sec.careers).forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
   var heroBtn = $('a[href="#roles"]', sec.header);
   if (heroBtn) heroBtn.addEventListener('click', function (e) {
@@ -376,19 +376,57 @@
     careersFit();
   }
 
-  /* team filter: roles that do not match leave, the rest rise back in */
-  function setFilter(f) {
-    tabs.forEach(function (t) { var on = t.getAttribute('data-f') === f; t.classList.toggle('on', on); t.setAttribute('aria-pressed', String(on)); });
-    var shown = 0;
+  /* role filters: search box, team dropdown and location dropdown work together */
+  var qIn = $('#cr-q', sec.careers), dds = $$('.cr-fd', sec.careers), clr = $('.cr-clr', sec.careers);
+  var fState = { team: 'all', loc: 'all' };
+  function roleLoc(c) { return $('.cr-rl', c).textContent.trim(); }
+  function apply(animate) {
+    var s = qIn.value.trim().toLowerCase(), shown = 0;
     roles.forEach(function (c) {
-      var ok = f === 'all' || c.getAttribute('data-c') === f;
+      var ok = (fState.team === 'all' || c.getAttribute('data-c') === fState.team) && (fState.loc === 'all' || roleLoc(c) === fState.loc) && (!s || c.textContent.toLowerCase().indexOf(s) > -1);
       c.hidden = !ok;
-      if (ok) { shown++; if (!reduce) c.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 500, delay: (shown - 1) * 60, easing: EASE, fill: 'backwards' }); }
+      if (ok) { shown++; if (animate && !reduce) c.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 500, delay: (shown - 1) * 60, easing: EASE, fill: 'backwards' }); }
     });
     empty.hidden = shown !== 0;
     careersFit();
   }
-  tabs.forEach(function (t) { t.addEventListener('click', function () { setFilter(t.getAttribute('data-f')); }); });
+  function closeDD(except) {
+    dds.forEach(function (d) { if (d === except) return; $('.cr-fb', d).setAttribute('aria-expanded', 'false'); $('.cr-fl', d).hidden = true; });
+  }
+  dds.forEach(function (d) {
+    var k = d.getAttribute('data-k'), btn = $('.cr-fb', d), list = $('.cr-fl', d), opts = $$('li', list), val = $('.cr-fv', d);
+    opts.forEach(function (o) {
+      var v = o.getAttribute('data-v'), n = roles.filter(function (c) { return v === 'all' || (k === 'team' ? c.getAttribute('data-c') === v : roleLoc(c) === v); }).length;
+      $('i', o).textContent = n;
+    });
+    function open() { closeDD(d); list.hidden = false; btn.setAttribute('aria-expanded', 'true'); var sel = $('[aria-selected="true"]', list) || opts[0]; sel.focus({ preventScroll: true }); }
+    function shut(focusBtn) { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (focusBtn) btn.focus(); }
+    function pick(o) {
+      fState[k] = o.getAttribute('data-v');
+      opts.forEach(function (x) { x.setAttribute('aria-selected', String(x === o)); });
+      val.textContent = $('span', o).textContent;
+      shut(true); apply(true);
+    }
+    btn.addEventListener('click', function () { if (list.hidden) open(); else shut(false); });
+    btn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
+    opts.forEach(function (o, i) {
+      o.addEventListener('click', function () { pick(o); });
+      o.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); (opts[i + 1] || opts[0]).focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); (opts[i - 1] || opts[opts.length - 1]).focus(); }
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(o); }
+        else if (e.key === 'Escape') { e.preventDefault(); shut(true); }
+        else if (e.key === 'Tab') shut(false);
+      });
+    });
+  });
+  document.addEventListener('pointerdown', function (e) { if (!e.target.closest || !e.target.closest('.cr-fd')) closeDD(); });
+  qIn.addEventListener('input', function () { apply(false); });
+  if (clr) clr.addEventListener('click', function () {
+    qIn.value = ''; fState.team = 'all'; fState.loc = 'all';
+    dds.forEach(function (d) { $$('li', d).forEach(function (o, i) { o.setAttribute('aria-selected', String(i === 0)); }); $('.cr-fv', d).textContent = $('li span', d).textContent; });
+    apply(true);
+  });
 
   function reveals() {
     if (reduce) return;
@@ -397,7 +435,7 @@
     $$('.cr-hd', sec.careers).forEach(function (h) { rise(h, { y: 24, trigger: h, dur: 1000 }); });
     rise($('.cr-office', sec.careers), { y: 40, dur: 1400, trigger: $('.cr-office', sec.careers) });
     stagger($$('.cr-pc', sec.careers), { y: 28, each: 80, dur: 900, group: $('.cr-pgrid', sec.careers) });
-    rise($('.cr-tabs', sec.careers), { y: 18 });
+    rise($('.cr-fbar', sec.careers), { y: 18 });
     roles.forEach(function (r, i) { rise(r, { y: 22, delay: i * 60, trigger: r, dur: 900 }); });
   }
 
