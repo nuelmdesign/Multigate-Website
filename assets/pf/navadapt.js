@@ -40,9 +40,13 @@
     '#pf-nav .pf-navin .pf-menu{position:static !important;left:auto !important;top:auto !important;transform:none !important;margin-left:auto !important;margin-right:28px !important}' +
     '#pf-nav:not(.menu).stuck{background:rgba(255,255,255,.95) !important;border-bottom-color:#eff0f2 !important;-webkit-backdrop-filter:saturate(1.6) blur(16px) !important;backdrop-filter:saturate(1.6) blur(16px) !important}' +
     '#pf-nav.dark:not(.menu).stuck{background:rgba(4,20,49,.92) !important;border-bottom-color:rgba(255,255,255,.08) !important}' +
+    '#pf-nav.mopen:not(.menu){background:#fff !important;border-bottom-color:#eff0f2 !important}' +
     /* no chevrons on the menu items: the dropdown opens on hover */
     '#pf-nav .pf-menu [class*="w-[10px]"]{display:none !important}' +
     '#pf-nav .pf-menu > *{gap:0 !important}' +
+    '.pf-menu:hover .pf-mi,.pf-menu .pf-mi{opacity:1 !important}' +
+    '#pf-nav [role="button"][aria-expanded="true"]{background:transparent !important}' +
+    '#pf-nav [role="button"][aria-expanded="true"],#pf-nav [role="button"][aria-expanded="true"] p,#pf-nav [role="button"][aria-expanded="true"] div{color:#1362f5 !important}' +
     '#pf-nav .pf-menu::after{content:"";flex:none;width:1px;height:24px;margin-left:24px;background:currentColor;opacity:.18}' +
     /* buttons: 8px corners; Sign In is a plain text link, Book a Review is the single filled button */
     '#pf-nav .pf-navin [class*="rounded-[200px]"]{border-radius:8px !important;height:40px !important}' +
@@ -58,7 +62,9 @@
     var w = document.documentElement.clientWidth, score = 0;
     [.12, .5, .88].forEach(function (f) { score += probe(Math.round(w * f), y, navEl); });
     var dark = score >= 2;
-    if (desk && desk.offsetHeight) desk.classList.toggle('dark', dark && !desk.classList.contains('menu'));
+    if (desk) desk.classList.toggle('stuck', scrollY > 24 || desk.classList.contains('mopen'));
+    /* with a dropdown open the bar turns solid white, so the logo and text go dark */
+    if (desk && desk.offsetHeight) desk.classList.toggle('dark', dark && !desk.classList.contains('menu') && !desk.classList.contains('mopen'));
     if (ph) {
       var sheet = document.getElementById('pm-sheet');
       ph.classList.toggle('pm-dark', dark && !(sheet && sheet.classList.contains('open')));
@@ -74,16 +80,17 @@
       it.addEventListener('pointerenter', function (e) {
         if (e.pointerType !== 'mouse') return;
         clearTimeout(hoverGap);
-        if (it.getAttribute('aria-expanded') !== 'true') it.click();
+        if (it.getAttribute('aria-expanded') !== 'true') { it.click(); run(); }
       });
     });
+    if (!nv._mo) { nv._mo = 1; new MutationObserver(function () { queue(); }).observe(nv, { attributes: true, attributeFilter: ['class'] }); }
     [nv, pn].forEach(function (el) {
       if (!el || el._hl) return; el._hl = 1;
       el.addEventListener('pointerenter', function () { clearTimeout(hoverGap); });
       el.addEventListener('pointerleave', function (e) {
         if (e.pointerType !== 'mouse') return;
         clearTimeout(hoverGap);
-        hoverGap = setTimeout(function () { if (window.__pfCloseMenu) window.__pfCloseMenu(); }, 220);
+        hoverGap = setTimeout(function () { if (window.__pfCloseMenu) window.__pfCloseMenu(); run(); }, 220);
       });
     });
   }
