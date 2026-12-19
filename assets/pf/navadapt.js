@@ -44,6 +44,7 @@
     /* no chevrons on the menu items: the dropdown opens on hover */
     '#pf-nav .pf-menu [class*="w-[10px]"]{display:none !important}' +
     '#pf-nav .pf-menu > *{gap:0 !important}' +
+    '#pf-nav .pf-menu *{font-size:13.5px !important}' +
     '.pf-menu:hover .pf-mi,.pf-menu .pf-mi{opacity:1 !important}' +
     '#pf-nav [role="button"][aria-expanded="true"]{background:transparent !important}' +
     '#pf-nav [role="button"][aria-expanded="true"],#pf-nav [role="button"][aria-expanded="true"] p,#pf-nav [role="button"][aria-expanded="true"] div{color:#1362f5 !important}' +
