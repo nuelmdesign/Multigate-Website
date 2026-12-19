@@ -19,7 +19,7 @@
         el._hf = isNaN(t) ? null : t;
       }
       if (el._hf === null) return;
-      var shift = el._hf >= 560 ? ec : (el._hf >= 120 ? ec / 2 : 0);
+      var shift = el._hf >= 560 ? ec : (el._hf >= 120 ? ec / 2 + 22 : 0);
       el.style.top = (el._hf + shift) + 'px';
     });
   }
