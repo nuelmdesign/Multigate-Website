@@ -71,8 +71,8 @@ body.ar-light { background: #fafafa; }
 .ar-by { margin-top: 36px; padding: 0; border: 0; display: flex; align-items: center; gap: 14px; font: 400 15px/20px "DM Sans", sans-serif; color: #3a3d45; }
 .ar-by i { width: 4px; height: 4px; border-radius: 50%; background: #3a3d45; display: block; }
 .ar-body { padding-top: 72px; }
-.ar-body p, .ar-body li { font: 400 16px/26px "DM Sans", sans-serif; letter-spacing: 0; color: #2b2d33; }
-.ar-body p { margin: 0 0 20px; }
+.ar-body p, .ar-body li { font: 400 20px/32px "DM Sans", sans-serif; letter-spacing: 0; color: #2b2d33; }
+.ar-body p { margin: 0 0 24px; }
 .ar-body b { font-weight: 500; color: #111214; }
 .ar-body h2 { margin: 48px 0 16px; font: 400 28px/34px "PT Serif", Georgia, serif; letter-spacing: -.4px; color: #111214; }
 .ar-body blockquote { border-left-color: #1362f5; color: #111214; }
@@ -86,4 +86,5 @@ body.ar-light { background: #fafafa; }
   #ar-m .ar-col h1 { margin-top: 24px; font-size: 34px; line-height: 1.12; letter-spacing: -.45px; }
   #ar-m .ar-by { margin-top: 24px; flex-wrap: nowrap; }
   #ar-m .ar-body { padding-top: 40px; }
+  #ar-m .ar-body p, #ar-m .ar-body li { font-size: 18px; line-height: 28px; }
 }
