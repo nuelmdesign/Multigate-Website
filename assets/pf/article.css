@@ -66,18 +66,18 @@
 body.ar-light { background: #fafafa; }
 .ar-light #header { background: #fafafa !important; }
 .ar-col { width: 680px; margin: 112px auto 0; }
-.ar-cat { display: block; font: 500 15px/20px "DM Sans", sans-serif; letter-spacing: 0; color: #111214; }
-.ar-col h1 { text-wrap: balance; margin: 36px 0 0; font: 400 54px/58px "PT Serif", Georgia, serif; letter-spacing: -.74px; color: #111214; }
-.ar-by { margin-top: 36px; padding: 0; border: 0; display: flex; align-items: center; gap: 14px; font: 400 15px/20px "DM Sans", sans-serif; color: #3a3d45; }
+.ar-cat { display: block; font: 500 15px/20px "DM Sans", sans-serif; letter-spacing: 0; color: #050506; }
+.ar-col h1 { text-wrap: balance; margin: 36px 0 0; font: 400 54px/58px "PT Serif", Georgia, serif; letter-spacing: -.74px; color: #050506; }
+.ar-by { color: #1f2024; margin-top: 36px; padding: 0; border: 0; display: flex; align-items: center; gap: 14px; font: 400 15px/20px "DM Sans", sans-serif; color: #3a3d45; }
 .ar-by i { width: 4px; height: 4px; border-radius: 50%; background: #3a3d45; display: block; }
 .ar-body { padding-top: 72px; }
-.ar-body p, .ar-body li { font: 400 20px/32px "DM Sans", sans-serif; letter-spacing: 0; color: #2b2d33; }
+.ar-body p, .ar-body li { font: 400 20px/32px "DM Sans", sans-serif; letter-spacing: -.2px; word-spacing: -.5px; color: #0b0c0e; font-kerning: normal; font-feature-settings: "kern" 1; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
 .ar-body p { margin: 0 0 24px; }
-.ar-body b { font-weight: 500; color: #111214; }
-.ar-body h2 { margin: 48px 0 16px; font: 400 28px/34px "PT Serif", Georgia, serif; letter-spacing: -.4px; color: #111214; }
-.ar-body blockquote { border-left-color: #1362f5; color: #111214; }
+.ar-body b { font-weight: 500; color: #050506; }
+.ar-body h2 { margin: 48px 0 16px; font: 400 28px/34px "PT Serif", Georgia, serif; letter-spacing: -.4px; color: #050506; }
+.ar-body blockquote { border-left-color: #1362f5; color: #050506; }
 .ar-more { margin: 140px 100px 0; }
-.ar-more h2 { color: #111214; }
+.ar-more h2 { color: #050506; }
 .ar-light .bl-img, .ar-light .bm-img { background: #eff0f2; }
 .bl-eb time, .bm-eb time { }
 @media (max-width: 767px) {
