@@ -61,11 +61,12 @@
   var vals = $$('.cr-vr', vsec).map(function (c) { return { n: txt(c.querySelector('.cr-vn')), t: txt(c.querySelector('h3')), d: txt(c.querySelector('p')) }; });
   var perks = $$('.cr-pc', dsec).map(function (c) { return { t: txt(c.querySelector('h3')), d: txt(c.querySelector('p')), svg: c.querySelector('.cr-pi').innerHTML }; });
   var PH = { e: txt(document.querySelector('#perks .cr-eb')), h: txt(document.querySelector('#perks h2')) };
-  var heads = [VH, PH].concat($$('.cr-hd', dsec).map(function (h) { return { e: txt(h.querySelector('.cr-eb')), h: txt(h.querySelector('h2')), p: h.querySelector('p') ? txt(h.querySelector('p')) : '' }; }));
+  var heads = [VH, PH, { e: txt(document.querySelector('#roles .cr-eb')), h: txt(document.querySelector('#roles h2')), p: '' }];
   var OFFICE = txt(dsec.querySelector('.cr-oc p'));
   var teamsD = $$('.cr-fd[data-k="team"] li', dsec).map(function (o) { return { v: o.getAttribute('data-v'), n: txt(o.querySelector('span')) }; });
   var locsD = $$('.cr-fd[data-k="loc"] li', dsec).map(function (o) { return { v: o.getAttribute('data-v'), n: txt(o.querySelector('span')) }; });
-  var jobs = $$('.cr-role', dsec).map(function (r) { return { c: r.getAttribute('data-c'), t: txt(r.querySelector('h3')), d: txt(r.querySelector('.cr-rt p')), l: txt(r.querySelector('.cr-rl')), f: txt(r.querySelector('.cr-rf')) }; });
+  var jobs = $$('.cr-role', dsec).map(function (r) { return { c: r.getAttribute('data-c'), t: txt(r.querySelector('h3')), l: txt(r.querySelector('.cr-rl')), f: txt(r.querySelector('.cr-rf')) }; });
+  var groupsD = []; jobs.forEach(function (j) { if (groupsD.indexOf(j.c) < 0) groupsD.push(j.c); });
   
   /* ---------- sections ---------- */
   var top = el('div', 'pm');
@@ -81,11 +82,11 @@
     '<section class="cm-sec" id="ab-perks">' + eb(heads[1].e) + '<h2 class="cm-h pm-rv" style="--d:70ms">' + heads[1].h + '</h2>' +
     '<div class="cm-pks">' + perks.map(function (p, i) { return '<div class="cm-pk pm-rv"><div class="ic">' + p.svg + '</div><div><h3>' + p.t + '</h3><p>' + p.d + '</p></div></div>'; }).join('') + '</div></section>' +
 
-    '<section class="cm-sec cm-roles" id="cm-roles">' + eb(heads[2].e) + '<h2 class="cm-h pm-rv" style="--d:70ms">' + heads[2].h + '</h2><p class="cm-p pm-rv" style="--d:140ms">' + heads[2].p + '</p>' +
+    '<section class="cm-sec cm-roles" id="cm-roles"><div class="cm-eb pm-rv">' + heads[2].e + '</div><h2 class="cm-h pm-rv" style="--d:70ms;margin-top:16px">' + heads[2].h + '</h2>' +
     '<div class="cm-fbar pm-rv" id="cm-fbar"><label class="cm-fs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="cm-q" placeholder="Search for a job" autocomplete="off" aria-label="Search for a job"></label>' +
     '<div class="cm-fr"><label class="cm-fsel"><select id="cm-team" aria-label="Team">' + teamsD.map(function (t) { return '<option value="' + t.v + '">' + t.n + '</option>'; }).join('') + '</select></label>' +
     '<label class="cm-fsel"><select id="cm-loc" aria-label="Location">' + locsD.map(function (t) { return '<option value="' + t.v + '">' + t.n + '</option>'; }).join('') + '</select></label></div></div>' +
-    '<div class="cm-list" id="cm-list">' + jobs.map(function (j) { return '<a class="cm-r pm-rv" href="#" data-c="' + j.c + '" data-l="' + j.l + '"><h3>' + j.t + '</h3><p>' + j.d + '</p><div class="cm-meta"><span>' + j.c + '</span><span>' + j.l + '</span><span>' + j.f + '</span></div></a>'; }).join('') + '</div>' +
+    '<div class="cm-list" id="cm-list">' + groupsD.map(function (g) { return '<div class="cm-g"><h3 class="cm-gh">' + g + '</h3><div class="cm-gl">' + jobs.filter(function (j) { return j.c === g; }).map(function (j) { return '<a class="cm-r pm-rv" href="#" data-c="' + j.c + '" data-l="' + j.l + '"><div><h3>' + j.t + '</h3><p>' + j.l + ' | ' + j.f + '</p></div><span class="go"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></span></a>'; }).join('') + '</div></div>'; }).join('') + '</div>' +
     '<div class="bm-empty" id="cm-empty" hidden><p>No roles match your search.</p><button type="button" id="cm-clr">Clear filters</button></div>' +
     '</section><div class="cm-end"></div>';
 
@@ -102,6 +103,7 @@
       var ok = (cT.value === 'all' || c.getAttribute('data-c') === cT.value) && (cL.value === 'all' || c.getAttribute('data-l') === cL.value) && (!s || c.textContent.toLowerCase().indexOf(s) > -1);
       c.hidden = !ok; if (ok) { n++; c.classList.add('in'); }
     });
+    $$('.cm-g', top).forEach(function (g) { g.hidden = !$$('.cm-r', g).some(function (r) { return !r.hidden; }); });
     ce.hidden = n !== 0;
   }
   [cq, cT, cL].forEach(function (x) { x.addEventListener('input', cmApply); x.addEventListener('change', cmApply); });

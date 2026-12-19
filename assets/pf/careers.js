@@ -387,6 +387,7 @@
       c.hidden = !ok;
       if (ok) { shown++; if (animate && !reduce) c.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 500, delay: (shown - 1) * 60, easing: EASE, fill: 'backwards' }); }
     });
+    $$('.cr-grp', sec.careers).forEach(function (g) { g.hidden = !$$('.cr-role', g).some(function (r) { return !r.hidden; }); });
     empty.hidden = shown !== 0;
     careersFit();
   }
@@ -432,7 +433,7 @@
     if (reduce) return;
     $$('.cr-sl', sec.careers).forEach(function (h) { $$('.cr-eb, h2, p', h).forEach(function (n, i) { rise(n, { y: 20, delay: i * 90, trigger: h, dur: 1000 }); }); });
     $$('.cr-vr', sec.careers).forEach(function (r, i) { rise(r, { y: 24, trigger: r, dur: 900 }); });
-    $$('.cr-hd', sec.careers).forEach(function (h) { rise(h, { y: 24, trigger: h, dur: 1000 }); });
+    $$('.cr-hd, .cr-rh', sec.careers).forEach(function (h) { rise(h, { y: 24, trigger: h, dur: 1000 }); });
     rise($('.cr-office', sec.careers), { y: 40, dur: 1400, trigger: $('.cr-office', sec.careers) });
     stagger($$('.cr-pc', sec.careers), { y: 28, each: 80, dur: 900, group: $('.cr-pgrid', sec.careers) });
     rise($('.cr-fbar', sec.careers), { y: 18 });
