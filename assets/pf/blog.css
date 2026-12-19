@@ -31,7 +31,7 @@
 .bl-tab.on, .bl-tab.on:hover { background: #1362f5; color: #fff; }
 .bl-tab sup { margin-left: 8px; font: 500 12px/1 "JetBrains Mono", monospace; letter-spacing: 0; vertical-align: 1px; opacity: .6; }
 .bl-tab.on sup { opacity: .75; }
-.bl-grid { display: grid; grid-template-columns: repeat(3, 391.3px); gap: 80px 30px; width: 100%; justify-content: start; }
+.bl-grid { display: grid; grid-template-columns: repeat(3, 391.3px); gap: 64px 30px; width: 100%; justify-content: start; }
 .bl-card { display: block; color: inherit; text-decoration: none; }
 .bl-img { width: 391.3px; height: 276px; overflow: hidden; margin-bottom: 33.5px; background: #eff0f2; }
 .bl-img img { width: 100%; height: 100%; display: block; object-fit: cover; }

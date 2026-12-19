@@ -60,7 +60,7 @@
     '<section id="bm-feat"><a class="bm-fa pm-rv" href="' + fe.getAttribute('href') + '"><div class="bm-fz"><img src="' + FT.z + '" alt=""></div>' +
     '<div class="bm-ft"><h2>' + FT.t + '</h2><div class="bm-au"><img src="' + FT.a + '" alt=""><div><p class="n">' + FT.n + '</p><p class="r">' + FT.r + '</p></div></div></div></a></section>' +
     '<section id="bm-list"><div class="bm-tabs pm-rv" id="bm-tabs">' + tabsD.map(function (t, i) { return '<button type="button" data-f="' + t.f + '" class="' + (i ? '' : 'on') + '"><span>' + t.n + '</span><sup>' + t.k + '</sup></button>'; }).join('') + '</div>' +
-    '<div class="bm-cards" id="bm-cards">' + posts.map(function (p) { return '<a class="bm-card pm-rv" href="' + p.h + '" data-c="' + p.c + '"><div class="bm-img"><img src="' + p.img + '" alt=""></div>' + eb(p.c) + '<h3>' + p.t + '</h3><p>' + p.b + '</p></a>'; }).join('') + '</div>' +
+    '<div class="bm-cards" id="bm-cards">' + posts.map(function (p) { return '<a class="bm-card pm-rv" href="' + p.h + '" data-c="' + p.c + '"><div class="bm-img"><img src="' + p.img + '" alt=""></div>' + eb(p.c) + '<h3>' + p.t + '</h3></a>'; }).join('') + '</div>' +
     '<p class="bm-empty" id="bm-empty" hidden>Nothing in this category yet.</p>' +
     '<button type="button" class="pm-pill bm-more pm-rv" id="bm-more">Load More<span class="pm-dot"></span></button></section>';
   var hdr = document.getElementById('header'); hdr.parentNode.insertBefore(top, hdr);
