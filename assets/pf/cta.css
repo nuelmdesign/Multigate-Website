@@ -39,3 +39,11 @@
 .bl-more i, .ar-end i, .pm-dot { display: none !important; }
 .bl-more, .ar-end { justify-content: center !important; border-radius: 8px !important; min-width: 0 !important; }
 .pm-pill { border-radius: 8px !important; justify-content: center; }
+
+/* white CTA on the dark mission section */
+.mg-white, #pm-mission .pm-pill { background: #fff !important; --hf: #e4e6ea; }
+.mg-white p, .mg-white.pf-btn.hov p, #pm-mission .pm-pill { color: #041431 !important; }
+.mg-white.pf-btn.hov { background: #e4e6ea !important; }
+.mg-white::before { display: none !important; }
+.mg-white { transition: background-color .25s; }
+.mg-white:hover { background: #e4e6ea !important; }
