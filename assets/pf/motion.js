@@ -1133,7 +1133,7 @@
   problemSwipe(); fixLogos(); padEighty(); bleedHero(); footerBleed(); marquee(); blueLine(); netClip(); padClips(); stackInit(); layout(); setup(); linkNews(); buttons(); countUps(); dashLive(); fxVideo(); dotClicks(); shiftInit(); useCaseControl(); footerRebuild(); hoverFx(); megaMenu(); cardArrows(); problemMotion(); lottieCards(); heroGlobe();
   dotGlobe();
   aurora(ftRoot, ftRoot.children[1], [-1300, 800, 4040, 400], { blend: 'screen', opacity: .1, c1: [.05, .25, 1], c2: [.1, .85, 1] });
-  aurora(linear, linear.children[0], [0, 0, 1440, 503], { opacity: .12, c1: [.45, .65, 1], c2: [.35, .85, 1] });
+  aurora(linear, linear.children[0], [-720, 0, 2880, 503], { mask: 'linear-gradient(to right, transparent, #000 28%, #000 72%, transparent)', opacity: .12, c1: [.45, .65, 1], c2: [.35, .85, 1] });
   var rafPending = false;
   function req() { if (!rafPending) { rafPending = true; requestAnimationFrame(function () { rafPending = false; update(); }); } }
   addEventListener('scroll', req, { passive: true });
