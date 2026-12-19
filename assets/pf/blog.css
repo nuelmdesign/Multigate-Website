@@ -85,3 +85,5 @@
 
 /* motion.css paints every #header navy (the landing hero); on this page the header band is just the nav strip over white */
 #header { background: #fff !important; }
+.bl-eb time, .bm-eb time { color: #a3a6ac; margin-left: 4px; }
+.bl-eb time::before, .bm-eb time::before { content: ""; display: inline-block; width: 1px; height: 10px; background: #d5d7db; margin-right: 12px; vertical-align: -1px; }

@@ -7,7 +7,7 @@
   var EJIKE = { n: 'Ejike Ngene', r: 'Chief Operating Officer', img: 'assets/pf/blog/avatar.png' };
 
   var A = [
-    { slug: 'why-african-treasury-needs-a-system-that-thinks', cat: 'Insights', read: 6, au: EJIKE, card: 'hero',
+    { slug: 'why-african-treasury-needs-a-system-that-thinks', cat: 'Insights', date: 'Oct 28, 2026', read: 6, au: EJIKE, card: 'hero',
       title: 'Why African treasury needs a system that thinks', graphic: 'Intelligent Treasury Management Systems.',
       dek: 'Treasury teams across the continent run on spreadsheets, bank portals and goodwill. A system that can reason across all of it changes what the team is able to do.',
       body: [
@@ -30,7 +30,7 @@
         ['p', 'As more settlement moves to real time, the gap between teams that can see and act instantly and teams that cannot will widen. Treasury stops being a back-office function that reports on the past and becomes a front-line capability that shapes growth. The companies that get there first will do it by trusting a system with the routine, and keeping their people for the judgement calls.'],
       ] },
 
-    { slug: 'reflections-on-building-africas-treasury-and-trade-network', cat: 'Insights', read: 5, au: TEAM, card: 'c1',
+    { slug: 'reflections-on-building-africas-treasury-and-trade-network', cat: 'Insights', date: 'Oct 14, 2026', read: 5, au: TEAM, card: 'c1',
       title: 'Reflections on Building Africa’s Treasury and Trade Network', graphic: 'Building the network, one corridor at a time.',
       dek: 'Building treasury and trade infrastructure in Africa has shown us the complexity, the responsibility, and the immense opportunity firsthand.',
       body: [
@@ -48,7 +48,7 @@
         ['p', 'We are early. The work ahead is larger than the work behind us. But the direction is clear, and we are grateful to the customers, partners and colleagues who are building it with us.'],
       ] },
 
-    { slug: 'treasury-used-to-run-on-the-business-day', cat: 'Insights', read: 5, au: TEAM, card: 'c2',
+    { slug: 'treasury-used-to-run-on-the-business-day', cat: 'Insights', date: 'Sep 30, 2026', read: 5, au: TEAM, card: 'c2',
       title: 'Treasury Used to Run on the Business Day. What Replaced it?', graphic: 'From the business day to always-on.',
       dek: 'Settlement that took days now takes minutes. Here’s what always-on treasury means for liquidity, AI, controls and who you partner with.',
       body: [
@@ -71,7 +71,7 @@
           'Start with a small, well-controlled flow and expand as confidence grows.']],
       ] },
 
-    { slug: 'how-cfos-can-lead-in-economically-turbulent-times', cat: 'Insights', read: 5, au: TEAM, card: 'c3',
+    { slug: 'how-cfos-can-lead-in-economically-turbulent-times', cat: 'Insights', date: 'Sep 16, 2026', read: 5, au: TEAM, card: 'c3',
       title: 'How CFOs Can Lead in Economically Turbulent Times', graphic: 'Leading finance through volatility.',
       dek: 'Trade and supply chain disruptions, currency volatility, and regulatory changes require adaptability and vigilant financial oversight.',
       body: [
@@ -90,7 +90,7 @@
         ['p', 'None of this requires predicting the next shock. It requires visibility, options and a team that knows what it will do. That is what vigilant oversight looks like in practice.'],
       ] },
 
-    { slug: 'multigate-obtains-regulatory-approval-for-remittances-to-kenya', cat: 'Company', read: 4, au: TEAM, card: 'c4',
+    { slug: 'multigate-obtains-regulatory-approval-for-remittances-to-kenya', cat: 'Company', date: 'Sep 2, 2026', read: 4, au: TEAM, card: 'c4',
       title: 'Multigate Obtains Regulatory Approval for Remittances to Kenya', graphic: 'Cleared for remittances to Kenya.',
       dek: 'A new licence lets Multigate move money to Kenya directly, for businesses and the people they pay.',
       body: [
@@ -109,7 +109,7 @@
         ['p', 'Kenya is part of a broader effort to connect African markets through compliant, transparent rails. We will continue to add corridors, deepen local partnerships and share progress as it happens. Customers who would like to learn more about sending to Kenya can speak with our team.'],
       ] },
 
-    { slug: 'african-firms-can-shape-the-global-financial-sector', cat: 'Insights', read: 5, au: TEAM, card: 'c5',
+    { slug: 'african-firms-can-shape-the-global-financial-sector', cat: 'Insights', date: 'Aug 19, 2026', read: 5, au: TEAM, card: 'c5',
       title: 'African firms can shape the global financial sector', graphic: 'Africa’s turn to set the standard.',
       dek: 'Settlement that took days now takes minutes. Africa’s fastest-moving firms are building for that world, and the rest of the sector is watching.',
       body: [
@@ -128,7 +128,7 @@
         ['p', 'We build in this market and believe the ideas coming out of it will matter well beyond it. If you are working on the same problems, whether as a bank, a fintech, a regulator or a corporate, we would like to hear from you.'],
       ] },
 
-    { slug: 'multigate-qualifies-as-licensed-swift-business-application-provider', cat: 'Technical', read: 4, au: TEAM, card: 'c6',
+    { slug: 'multigate-qualifies-as-licensed-swift-business-application-provider', cat: 'Technical', date: 'Aug 5, 2026', read: 4, au: TEAM, card: 'c6',
       title: 'Multigate Qualifies as Licensed Swift Business Application Provider', graphic: 'Licensed to connect to Swift.',
       dek: 'Qualifying as a licensed Swift business application provider means closer integration with the network banks already trust.',
       body: [
@@ -147,7 +147,7 @@
         ['p', 'We will continue to align our product with the standards our banking partners use, and to expand the ways customers can connect. If your institution would like to discuss integrating with Multigate over Swift, our team would be glad to help.'],
       ] },
 
-    { slug: 'named-virtual-accounts-give-every-customer-their-own-account', cat: 'Product', read: 4, au: TEAM, card: 'c7',
+    { slug: 'named-virtual-accounts-give-every-customer-their-own-account', cat: 'Product', date: 'Jul 22, 2026', read: 4, au: TEAM, card: 'c7',
       title: 'Named Virtual Accounts: Give Every Customer Their Own Account', graphic: 'Every customer, their own account.',
       dek: 'Named virtual accounts give each of your customers account details of their own, under your brand, with a separate balance and transaction history.',
       body: [
@@ -169,7 +169,7 @@
         ['p', 'If you would like to see how named accounts could work for your business, our team can walk you through the set-up for your markets.'],
       ] },
 
-    { slug: 'payables-financing-get-suppliers-paid-early-and-keep-your-terms', cat: 'Product', read: 5, au: TEAM, card: 'c8',
+    { slug: 'payables-financing-get-suppliers-paid-early-and-keep-your-terms', cat: 'Product', date: 'Jul 8, 2026', read: 5, au: TEAM, card: 'c8',
       title: 'Payables Financing: Get Suppliers Paid Early and Keep Your Terms', graphic: 'Suppliers paid early. Your terms unchanged.',
       dek: 'Payables Financing gives eligible suppliers early payment on invoices you have already approved, while your own payment terms stay exactly as they are.',
       body: [
@@ -191,7 +191,7 @@
         ['p', 'If you are a corporate buyer interested in offering this to your suppliers, or a financier interested in funding approved invoices, speak to our team.'],
       ] },
 
-    { slug: 'why-we-joined-multigate', cat: 'Company', read: 5, au: TEAM, card: 'c9',
+    { slug: 'why-we-joined-multigate', cat: 'Company', date: 'Jun 24, 2026', read: 5, au: TEAM, card: 'c9',
       title: 'Why We Joined Multigate', graphic: 'Why we joined.',
       dek: 'Four people from across the team on what drew them to Multigate, and what keeps them here.',
       body: [
@@ -209,7 +209,7 @@
         ['p', 'If any of this sounds like you, we would like to hear from you. We are always interested in people who care about getting the details right.'],
       ] },
 
-    { slug: 'a-day-in-the-life-of-multigates-treasury-operations-team', cat: 'Company', read: 4, au: TEAM, card: 'c10',
+    { slug: 'a-day-in-the-life-of-multigates-treasury-operations-team', cat: 'Company', date: 'Jun 10, 2026', read: 4, au: TEAM, card: 'c10',
       title: 'A Day in the Life of Multigate’s Treasury Operations Team', graphic: 'A day in the life.',
       dek: 'From the first balance check to the last payment run, here is what a normal day looks like for the team that keeps money moving.',
       body: [
@@ -260,7 +260,7 @@
     }).join('');
   }
   function html(a, phone) {
-    var by = '<div class="ar-by">' + (a.au.img ? '<img src="' + a.au.img + '" alt="" width="40" height="40">' : '') + '<div><p class="n">' + a.au.n + '</p><p class="r">' + a.au.r + '</p></div><span class="ar-rt">' + a.read + ' min read</span></div>';
+    var by = '<div class="ar-by">' + (a.au.img ? '<img src="' + a.au.img + '" alt="" width="40" height="40">' : '') + '<div><p class="n">' + a.au.n + '</p><p class="r">' + a.au.r + '</p></div><span class="ar-rt">' + a.date + ' · ' + a.read + ' min read</span></div>';
     return '<div class="ar-hero"><div class="ar-hz"><img class="ar-map" src="assets/pf/about/mapbase.svg" alt=""><p>' + esc(a.graphic) + '</p></div></div>' +
       '<article class="ar-col"><a class="ar-back" href="blog.html"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>News and Insights</a>' +
       eb(a.cat) + '<h1>' + esc(a.title) + '</h1><p class="ar-dek">' + esc(a.dek) + '</p>' + by +
