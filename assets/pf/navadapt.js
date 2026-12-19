@@ -53,6 +53,9 @@
     '#pf-nav .pf-navin [class*="rounded-[200px]"]{border-radius:8px !important;height:32px !important}' +
     '#pf-nav .pf-navin [class*="rounded-[200px]"]:first-child,#pf-nav.dark .pf-navin [class*="rounded-[200px]"]:first-child{background:transparent !important;box-shadow:none !important;padding-left:14px !important;padding-right:14px !important}' +
     '#pf-nav .pf-navin > div > div:first-child > a img{height:22px !important;width:auto !important}' +
+    /* page dims behind an open menu so the white panel stands out */
+    '#pf-scrim{position:fixed;inset:0;z-index:70;background:rgba(14,16,22,.22);opacity:0;pointer-events:none;transition:opacity .28s ease}' +
+    '#pf-scrim.on{opacity:1}' +
     /* hover: no sweeping fill. Sign In takes the brand colour; Book a Review softens to grey */
     '#pf-nav .pf-navin [class*="rounded-[200px]"]::before{display:none !important}' +
     '#pf-nav .pf-navin [class*="rounded-[200px]"]{transition:background-color .25s,color .25s !important}' +
@@ -73,6 +76,9 @@
     [.12, .5, .88].forEach(function (f) { score += probe(Math.round(w * f), y, navEl); });
     var dark = score >= 2;
     if (desk) desk.classList.toggle('stuck', scrollY > 24 || desk.classList.contains('mopen'));
+    var sc = document.getElementById('pf-scrim');
+    if (!sc) { sc = document.createElement('div'); sc.id = 'pf-scrim'; sc.setAttribute('aria-hidden', 'true'); document.body.appendChild(sc); }
+    sc.classList.toggle('on', !!desk && desk.classList.contains('mopen') && !desk.classList.contains('menu'));
     /* with a dropdown open the bar turns solid white, so the logo and text go dark */
     if (desk && desk.offsetHeight) desk.classList.toggle('dark', dark && !desk.classList.contains('menu') && !desk.classList.contains('mopen'));
     if (ph) {
