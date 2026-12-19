@@ -46,9 +46,9 @@
 
 /* open roles (heading left, filter row, roles grouped by team) */
 .cr-roles { scroll-margin-top: 100px; gap: 0; }
-.cr-rh { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
-.cr-rh .cr-eb { padding: 0; font: 500 13px/20px "JetBrains Mono", monospace; letter-spacing: 0; text-transform: none; color: #232426; }
-.cr-rh h2 { margin: 0; max-width: 760px; font: 400 60px/66px "PT Serif", Georgia, serif; letter-spacing: -2.6px; color: #232426; }
+.cr-rh { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.cr-rh .cr-eb { padding: 0; }
+.cr-rh h2 { margin: 0; max-width: 620px; text-wrap: balance; font: 400 40px/48px "PT Serif", Georgia, serif; letter-spacing: -1.8px; color: #041431; }
 .cr-fbar { display: flex; align-items: center; gap: 12px; margin-top: 88px; }
 .cr-flab { width: 106px; flex: none; font: 500 18px/24px "DM Sans", sans-serif; letter-spacing: -.1px; color: #232426; }
 .cr-f { position: relative; height: 40px; box-sizing: border-box; border-radius: 8px; background: #f5f5f7; display: flex; align-items: center; transition: box-shadow .25s; }

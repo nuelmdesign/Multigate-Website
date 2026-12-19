@@ -82,7 +82,7 @@
     '<section class="cm-sec" id="ab-perks">' + eb(heads[1].e) + '<h2 class="cm-h pm-rv" style="--d:70ms">' + heads[1].h + '</h2>' +
     '<div class="cm-pks">' + perks.map(function (p, i) { return '<div class="cm-pk pm-rv"><div class="ic">' + p.svg + '</div><div><h3>' + p.t + '</h3><p>' + p.d + '</p></div></div>'; }).join('') + '</div></section>' +
 
-    '<section class="cm-sec cm-roles" id="cm-roles"><div class="cm-eb pm-rv">' + heads[2].e + '</div><h2 class="cm-h pm-rv" style="--d:70ms;margin-top:16px">' + heads[2].h + '</h2>' +
+    '<section class="cm-sec cm-roles" id="cm-roles">' + eb(heads[2].e) + '<h2 class="cm-h pm-rv" style="--d:70ms">' + heads[2].h + '</h2>' +
     '<div class="cm-fbar pm-rv" id="cm-fbar"><label class="cm-fs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" id="cm-q" placeholder="Search for a job" autocomplete="off" aria-label="Search for a job"></label>' +
     '<div class="cm-fr"><label class="cm-fsel"><select id="cm-team" aria-label="Team">' + teamsD.map(function (t) { return '<option value="' + t.v + '">' + t.n + '</option>'; }).join('') + '</select></label>' +
     '<label class="cm-fsel"><select id="cm-loc" aria-label="Location">' + locsD.map(function (t) { return '<option value="' + t.v + '">' + t.n + '</option>'; }).join('') + '</select></label></div></div>' +
