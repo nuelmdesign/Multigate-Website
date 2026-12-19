@@ -69,8 +69,9 @@
   /* ---------- sections ---------- */
   var top = el('div', 'pm');
   top.innerHTML =
-    '<section id="cm-hero"><div class="ab-eb"><i></i>' + hero.eb + '</div><h1>' + hero.h + '</h1><p>' + hero.p + '</p>' +
-    '<a class="pm-pill" href="#cm-roles">View Open Roles' + arrow + '</a></section>' +
+    '<section id="ab-hero"><img class="ab-glow" src="' + IMG.glow + '" alt=""><div class="ab-ht">' +
+    '<div class="ab-eb lt"><i></i>' + hero.eb + '</div><h1>' + hero.h + '</h1><p>' + hero.p + '</p>' +
+    '<a class="pm-pill" href="#cm-roles">View Open Roles' + arrow + '</a></div><img class="ab-curve" src="' + IMG.curve + '" alt=""></section>' +
 
     '<section class="cm-sec" id="cm-values">' + eb(heads[0].e) + '<h2 class="cm-h pm-rv" style="--d:70ms">' + heads[0].h + '</h2><p class="cm-p pm-rv" style="--d:140ms">' + heads[0].p + '</p>' +
     '<div class="cm-vals">' + vals.map(function (v, i) { return '<div class="cm-v pm-rv"><span class="n">' + v.n + '</span><div><h3>' + v.t + '</h3><p>' + v.d + '</p></div></div>'; }).join('') + '</div>' +
@@ -87,7 +88,7 @@
 
   var hdr = document.getElementById('header'); hdr.parentNode.insertBefore(top, hdr);
   $$('a[href="#"]', top).forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
-  var heroPill = top.querySelector('#cm-hero .pm-pill');
+  var heroPill = top.querySelector('#ab-hero .pm-pill');
   heroPill.addEventListener('click', function (e) { e.preventDefault(); document.getElementById('cm-roles').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
 
   /* team filter */

@@ -409,8 +409,8 @@
     var dy = sy - lastY; lastY = sy;
     nav.classList.toggle('stuck', sy > 24);
     if (menuOpen) { nav.classList.remove('hide'); if (Math.abs(sy - menuY) > 40 && window.__pfCloseMenu) window.__pfCloseMenu(); } else if (sy > 160 && dy > 4) nav.classList.add('hide'); else if (dy < -4 || sy <= 160) nav.classList.remove('hide');
-    var r = sec.footer.getBoundingClientRect();
-    nav.classList.toggle('dark', r.top <= 40 && r.bottom > 40);
+    var r = sec.footer.getBoundingClientRect(), hb = sec.header.getBoundingClientRect();
+    nav.classList.toggle('dark', (r.top <= 40 && r.bottom > 40) || (hb.top <= 40 && hb.bottom - 106 * S > 40));
   }
 
   /* ================= boot ================= */

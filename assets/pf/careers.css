@@ -78,7 +78,6 @@
 .cr-hs p { margin: 0; font: 400 16px/24px "DM Sans", sans-serif; color: #76797f; }
 
 /* light hero (motion.css paints every #header navy) */
-#header { background: #f5f6fa !important; }
 
 /* phone: the desktop section is hidden and careers-mobile.js builds the stack below */
 @media (max-width: 767px) {
@@ -91,11 +90,6 @@
   .bm-tabs button:active { background: #f3f3f5; }
   .bm-tabs button.on { background: #1362f5; color: #fff; }
   .bm-empty { margin: 36px 0 0; font: 500 16px/1.5 "DM Sans", sans-serif; color: #76797f; }
-  #cm-hero { position: relative; background: #f5f6fa url(assets/pf/careers/hero-light.webp) center top / cover no-repeat; padding: 150px 20px 110px; text-align: center; }
-  #cm-hero .ab-eb { display: inline-flex; align-items: center; gap: 10px; font: 500 12px/18px "JetBrains Mono", monospace; letter-spacing: .5px; text-transform: uppercase; color: #9ea0a4; }
-  #cm-hero .ab-eb i { width: 8px; height: 8px; background: #3375fb; display: block; }
-  #cm-hero h1 { margin: 22px 0 0; font: 400 40px/1.1 "PT Serif", Georgia, serif; letter-spacing: -.05em; color: #041431; }
-  #cm-hero p { margin: 18px 0 28px; font: 500 16.5px/1.45 "DM Sans", sans-serif; letter-spacing: -.01em; color: rgba(5,22,54,.82); }
   .cm-sec { padding: 64px 20px 0; background: #fff; }
   .cm-sec .ab-eb { margin-bottom: 0; }
   .cm-h { margin: 18px 0 0; font: 400 32px/1.14 "PT Serif", Georgia, serif; letter-spacing: -.045em; color: #232426; }
