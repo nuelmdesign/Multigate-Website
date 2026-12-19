@@ -1,5 +1,5 @@
-/* Hero fills the screen: on tall viewports the first (hero) section grows to the window height, the headline block stays centred
-   and everything anchored to the bottom of the hero (curve, glow) moves down with the new bottom edge. Runs after pf.js has fitted the sections. */
+/* Inner-page hero is capped at 608px: the section is trimmed to that height, the headline block stays centred in what is left
+   and everything anchored to the bottom of the hero (curve, glow) moves up with the new bottom edge. Runs after pf.js has fitted the sections. */
 (function () {
   'use strict';
   var W = 1440;
@@ -9,8 +9,9 @@
     var inner = sec.firstElementChild, h = parseFloat(sec.style.getPropertyValue('--h'));
     if (!inner || !h) return;
     var s = Math.min(1, document.documentElement.clientWidth / W);
-    var base = h * s, extra = Math.max(0, Math.min(innerHeight, 1300) - base), ec = extra / s;
-    sec.style.height = (base + extra) + 'px';
+    var T = 608, ec = T - h;            /* inner-page hero is a fixed 608px tall (design px) */
+    sec.style.height = (T * s) + 'px';
+    sec.style.overflow = 'hidden';
     Array.prototype.forEach.call(inner.children, function (el) {
       if (getComputedStyle(el).position !== 'absolute') return;
       if (el._hf === undefined) {
