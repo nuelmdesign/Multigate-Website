@@ -39,6 +39,11 @@
 .cr-pi { height: 190px; width: 100%; margin-bottom: 14px; }
 .cr-pi { position: relative; overflow: hidden; }
 .cr-pi img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: contain; }
+.cr-pc { position: relative; transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s cubic-bezier(.2,.7,.2,1), background-color .4s; will-change: transform; }
+.cr-pc:hover { transform: scale(1.035); background: #eef3fd; box-shadow: 0 26px 50px -26px rgba(4,20,49,.28); z-index: 2; }
+.cr-pi { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.cr-pc:hover .cr-pi { transform: translateY(-6px) scale(1.06); }
+@media (prefers-reduced-motion: reduce) { .cr-pc, .cr-pi { transition: none; } .cr-pc:hover, .cr-pc:hover .cr-pi { transform: none; } }
 .cr-pc h3 { margin: 0; font: 400 24px/36px "PT Serif", Georgia, serif; letter-spacing: -.5px; color: #232426; }
 .cr-pc p { margin: 0; max-width: 310px; font: 400 16px/24px "DM Sans", sans-serif; color: #76797f; }
 .cr-perks { margin-bottom: 150px; }
@@ -74,9 +79,9 @@
 /* light hero (motion.css paints every #header navy) */
 #header { background: #f5f6fa !important; }
 /* core values: About's sideways scroller on a white section; cards 2 to 4 are the light variant */
-#values .pf-vc:nth-child(n+2):nth-child(-n+4) { background: #f7f9fd !important; }
-#values .pf-vc:nth-child(n+2):nth-child(-n+4) p { color: #232426 !important; }
-#values .pf-vc:nth-child(n+2):nth-child(-n+4) div:nth-child(1) > div:nth-child(2) p { color: #76797f !important; }
+#values .pf-vc { background: #f7f9fd !important; }
+#values .pf-vc p { color: #232426 !important; }
+#values .pf-vc div:nth-child(1) > div:nth-child(2) p { color: #76797f !important; }
 
 /* phone: the desktop section is hidden and careers-mobile.js builds the stack below */
 @media (max-width: 767px) {
