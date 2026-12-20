@@ -65,13 +65,47 @@
     '<div class="nw-tabs" role="group" aria-label="Filter currencies by capability"><button type="button" class="on" data-f="all" aria-pressed="true">All</button><button type="button" data-f="c" aria-pressed="false">Collect</button><button type="button" data-f="p" aria-pressed="false">Pay out</button></div></div>' +
     table() + '<p class="nw-note">Conversion between these currencies and USD is available. Partner banks and Financiers are not named publicly.</p></div>' +
     '</div></div>' });
-  /* 6 how a flow moves */
-  var fs = [['01 · See', 'Invoice issued', 'The receivable appears in the manufacturer’s cash forecast.'], ['02 · Collect', 'Paid in GHS, locally', 'The distributor pays into a dedicated GHS virtual account.'], ['03 · Convert', 'GHS to USD', 'Converted at a quoted rate, booked against the invoice.'], ['04 · Pay', 'Settled to Lagos', 'Funds land in the account the manufacturer nominates.'], ['05 · Reconcile', 'Closed in the ERP', 'The invoice is marked paid without a spreadsheet.']];
-  S.push({ bg: '#f5f7fb', html:
-    '<div class="nw-b"><div class="nw-in">' +
-    '<div class="nw-head"><div>' + eb('How a flow moves') + '<h2>A distributor in Accra pays a manufacturer in Lagos.</h2></div><p>Illustrative. One trade, five steps, every one visible in the manufacturer’s treasury position.</p></div>' +
-    '<div class="nw-steps">' + fs.map(function (s, i) { return '<div class="nw-step' + (i === 4 ? ' nw-last' : '') + '"><span class="nw-lab">' + s[0] + '</span><b>' + s[1] + '</b><p>' + s[2] + '</p></div>'; }).join('') + '</div>' +
-    '</div></div>' });
+  /* 6 how a flow moves: Ramp-style stepper (list left, numbered artwork right, auto-advancing) */
+  var fs = [['See', 'Invoice issued', 'The receivable appears in the manufacturer’s cash forecast.'], ['Collect', 'Paid in GHS, locally', 'The distributor pays into a dedicated GHS virtual account.'], ['Convert', 'GHS to USD', 'Converted at a quoted rate, booked against the invoice.'], ['Pay', 'Settled to Lagos', 'Funds land in the account the manufacturer nominates.'], ['Reconcile', 'Closed in the ERP', 'The invoice is marked paid without a spreadsheet.']];
+  var fan = '<svg viewBox="0 0 200 200" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"><g>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (n) { var a = n * 7.5 * Math.PI / 180; return '<path d="M0 0 L' + (230 * Math.cos(a)).toFixed(1) + ' ' + (230 * Math.sin(a)).toFixed(1) + '"/>'; }).join('') + [40, 80, 120, 160].map(function (r) { return '<path d="M' + r + ' 0 A' + r + ' ' + r + ' 0 0 1 0 ' + r + '"/>'; }).join('') + '</g></svg>';
+  var dots = '<svg viewBox="0 0 200 200" fill="none" stroke="#7aa8ff" stroke-width="1">' + Array.apply(null, Array(64)).map(function (_, n) { var x = (n * 73 % 190) + 5, y = (n * 131 % 190) + 5; return '<circle cx="' + x + '" cy="' + y + '" r="' + (1.5 + n % 3) + '"/>'; }).join('') + '</svg>';
+  var rings = '<svg viewBox="0 0 200 200" fill="none" stroke="rgba(4,20,49,.7)" stroke-width="1">' + [14, 28, 42, 56, 70, 84, 98, 112].map(function (r) { return '<circle cx="70" cy="150" r="' + r + '"/><circle cx="150" cy="60" r="' + r + '"/>'; }).join('') + '</svg>';
+  var pie = '<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#fff" stroke="#fff" stroke-width="4"/><path d="M100 100 L100 4 A96 96 0 0 1 163 28 Z" fill="#3375fb"/></svg>';
+  var tick = '<svg viewBox="0 0 200 200" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2">' + [0, 1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<path d="M0 ' + (n * 28 + 14) + ' H200"/><path d="M' + (n * 28 + 14) + ' 0 V200"/>'; }).join('') + '<path d="M60 104 L92 136 L148 70" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var cd = function (a, b, c) { return '<div class="nw-cd"><span>' + a + '</span><b>' + b + '</b><em>' + c + '</em></div>'; };
+  var art = [
+    { g: 'linear-gradient(125deg,#0b2a6b 0%,#1362f5 55%,#8fb3ff 100%)', blk: fan, card: cd('INV-2041 · Receivable', 'GHS 184,200.00', 'Due 14 Nov') },
+    { g: 'linear-gradient(135deg,#041431 0%,#0e3f9c 50%,#2a8fae 100%)', blk: dots, card: cd('GHS virtual account', '+ GHS 184,200.00', '0231 4417 08') },
+    { g: 'linear-gradient(120deg,#1362f5 0%,#0b2a6b 70%)', blk: pie, card: cd('GHS → USD · quoted rate', '$11,792.57', 'Rate 15.62') },
+    { g: 'linear-gradient(130deg,#2a8fae 0%,#0e3f9c 60%,#041431 100%)', blk: rings, card: cd('Settled · Lagos', '$11,792.57', 'Status: paid') },
+    { g: 'linear-gradient(120deg,#041431 0%,#1362f5 100%)', blk: tick, card: cd('ERP · Invoice 2041', 'Marked paid', 'Reconciled') }
+  ];
+  var rp = '<div class="nw-rp" data-i="0"><div class="nw-rl">' + eb('How a flow moves', 'nw-on') + '<h2>A distributor in Accra pays a manufacturer in Lagos.</h2><div class="nw-rs">' +
+    fs.map(function (s, i) { return '<button type="button" class="nw-ri' + (i ? '' : ' on') + '" data-i="' + i + '"><span class="nw-rk">' + (i + 1 < 10 ? '0' : '') + (i + 1) + ' · ' + s[0] + '</span><b>' + s[1] + '</b><p>' + s[2] + '</p><i class="nw-pg"></i></button>'; }).join('') +
+    '</div><p class="nw-ill">Illustrative. One trade, five steps, every one visible in the manufacturer’s treasury position.</p></div><div class="nw-rv">' +
+    art.map(function (a, i) { return '<div class="nw-art nw-a' + (i + 1) + (i ? '' : ' on') + '"><div class="nw-pic" style="background:' + a.g + '"><span class="nw-big-n">0' + (i + 1) + '</span></div><div class="nw-grid"></div><div class="nw-blk">' + a.blk + '</div>' + a.card + '<span class="nw-sq"></span></div>'; }).join('') + '</div></div>';
+  S.push({ bg: '#f5f7fb', html: '<div class="nw-b"><div class="nw-in">' + rp + '</div></div>' });
+  /* stepper: auto-advances while on screen, click to jump */
+  var nwReduce = matchMedia('(prefers-reduced-motion: reduce)').matches, nwLast = Date.now();
+  function nwSet(p, i) {
+    p.setAttribute('data-i', i); p._pg = 0;
+    [].forEach.call(p.querySelectorAll('.nw-ri'), function (x, k) { x.classList.toggle('on', k === i); x.style.setProperty('--pg', k < i ? 1 : 0); });
+    [].forEach.call(p.querySelectorAll('.nw-art'), function (x, k) { x.classList.toggle('on', k === i); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.nw-ri'); if (!b) return;
+    nwSet(b.closest('.nw-rp'), +b.getAttribute('data-i'));
+  });
+  if (!nwReduce) setInterval(function () {
+    var now = Date.now(), dt = now - nwLast; nwLast = now;
+    [].forEach.call(document.querySelectorAll('.nw-rp'), function (p) {
+      var r = p.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || p.matches(':hover')) return;
+      p._pg = (p._pg || 0) + dt / 5500; var i = +p.getAttribute('data-i');
+      if (p._pg >= 1) { nwSet(p, (i + 1) % fs.length); return; }
+      var on = p.querySelector('.nw-ri.on'); if (on) on.style.setProperty('--pg', p._pg);
+    });
+  }, 80);
+
   /* 7 join */
   S.push({ bg: '#e8f0ff', id: 'join', html:
     '<div class="nw-b"><div class="nw-in"><div class="nw-two nw-join">' +

@@ -375,7 +375,7 @@
     if (reduce) return;
     nws.forEach(function (id, i) {
       var b = inn(id).firstElementChild;
-      $$('h1, h2, .nw-eb, .nw-head > p, .nw-card, .nw-big, .nw-step, .nw-stats > div, .nw-trio > div, .nw-tbl', b).forEach(function (n, k) { rise(n, { y: 24, delay: i ? 0 : 120 + k * 90, trigger: i ? n : false }); });
+      $$('h1, h2, .nw-eb, .nw-head > p, .nw-card, .nw-big, .nw-rp, .nw-stats > div, .nw-trio > div, .nw-tbl', b).forEach(function (n, k) { rise(n, { y: 24, delay: i ? 0 : 120 + k * 90, trigger: i ? n : false }); });
     });
   }
 

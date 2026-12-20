@@ -88,13 +88,41 @@
 .nw-c, .nw-p { color: #44536b; }
 .nw-note { font-size: 13.5px !important; line-height: 22px !important; color: #5b6a82 !important; }
 
-/* five-step flow */
-.nw-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-.nw-step { background: #fff; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
-.nw-step .nw-lab { color: #1362f5; }
-.nw-step b { font: 500 17px/24px "DM Sans", sans-serif; color: #0b1b33; }
-.nw-step p { font-size: 14.5px; line-height: 22px; }
-.nw-step.nw-last { background: #041431; } .nw-last .nw-lab { color: #8fb3ff; } .nw-last b { color: #fff; } .nw-last p { color: #c3cee2; }
+/* flow stepper */
+.nw-rp { position: relative; display: flex; min-height: 640px; border-radius: 20px; overflow: hidden; background: #041431; color: #fff; }
+.nw-rp::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; background: radial-gradient(60% 80% at 0% 0%, rgba(51,117,251,.22), transparent 60%); }
+.nw-rl { position: relative; z-index: 2; flex: 0 0 560px; padding: 56px 0 48px 56px; display: flex; flex-direction: column; gap: 18px; }
+.nw-rl .nw-eb { color: #8fb3ff; }
+.nw-in .nw-rl h2 { color: #fff; margin: 0; font-size: 44px; line-height: 50px; letter-spacing: -1.2px; max-width: 520px; }
+.nw-rs { display: flex; flex-direction: column; margin-top: 16px; }
+.nw-ri { position: relative; text-align: left; background: none; border: 0; padding: 16px 0 18px; cursor: pointer; color: rgba(255,255,255,.5); display: flex; flex-direction: column; gap: 4px; transition: color .35s; }
+.nw-ri:hover { color: rgba(255,255,255,.8); }
+.nw-ri.on { color: #fff; }
+.nw-rk { font: 500 11px/16px "JetBrains Mono", monospace; letter-spacing: .44px; text-transform: uppercase; opacity: .8; }
+.nw-ri b { font: 400 20px/26px "DM Sans", sans-serif; letter-spacing: -.2px; }
+.nw-in .nw-ri p { font: 400 14px/20px "DM Sans", sans-serif; color: inherit; max-width: 400px; }
+.nw-pg { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(255,255,255,.18); }
+.nw-pg::after { content: ""; position: absolute; left: 0; top: 0; height: 1px; background: #fff; width: calc(var(--pg, 0) * 100%); opacity: 0; }
+.nw-ri.on .nw-pg::after { opacity: 1; }
+.nw-in .nw-ill { margin-top: auto; font: 500 11px/16px "JetBrains Mono", monospace; letter-spacing: .44px; text-transform: uppercase; color: rgba(255,255,255,.45); max-width: 440px; }
+.nw-rv { position: absolute; z-index: 1; right: 0; top: 72px; bottom: 0; width: 700px; }
+.nw-art { position: absolute; inset: 0; opacity: 0; transform: translateY(14px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+.nw-art.on { opacity: 1; transform: none; }
+.nw-pic { position: absolute; left: 150px; right: 0; top: 0; bottom: 0; }
+.nw-pic::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(112deg, rgba(255,255,255,.08) 0 2px, transparent 2px 11px), radial-gradient(70% 60% at 80% 20%, rgba(255,255,255,.28), transparent 70%); mix-blend-mode: soft-light; }
+.nw-big-n { position: absolute; left: 24px; top: 8px; font: 400 200px/1 "PT Serif", Georgia, serif; letter-spacing: -8px; color: #fff; }
+.nw-grid { position: absolute; left: 0; top: 150px; width: 340px; bottom: 0; opacity: .5; background-image: linear-gradient(rgba(255,255,255,.28) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.28) 1px, transparent 1px); background-size: 36px 36px; }
+.nw-blk { position: absolute; left: 90px; bottom: 0; width: 330px; height: 330px; background: #0a1226; overflow: hidden; }
+.nw-blk svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.nw-a2 .nw-blk { background: #0b1b3d; } .nw-a3 .nw-blk { background: #3375fb; } .nw-a3 .nw-blk svg { inset: 24px; width: calc(100% - 48px); height: calc(100% - 48px); }
+.nw-a4 .nw-blk { background: #cfe0ff; } .nw-a5 .nw-blk { background: #1362f5; }
+.nw-a1 .nw-blk svg { transform: translate(10px, 10px) scale(1.4); transform-origin: 0 0; }
+.nw-sq { position: absolute; left: 90px; bottom: 296px; width: 36px; height: 36px; background: #3375fb; }
+.nw-a3 .nw-sq { background: #fff; } .nw-a4 .nw-sq { background: #041431; }
+.nw-cd { position: absolute; right: 0; top: 270px; width: 262px; min-height: 258px; box-sizing: border-box; padding: 24px; background: #f5f7fb; color: #041431; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; font-family: "JetBrains Mono", monospace; }
+.nw-cd span { font-size: 11px; line-height: 16px; letter-spacing: .4px; text-transform: uppercase; color: #5b6a82; }
+.nw-cd b { font-size: 19px; line-height: 24px; font-weight: 500; letter-spacing: -.3px; }
+.nw-cd em { font-style: normal; font-size: 11px; line-height: 16px; color: #1362f5; }
 
 @media (max-width: 767px) {
   #nw1, #nw2, #nw3, #nw4, #nw5, #nw6 { display: none !important; }
@@ -119,7 +147,16 @@
   #ar-m .nw-once { margin: 0; }
   #ar-m .nw-sup, #ar-m .nw-cta, #ar-m .nw-curh { flex-direction: column; align-items: flex-start; gap: 16px; }
   #ar-m .nw-sup > div { flex: none; }
-  #ar-m .nw-trio, #ar-m .nw-two, #ar-m .nw-stats, #ar-m .nw-steps { grid-template-columns: 1fr; }
+  #ar-m .nw-trio, #ar-m .nw-two, #ar-m .nw-stats { grid-template-columns: 1fr; }
+  #ar-m .nw-rp { flex-direction: column; min-height: 0; border-radius: 16px; }
+  #ar-m .nw-rl { flex: none; padding: 32px 24px 28px; }
+  #ar-m .nw-in .nw-rl h2 { font-size: 30px; line-height: 36px; }
+  #ar-m .nw-rv { position: relative; top: 0; width: 100%; height: 300px; order: -1; margin-top: 0; overflow: hidden; }
+  #ar-m .nw-pic { left: 70px; top: 28px; } #ar-m .nw-big-n { font-size: 100px; letter-spacing: -4px; top: 14px; }
+  #ar-m .nw-grid { width: 160px; top: 80px; background-size: 24px 24px; }
+  #ar-m .nw-blk { left: 36px; width: 150px; height: 150px; } #ar-m .nw-sq { left: 36px; bottom: 130px; width: 22px; height: 22px; }
+  #ar-m .nw-cd { top: 120px; width: 150px; min-height: 140px; padding: 14px; } #ar-m .nw-cd b { font-size: 14px; line-height: 18px; }
+  #ar-m .nw-ri p { display: none; } #ar-m .nw-ri.on p { display: block; }
   #ar-m .nw-stats { margin-top: 0; }
   #ar-m .nw-big { padding: 28px; }
   #ar-m .nw-n { font-size: 40px; line-height: 44px; }

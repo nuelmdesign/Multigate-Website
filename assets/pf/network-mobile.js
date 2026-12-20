@@ -55,7 +55,7 @@
     var top = el('div', 'pm'); top.id = 'ar-m';
     top.innerHTML = window.PF_ARTICLE.html({}, true);
     var hdr = document.getElementById('header'); hdr.parentNode.insertBefore(top, hdr);
-    $$('.nw-eb, .nw-in h1, .nw-in h2, .nw-head > p, .nw-card, .nw-big, .nw-step, .nw-stats > div, .nw-trio > div', top).forEach(function (n) { n.classList.add('pm-rv'); });
+    $$('.nw-eb, .nw-in h1, .nw-in h2, .nw-head > p, .nw-card, .nw-big, .nw-rp, .nw-stats > div, .nw-trio > div', top).forEach(function (n) { n.classList.add('pm-rv'); });
   }
   build();
   addEventListener('hashchange', function () { build(); scrollTo(0, 0); $$('#ar-m .pm-rv').forEach(function (n) { n.classList.add('in'); }); });
