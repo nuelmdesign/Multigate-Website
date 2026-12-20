@@ -18,9 +18,9 @@
   S.push({ bg: '#041431', dark: true, html:
     '<div class="nw-b nw-hero" data-nav="dark"><div class="nw-in">' + eb('Network') +
     '<h1>One connected financial ecosystem.</h1>' +
-    '<p>African businesses operate across fragmented banking systems, markets and financial providers. Multigate connects them, and the banks, payment providers and Financiers that serve them, on one network.</p></div></div>' });
+    '<p>African businesses operate across fragmented banking systems, markets and financial providers. Multigate connects them, and the banks, payment providers and Financiers that serve them, on one network.</p>' + btn('nw-bb', 'See how it works', '#how') + '</div></div>' });
   /* 2 how it works */
-  S.push({ bg: '#fff', html:
+  S.push({ bg: '#fff', id: 'how', html:
     '<div class="nw-b"><div class="nw-in">' +
     '<div class="nw-head"><div>' + eb('How it works') + '<h2>Enterprise activity meets financial capability.</h2></div>' +
     '<p>Businesses run treasury and trade on the OS. Participating banks, payment providers and Financiers fulfil eligible financial needs through supported connections and workflows.</p></div>' +

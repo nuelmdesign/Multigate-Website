@@ -9,7 +9,7 @@
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var P = function (txt, root) { return $$('p', root).filter(function (p) { return p.textContent.trim().indexOf(txt) === 0; })[0]; };
-  var ids = ['header', 'nw1', 'nw2', 'nw3', 'nw4', 'nw5', 'nw6', 'nw7', 'footer'];
+  var ids = ['header', 'nw1', 'nw2', 'nw3', 'nw4', 'nw5', 'nw6', 'footer'];
   var sec = {}; ids.forEach(function (i) { sec[i] = document.getElementById(i); });
   if (!sec.header) return;
   var inn = function (id) { return sec[id].firstElementChild; };
@@ -356,12 +356,12 @@
 
   window.__pfBook = openBooking;
   /* ================= Network page ================= */
-  var N = window.PF_NETWORK.sections, nws = [];
+  var N = window.PF_NETWORK.sections.slice(1), nws = [];
   function render() {
     window.PF_ARTICLE.titleFor();
     N.forEach(function (s, i) {
       var id = 'nw' + (i + 1), el = document.getElementById(id); sec[id] = el; nws.push(id);
-      el.style.background = s.bg; el.firstElementChild.innerHTML = s.html;
+      el.style.background = s.bg; el.firstElementChild.innerHTML = s.html; if (s.id) el.firstElementChild.firstElementChild.id = s.id;
     });
   }
   function artFit() {
@@ -390,6 +390,11 @@
     var r = sec.footer.getBoundingClientRect();
   }
 
+  var heroBtn = $('a[href="#how"]', sec.header);
+  if (heroBtn) heroBtn.addEventListener('click', function (e) {
+    e.preventDefault();
+    var r = $('#how'); if (r) scrollTo({ top: r.getBoundingClientRect().top + scrollY - 40 * S, behavior: reduce ? 'auto' : 'smooth' });
+  });
   /* ================= boot ================= */
   render(); buttons(); footerBleed(); footerRebuild(); hoverFx(); megaMenu(); reveals(); layout();
   addEventListener('hashchange', function () { render(); layout(); scrollTo(0, 0); update(); });
