@@ -66,8 +66,23 @@
     '#pf-nav#pf-nav.dark .pf-navin [class*="rounded-[200px]"]:last-child:hover,#pf-nav#pf-nav.dark .pf-navin [class*="rounded-[200px]"]:last-child.hov{background:#e4e6ea !important}' +
     '#pf-nav#pf-nav.dark .pf-navin [class*="rounded-[200px]"]:last-child:hover *,#pf-nav#pf-nav.dark .pf-navin [class*="rounded-[200px]"]:last-child.hov *{color:#041431 !important}';
   document.head.appendChild(st);
+  /* top-level "Network" link, placed before Company (clone of the Company item without its chevron) */
+  function addNetwork() {
+    var nv = document.querySelector('#pf-nav .pf-navin');
+    if (!nv || nv.querySelector('[data-net]')) return;
+    var its = [].slice.call(nv.querySelectorAll('[class*="rounded-[8px]"]')).filter(function (e) { return e.offsetParent !== null || e.style.display === 'flex'; });
+    var co = its.filter(function (e) { return /^\s*Company/.test(e.textContent); })[0];
+    if (!co) return;
+    var c = co.cloneNode(true); c.setAttribute('data-net', '1'); c.removeAttribute('aria-expanded');
+    [].slice.call(c.querySelectorAll('[class*="w-[10px]"]')).forEach(function (x) { x.remove(); });
+    var t = c.querySelector('p'); if (t) t.textContent = 'Network';
+    c.style.cursor = 'pointer'; c.setAttribute('role', 'link'); c.tabIndex = 0;
+    var go = function () { location.href = 'network.html'; };
+    c.addEventListener('click', go); c.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+    co.parentNode.insertBefore(c, co);
+  }
   function run() {
-    raf = 0;
+    raf = 0; addNetwork();
     var desk = document.getElementById('pf-nav'), ph = document.getElementById('pm-nav');
     var navEl = desk && desk.offsetHeight ? desk : ph;
     if (!navEl) return;

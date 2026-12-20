@@ -19,7 +19,7 @@
   var sheet = el('div', 'pm'); sheet.id = 'pm-sheet';
   var menus = window.PF_MENUS || [];
   sheet.innerHTML = menus.map(function (m) {
-    return '<div class="pm-acc"><button type="button" aria-expanded="false"><span>' + m.name + '</span>' + CHEV + '</button><div class="pm-pan"><div><div class="pm-pan-in">' +
+    return (m.name === 'Company' ? '<div class="pm-acc"><a class="pm-lone" href="network.html">Network</a></div>' : '') + '<div class="pm-acc"><button type="button" aria-expanded="false"><span>' + m.name + '</span>' + CHEV + '</button><div class="pm-pan"><div><div class="pm-pan-in">' +
       m.secs.map(function (s) { return '<div class="pm-sl">' + s.l + '</div>' + s.i.map(function (it) { return '<a class="pm-link" href="' + (it[3] || '#') + '"><b>' + it[0] + '</b><i>' + it[1] + '</i></a>'; }).join(''); }).join('') + '</div></div></div></div>';
   }).join('') + '<div class="pm-cta"><button class="a" type="button">Sign In</button><button class="b pm-bookbtn2" type="button">Book a Review</button></div>';
   document.body.appendChild(nav); document.body.appendChild(sheet);

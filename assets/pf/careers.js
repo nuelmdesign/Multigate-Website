@@ -274,8 +274,7 @@
       { l: 'Visibility', i: [['See your cash', 'All your balances in one place', 'eye'], ['Reconcile faster', 'Match payments to invoices', 'doc']] },
       { l: 'Move money', i: [['Pay and collect in Africa', 'Collections, FX and payouts', 'swap'], ['Pay suppliers early', 'Early pay on approved invoices', 'coin']] },
       { l: 'Control', i: [['Approvals and controls', 'Approve and send from one screen', 'shield']] }] },
-    { name: 'Who we serve', feat: { img: 'assets/pf/scrollh-ff863.svg', t: 'One network', c: 'Corporates, banks and financiers', href: 'network.html' }, secs: [
-      { l: 'Network', i: [['The Multigate network', 'Businesses, banks and Financiers, connected', 'globe', 'network.html']] },
+    { name: 'Who we serve', feat: { img: 'assets/pf/scrollh-ff863.svg', t: 'One network', c: 'Corporates, banks and financiers' }, secs: [
       { l: 'Businesses', i: [['Corporates', 'Banks, payments and financing', 'brief']] },
       { l: 'Institutions', i: [['Financiers', 'Fund invoices buyers have approved', 'coin'], ['Banks', 'ERP connectivity and ISO 20022', 'bank'], ['Financial Institutions', 'Collections and payouts via one API', 'users']] }] },
     { name: 'Company', feat: { img: 'assets/pf/scrollh-800c1.svg', t: 'Building the network', c: 'Reflections from our team' }, secs: [
