@@ -163,3 +163,38 @@
   #ar-m .nw-tr { grid-template-columns: 1fr 2fr 1fr 1fr; gap: 8px; padding: 14px 16px; }
   #ar-m .nw-th { font-size: 10px; }
 }
+
+/* Working Capital: alternating step rows */
+.nw-rows { display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,.14); }
+.nw-row { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; padding: 56px 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+.nw-row.nw-rev .nw-rt { order: 2; }
+.nw-in .nw-rows h3 { color: #fff; font-size: 36px; line-height: 42px; letter-spacing: -.8px; margin-top: 14px; max-width: 480px; }
+.nw-rows .nw-lab { color: #8fb3ff; }
+.nw-rows ul { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-direction: column; gap: 16px; max-width: 520px; }
+.nw-rows li { position: relative; padding-left: 22px; font: 400 17px/26px "DM Sans", sans-serif; letter-spacing: -.1px; color: rgba(255,255,255,.74); }
+.nw-rows li:before { content: ""; position: absolute; left: 0; top: 9px; border-left: 6px solid #3375fb; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+.nw-wv { position: relative; background: #0b1b33; border: 1px solid rgba(255,255,255,.08); border-radius: 20px; height: 380px; display: flex; align-items: center; justify-content: center; background-image: radial-gradient(circle at 80% 0, rgba(19,98,245,.28), transparent 60%); }
+.nw-il { position: absolute; left: 20px; bottom: 16px; font: 500 11px/16px "JetBrains Mono", monospace; letter-spacing: .44px; text-transform: uppercase; color: rgba(255,255,255,.4); }
+.nw-pn { width: 340px; background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.55); display: flex; flex-direction: column; gap: 10px; color: #041431; }
+.nw-pt { display: flex; justify-content: space-between; align-items: center; font: 500 12px/16px "JetBrains Mono", monospace; letter-spacing: .3px; text-transform: uppercase; color: #76797f; }
+.nw-pt i { font-style: normal; padding: 3px 8px; border-radius: 999px; background: #eff0f2; color: #44536b; }
+.nw-pt i.nw-ok { background: #d0e0fd; color: #1362f5; }
+.nw-pb { font: 500 17px/22px "DM Sans", sans-serif; letter-spacing: -.2px; padding-bottom: 6px; }
+.nw-kv { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid #eff0f2; font: 400 14px/20px "DM Sans", sans-serif; color: #76797f; }
+.nw-kv b { font-weight: 500; color: #041431; }
+.nw-pf { display: flex; gap: 8px; align-items: center; margin-top: 4px; padding-top: 12px; border-top: 1px solid #eff0f2; font: 400 13px/18px "DM Sans", sans-serif; color: #76797f; }
+.nw-ck { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid #eff0f2; font: 500 15px/20px "DM Sans", sans-serif; }
+.nw-tl { display: flex; gap: 4px; margin-top: 8px; } .nw-tl i { flex: 1; height: 4px; border-radius: 2px; background: #e6e8ee; } .nw-tl i.on { background: #1362f5; }
+.nw-tlb { display: flex; justify-content: space-between; font: 500 10px/14px "JetBrains Mono", monospace; text-transform: uppercase; color: #76797f; }
+.nw-li { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px solid #eff0f2; }
+.nw-li b { display: block; font: 500 15px/20px "DM Sans", sans-serif; } .nw-li span { font: 400 13px/18px "JetBrains Mono", monospace; color: #76797f; }
+.nw-li em { font: 500 13px/1 "DM Sans", sans-serif; font-style: normal; background: #1362f5; color: #fff; padding: 8px 14px; border-radius: 8px; }
+.nw-li u { width: 38px; height: 22px; border-radius: 11px; background: #d9dadf; position: relative; text-decoration: none; }
+.nw-li u i { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .3s; }
+.nw-li u.on { background: #1362f5; } .nw-li u.on i { transform: translateX(16px); }
+@media (max-width:767px) {
+  #ar-m .nw-row { grid-template-columns: 1fr; gap: 28px; padding: 36px 0; }
+  #ar-m .nw-row.nw-rev .nw-rt { order: 0; }
+  #ar-m .nw-in .nw-rows h3 { font-size: 28px; line-height: 34px; }
+  #ar-m .nw-wv { height: auto; padding: 20px 0 44px; box-sizing: border-box; } #ar-m .nw-pn { width: calc(100% - 40px); max-width: 340px; }
+}
