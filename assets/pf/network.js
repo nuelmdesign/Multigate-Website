@@ -359,6 +359,7 @@
   var N = window.PF_NETWORK.sections.slice(1), nws = [];
   function render() {
     window.PF_ARTICLE.titleFor();
+    var gh = document.getElementById('nwh-g'); if (gh && window.PF_GLOBE) gh.innerHTML = window.PF_GLOBE;
     N.forEach(function (s, i) {
       var id = 'nw' + (i + 1), el = document.getElementById(id); sec[id] = el; nws.push(id);
       el.style.background = s.bg; el.firstElementChild.innerHTML = s.html; if (s.id) el.firstElementChild.firstElementChild.id = s.id;
@@ -375,7 +376,7 @@
     if (reduce) return;
     nws.forEach(function (id, i) {
       var b = inn(id).firstElementChild;
-      $$('h1, h2, .nw-eb, .nw-head > p, .nw-card, .nw-big, .nw-rp, .nw-stats > div, .nw-trio > div, .nw-tbl', b).forEach(function (n, k) { rise(n, { y: 24, delay: i ? 0 : 120 + k * 90, trigger: i ? n : false }); });
+      $$('h1, h2, .nw-eb, .nw-ch p, .nw-hc, .nw-row, .nw-head > p, .nw-card, .nw-big, .nw-rp, .nw-stats > div, .nw-trio > div, .nw-tbl', b).forEach(function (n, k) { rise(n, { y: 24, delay: i ? 0 : 120 + k * 90, trigger: i ? n : false }); });
     });
   }
 

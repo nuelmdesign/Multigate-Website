@@ -14,43 +14,50 @@
       rows.map(function (r) { return '<div class="nw-tr" data-c="' + r[2] + '" data-p="' + r[3] + '"><span class="nw-code">' + r[0] + '</span><span>' + r[1] + '</span><span class="nw-c">' + (r[2] ? 'Yes' : '—') + '</span><span class="nw-p">' + (r[3] ? 'Yes' : '—') + '</span></div>'; }).join('') + '</div>';
   }
 
-  var ck = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#1362f5"/><path d="M4.6 8.2l2.3 2.3 4.5-4.9" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ck = '<svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#1a9b45"/><path d="M5.2 9.2l2.6 2.6 5-5.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ln = function (w) { return '<i class="nw-ph" style="width:' + w + 'px"></i>'; };
   var kv = function (k, v) { return '<div class="nw-kv"><span>' + k + '</span><b>' + v + '</b></div>'; };
-  var vis1 = '<div class="nw-pn"><div class="nw-pt"><span>INV-2048</span><i class="nw-ok">Approved</i></div><div class="nw-pb">Fresh produce supply, Q2</div>' + kv('Supplier', 'Kora Foods Ltd') + kv('Amount', 'GHS 184,200.00') + kv('Payment terms', 'Net 60, unchanged') + kv('Due date', '30 Jun') + '<div class="nw-pf">' + ck + 'Approved by the anchor, ready to verify</div></div>';
-  var vis2 = '<div class="nw-pn"><div class="nw-pt"><span>Verification</span><i class="nw-ok">3 of 3</i></div>' + ['Approved obligation matched', 'Supplier onboarded (once)', 'Settlement tracking on'].map(function (t) { return '<div class="nw-ck">' + ck + '<span>' + t + '</span></div>'; }).join('') + '<div class="nw-tl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div class="nw-tlb"><span>Approved</span><span>Verified</span><span>Paid early</span><span>Repaid</span></div></div>';
-  var vis3 = '<div class="nw-pn"><div class="nw-pt"><span>Available to fund</span><i>Verified</i></div>' + [['Anchor buyer A', 'GHS 184,200', 'Fund'], ['Anchor buyer B', 'NGN 12.4M', 'Fund'], ['Anchor buyer C', 'XOF 38.0M', 'Fund']].map(function (r) { return '<div class="nw-li"><div><b>' + r[0] + '</b><span>' + r[1] + '</span></div><em>' + r[2] + '</em></div>'; }).join('') + '<div class="nw-pf">Pricing, limits and tenors set by each Financier</div></div>';
-  var vis4 = '<div class="nw-pn"><div class="nw-pt"><span>Your invoices</span><i>3 anchors</i></div>' + [['Anchor buyer A', 'GHS 184,200', 1], ['Anchor buyer B', 'NGN 12.4M', 0], ['Anchor buyer C', 'XOF 38.0M', 1]].map(function (r) { return '<div class="nw-li"><div><b>' + r[0] + '</b><span>' + r[1] + '</span></div><u class="' + (r[2] ? 'on' : '') + '"><i></i></u></div>'; }).join('') + '<div class="nw-pf">Switch on the invoices you want paid early</div></div>';
-  var row = function (lab, ttl, pts, vis, rev) { return '<div class="nw-row' + (rev ? ' nw-rev' : '') + '"><div class="nw-rt"><span class="nw-lab">' + lab + '</span><h3>' + ttl + '</h3><ul>' + pts.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div><div class="nw-wv">' + vis + '<span class="nw-il">Illustrative</span></div></div>'; };
+  var vis1 = '<div class="nw-pc" style="left:76px;top:79px;width:640px;height:520px"><div class="nw-bc"><span>Supplier Invoice</span><em>&rsaquo;</em><b>Invoice details</b></div>' +
+    '<div class="nw-inv"><h4>INV-10002204-001</h4><span class="nw-pill">Invoice Approved</span></div><div class="nw-sm">Invoice Summary</div>' +
+    '<div class="nw-g3">' + kv('Supplier Name', 'Apex Limited') + kv('Invoice Amount', '<small>USD</small> 184,200.00') + kv('Anchor Buyer', 'Tonkery Group') + kv('Issue Date', '16/12/2026') + kv('Due Date', '18/12/2026') + kv('Payment Term', 'Net - 60 days') + '</div>' +
+    '<div class="nw-phs">' + ln(70) + ln(70) + ln(70) + ln(70) + '</div></div>';
+  var vis2 = '<div class="nw-pc" style="left:79px;top:79px;width:600px;height:520px"><div class="nw-vh"><h4>Verification</h4><div class="nw-st"><b class="on">1</b><span>Due Diligence</span><em>&rsaquo;</em><b>2</b><u></u><b>3</b></div></div>' +
+    '<div class="nw-co"><div class="nw-av"></div><div><b>Apex Limited</b><span>apexlimitedglobe@gmail.com</span></div><div class="nw-dt"><span>Date added</span><b>22 December, 2026</b></div></div>' +
+    '<div class="nw-cks">' + ['Approved obligation matched', 'Supplier onboarded (once)', 'Settlement tracking on'].map(function (t, i) { return '<div class="nw-ck">' + ck + '<span>' + t + '</span>' + ln([90, 70, 80][i]) + '</div>'; }).join('') + '</div>' +
+    '<div class="nw-ab"><span>Anchor Buyer</span><b>Tonkery Group</b></div></div>';
+  var tg = '<svg width="36" height="20" viewBox="0 0 36 20"><rect width="36" height="20" rx="10" fill="#1362f5"/><circle cx="26" cy="10" r="5.5" fill="#fff"/><circle cx="26" cy="10" r="2" fill="#1362f5"/></svg>';
+  var tgo = '<svg width="28" height="16" viewBox="0 0 36 20"><rect x=".5" y=".5" width="35" height="19" rx="9.5" fill="#f1f2f4" stroke="#e1e3e7"/><circle cx="10" cy="10" r="5.5" fill="#fff" stroke="#d9dadf"/></svg>';
+  var inp = function (d, v) { return '<div class="nw-in2"><span>' + d + '</span><div><b>' + v + '</b><em>%</em></div></div>'; };
+  var vis3 = '<div class="nw-pc nw-w" style="left:45px;top:85px;width:509px;height:190px"><div class="nw-fh"><h4>Financing Configuration</h4><div class="nw-fa"><span>Financing Availability</span>' + tg + '</div></div><div class="nw-g3b">' + inp('30 days', '2.5%') + inp('45 days', '3%') + inp('60 days', '3.5%') + '</div></div>' +
+    '<div class="nw-pc nw-w" style="left:45px;top:300px;width:509px;height:180px"><div class="nw-va"><div class="nw-av"></div><div><span>Verified Anchor ' + ck + '</span><b>Tonkery Group</b></div><div class="nw-am"><b>$6,379</b><i class="nw-pill">Buyer Approved</i></div></div><div class="nw-file"><i></i><b>INVDOC.pdf</b><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#5b6a82" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a3.5 3.5 0 0 1 .4-6.9A4.5 4.5 0 0 1 14 7a3 3 0 0 1 0 5.5M9 8v6M6.8 12 9 14.2 11.2 12"/></svg></div></div>';
+  var li = function (n, a, on) { return '<div class="nw-li"><div><b>' + n + '</b><span>' + a + '</span></div>' + (on ? tg : tgo) + '</div>'; };
+  var vis4 = '<div class="nw-pc nw-w" style="left:62px;top:87px;width:478px;height:376px"><div class="nw-vh"><h4>Your Invoices</h4><span class="nw-tag">3 ANCHORS</span></div>' + li('Anchor buyer A', 'USD 184,200.00', 1) + li('Anchor buyer B', 'NGN 12.4M', 0) + li('Anchor buyer C', 'NGN 29.5M', 1) + '<p class="nw-hint">Switch on the anchor buyer you want to be paid early by</p></div>';
+  var row = function (lab, ttl, pts, vis, rev) { return '<div class="nw-row' + (rev ? ' nw-rev' : '') + '"><div class="nw-rt"><div class="nw-eb">' + lab + '</div><h3>' + ttl + '</h3><ul>' + pts.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div><div class="nw-wv">' + vis + '</div></div>'; };
   var S = [];
   /* 1 hero (dark) */
   S.push({ bg: '#041431', dark: true, html:
     '<div class="nw-b nw-hero" data-nav="dark"><div class="nw-in">' + eb('Network') +
     '<h1>One connected financial ecosystem.</h1>' +
     '<p>African businesses operate across fragmented banking systems, markets and financial providers. Multigate connects them, and the banks, payment providers and Financiers that serve them, on one network.</p>' + btn('nw-bb', 'See how it works', '#how') + '</div></div>' });
-  /* 2 how it works */
+  /* 2 how it works (light, centred header, three grey cards) */
+  var tick = '<svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#232426"/><path d="M5.2 9.2l2.6 2.6 5-5.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var hw = function (lab, ttl, items) { return '<div class="nw-hc"><div class="nw-hl">' + lab + '</div><div class="nw-hb"><b>' + ttl + '</b>' + items.map(function (x) { return '<span>' + tick + x + '</span>'; }).join('') + '</div></div>'; };
   S.push({ bg: '#fff', id: 'how', html:
     '<div class="nw-b"><div class="nw-in">' +
-    '<div class="nw-head"><div>' + eb('How it works') + '<h2>Enterprise activity meets financial capability.</h2></div>' +
-    '<p>Businesses run treasury and trade on the OS. Participating banks, payment providers and Financiers fulfil eligible financial needs through supported connections and workflows.</p></div>' +
-    '<div class="nw-flow" role="img" aria-label="Diagram: businesses run treasury and trade activity on the Treasury and Trade OS, which connects them to participating banks, payment providers and Financiers">' +
-    card('nw-soft', 'Enterprise demand', 'Businesses', ['Cash and liquidity across entities', 'Payments, collections and FX', 'Approved supplier payables']) + arr +
-    card('nw-navy', 'The interface', 'Treasury &amp; Trade OS', ['Connects', 'Verifies', 'Orchestrates']) + arr +
-    card('nw-blue', 'Financial capability', 'Participating institutions', ['Banks', 'Payment providers', 'Financiers']) +
-    '</div></div></div>' });
-  /* 3 working capital network (dark) */
-  S.push({ bg: '#041431', dark: true, html:
-    '<div class="nw-b nw-dk" id="working-capital"><div class="nw-in">' +
-    '<div class="nw-head"><div>' + eb('The Multigate Working Capital Network') + '<h2>Anchors, their suppliers and Financiers, connected on verified invoices.</h2></div>' +
-    '<p>The network connects enterprises, their suppliers and financial institutions through verified transactions and integrated financing workflows, so businesses can access working capital.</p></div>' +
+    '<div class="nw-ch">' + eb('How it works') + '<h2>One network for businesses and financial partners</h2><p>Businesses run treasury and trade on the network. Financial partners meet eligible needs.</p></div>' +
+    '<div class="nw-hws">' + hw('Enterprise demand', 'Businesses', ['Cash and liquidity across entities', 'Payments, collections and FX', 'Approved supplier payables']) +
+    hw('The interface', 'Treasury and Trade OS', ['Connects', 'Verify', 'Orchestrate']) + hw('Financial capabilities', 'Participating Institutions', ['Banks', 'Payment Providers', 'Financiers']) + '</div>' +
+    '</div></div>' });
+  /* 3 working capital network (light rows) */
+  S.push({ bg: '#fff', html:
+    '<div class="nw-b nw-lt" id="working-capital"><div class="nw-in">' +
+    '<div class="nw-ch">' + eb('The Multigate Working Capital Network') + '<h2>Verified invoices connect anchors, suppliers, and financiers.</h2><p>We connect businesses, suppliers and lenders to unlock working capital through verified trade.</p></div>' +
     '<div class="nw-rows">' +
     row('Anchor buyer', 'Approves invoices, and nothing else changes.', ['Anchors keep approving supplier invoices exactly as they do today, inside their existing process and systems.', 'Payment terms stay as agreed. The anchor still pays on the original due date, so its cash cycle is untouched.', 'Each approved invoice becomes a verified obligation on the network, ready to be financed with no extra paperwork for the anchor.'], vis1) +
-    row('Multigate platform', 'Verifies and connects.', ['Multigate checks every approved invoice against the anchor’s approval, so Financiers fund a confirmed obligation, not a claim.', 'Each supplier is onboarded once. That single profile carries across every anchor and Financier on the network.', 'Settlement is tracked end to end, from approval to early payment to repayment on the due date, with one record that every party can rely on.'], vis2, 1) +
+    row('Multigate platform', 'Verifies invoices against the anchor’s approval.', ['Multigate checks every approved invoice against the anchor’s approval, so Financiers fund a confirmed obligation, not a claim.', 'Each supplier is onboarded once. That single profile carries across every anchor and Financier on the network.', 'Settlement is tracked, from approval to early payment to repayment on the due date, with one record that every party can trust.'], vis2, 1) +
     row('Participating Financiers', 'Fund early payment, on their own terms.', ['Banks and lenders decide which anchors and suppliers they fund, and set their own pricing, limits and tenors.', 'They see verified, buyer-approved invoices only, so credit decisions rest on the strength of the anchor.', 'Repayment comes from the anchor on the original due date, collected and reconciled through the platform.'], vis3) +
     row('Suppliers', 'Supply the anchor as usual.', ['Suppliers keep selling to, and invoicing, the anchor the way they do today.', 'Eligible suppliers choose which approved invoices to cash early, and when, instead of waiting for the due date.', 'One supplier profile works across every anchor on the network, so each new anchor needs no new onboarding.'], vis4, 1) +
-    '</div>' +
-    '<div class="nw-trio"><div><b>Anchors</b><p>A stronger supply chain, on your existing terms.</p></div><div><b>Suppliers</b><p>Early payment on the strength of your buyer, from one onboarding.</p></div><div><b>Financiers</b><p>Verified, buyer-approved invoices to fund, on terms you set.</p></div></div>' +
-    '<div class="nw-cta"><p>Each new anchor widens supplier reach. Each new Financier deepens funding.</p>' + btn('nw-bw', 'How Payables Financing works', '#') + '</div>' +
-    '</div></div>' });
+    '</div></div></div>' });
   /* 4 why participation matters */
   S.push({ bg: '#f5f7fb', html:
     '<div class="nw-b"><div class="nw-in">' +
