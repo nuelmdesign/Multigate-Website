@@ -359,7 +359,7 @@
   var N = window.PF_NETWORK.sections.slice(1), nws = [];
   function render() {
     window.PF_ARTICLE.titleFor();
-    var gh = document.getElementById('nwh-g'); if (gh && window.PF_GLOBE) { gh.innerHTML = window.PF_GLOBE; if (window.PF_GLOBE_INIT) window.PF_GLOBE_INIT(gh); }
+    var gh = document.getElementById('nwh-g'); if (gh && window.PF_GLOBE) gh.innerHTML = window.PF_GLOBE;
     N.forEach(function (s, i) {
       var id = 'nw' + (i + 1), el = document.getElementById(id); sec[id] = el; nws.push(id);
       el.style.background = s.bg; el.firstElementChild.innerHTML = s.html; if (s.id) el.firstElementChild.firstElementChild.id = s.id;
