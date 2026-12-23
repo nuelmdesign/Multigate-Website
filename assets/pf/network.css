@@ -180,7 +180,7 @@
 .nwg-r { display: flex; align-items: center; gap: 12px; }
 .nwg-r i { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 500 13px "DM Sans", sans-serif; font-style: normal; color: #041431; flex: none; }
 .nwg-r div { flex: 1; display: flex; flex-direction: column; gap: 3px; } .nwg-r b { font: 500 15px/20px "DM Sans", sans-serif; letter-spacing: -.2px; color: #041431; } .nwg-r span { font: 400 12px/16px "JetBrains Mono", monospace; color: #76797f; }
-.nwg-p { display: flex; align-items: center; gap: 12px; margin-top: 14px; } .nwg-p div { display: flex; gap: 3px; flex: 1; } .nwg-p u { width: 2px; height: 14px; background: #e6e8ee; } .nwg-p u.on { background: #1362f5; } .nwg-p span { font: 400 12px "JetBrains Mono", monospace; color: #76797f; }
+.nwg-p { display: flex; align-items: center; gap: 12px; margin-top: 14px; } .nwg-p div { display: flex; gap: 3px; flex: 1; } .nwg-p u { position: relative; width: 2px; height: 14px; background: #e6e8ee; } .nwg-p s { position: absolute; inset: 0; background: #1362f5; opacity: 0; } .nwg-p s.on { opacity: 1; } .nwg-p span { font: 400 12px "JetBrains Mono", monospace; color: #76797f; }
 /* centred section header */
 .nw-ch { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0; }
 .nw-ch h2 { max-width: 780px; font-size: 40px; line-height: 48px; letter-spacing: -1px; margin-top: 18px; }
@@ -242,3 +242,14 @@
   #ar-m .nw-phs, #ar-m .nw-ck .nw-ph { display: none; }
   #ar-m .nw-inv h4 { font-size: 18px; } #ar-m .nw-dt b { font-size: 14px; } #ar-m .nw-ck { font-size: 15px; } #ar-m .nw-st span, #ar-m .nw-st em { display: none; }
 }
+
+/* hero globe: labels, packet, hover focus */
+.nwg-nd { transform-box: fill-box; transform-origin: center; }
+.nwg-t { position: absolute; white-space: nowrap; font: 500 12px/16px "JetBrains Mono", monospace; letter-spacing: .5px; text-transform: uppercase; color: #041431; }
+.nwg-pk { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #1362f5; box-shadow: 0 0 0 5px rgba(19,98,245,.22), 0 0 16px 4px rgba(19,98,245,.45); opacity: 0; offset-rotate: 0deg; pointer-events: none; }
+.nwg-ring { position: absolute; width: 40px; height: 40px; border-radius: 50%; border: 2px solid #1362f5; opacity: 0; pointer-events: none; }
+.nwg [data-g] { transition: opacity .2s cubic-bezier(.23,1,.32,1); }
+.nwg-fx [data-g]:not(.hl) { opacity: .22; }
+.nwg-fx .nwg-c:not(.hl) { opacity: .5; }
+.nwg-fx .nwg-ln.hl { stroke-width: 2.6; }
+.nwg-c { cursor: default; }
