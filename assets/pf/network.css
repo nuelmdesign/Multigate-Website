@@ -270,3 +270,34 @@ div.nw-in .fc-f p { flex: 1; font: 500 12.7px/18.1px "Inter Tight", sans-serif; 
 div.nw-in .fc-fi { position: relative; width: 25.3px; height: 25.3px; flex: none; margin-right: 1px; } .fc-fi::before { content: ""; position: absolute; left: -1.8px; top: -1.8px; width: 29px; height: 29px; border-radius: 50%; background: #1362f5; } .fc-fi img { position: absolute; left: 5.4px; top: 5.4px; width: 14.5px; height: 14.5px; }
 div.nw-in .fc-dl { width: 18.1px; height: 18.1px; flex: none; }
 @media (max-width: 767px) { #ar-m div.nw-in .fc { position: absolute; left: 50%; top: 28px; transform: translateX(-50%) scale(.64); transform-origin: 50% 0; } #ar-m .nw-wv:has(.fc) { height: 290px !important; padding: 0 !important; } }
+
+/* Working capital row 2 visual: Verification (Figma 181:4808) */
+div.nw-in .vf { position: absolute; left: 77px; top: 79px; width: 564.07px; height: 480.72px; box-sizing: border-box; background: #fff; border: 1px solid #eeeded; border-radius: 16px; overflow: hidden; box-shadow: 0 17.3px 34.5px -12.9px rgba(88,92,95,.1); }
+div.nw-in .vf p { margin: 0; }
+div.nw-in .vf-h { position: absolute; left: 31.95px; top: 31.95px; width: 466px; display: flex; gap: 17px; align-items: center; }
+div.nw-in .vf-t { width: 229.9px; font: 500 20px/31.25px "DM Sans", sans-serif; letter-spacing: -.3px; color: #05172e; white-space: pre; }
+div.nw-in .vf-st { display: flex; align-items: center; gap: 8px; flex: none; }
+div.nw-in .vf-st p { font: 500 14px/20px "DM Sans", sans-serif; letter-spacing: -.11px; color: #232426; white-space: nowrap; }
+div.nw-in .vf-n { width: 24px; height: 24px; border-radius: 100px; background: #eff0f2; display: flex; align-items: center; justify-content: center; font: 500 12px/16px "Inter Tight", sans-serif; color: #76797f; flex: none; }
+div.nw-in .vf-n.vf-on { background: #1362f5; color: #fff; }
+div.nw-in .vf-n3 { margin-left: 0; }
+div.nw-in .vf-ar { width: 16px; height: 16px; } div.nw-in .vf-l208 { width: 18px; height: 1px; }
+div.nw-in .vf-co { position: absolute; left: 31.95px; top: 99.9px; width: 466px; display: flex; gap: 105px; align-items: center; }
+div.nw-in .vf-who { display: flex; align-items: center; gap: 12px; flex: none; }
+div.nw-in .vf-av { width: 36px; height: 36px; display: block; }
+div.nw-in .vf-an { font: 500 18px/21.18px "Inter Tight", sans-serif; color: #041431; white-space: nowrap; font-feature-settings: "cv09" 1, "ss11" 1; }
+div.nw-in .vf-em { font: 500 12px/21.18px "Inter Tight", sans-serif; color: #76797f; white-space: nowrap; font-feature-settings: "cv09" 1, "ss11" 1; }
+div.nw-in .vf-who > div { display: flex; flex-direction: column; gap: 2px; }
+div.nw-in .vf-dt { display: flex; flex-direction: column; align-items: flex-end; gap: 3.9px; flex: none; }
+div.nw-in .vf-cks { position: absolute; left: 32px; top: 190px; width: 478px; display: flex; flex-direction: column; gap: 20px; }
+div.nw-in .vf-ck { display: flex; align-items: flex-end; }
+div.nw-in .vf-ct { display: flex; align-items: center; gap: 8px; flex: none; }
+div.nw-in .vf-ct img { width: 24px; height: 24px; }
+div.nw-in .vf-ct p { font: 500 18px/21.18px "DM Sans", sans-serif; letter-spacing: -.18px; color: #041431; white-space: nowrap; }
+div.nw-in .vf-ln { position: relative; height: 0; flex: none; } div.nw-in .vf-ln img { position: absolute; left: 0; top: -11.63px; width: 100%; height: 11.63px; display: block; }
+div.nw-in .vf-ab { position: absolute; left: 32px; top: 348px; width: 466px; height: 90.1px; border-radius: 16.6px; background: #f8f8f8; overflow: hidden; }
+div.nw-in .vf-fl { position: absolute; left: 311.7px; top: -46.6px; width: 184.8px; height: 184.8px; }
+div.nw-in .vf-abt { position: absolute; left: 25.9px; top: 18.6px; width: 285.8px; display: flex; flex-direction: column; gap: 6.2px; }
+div.nw-in .vf-abl { font: 500 14.5px/20.7px "Inter Tight", sans-serif; color: #76797f; }
+div.nw-in .vf-abn { font: 600 20.7px/26.9px "DM Sans", sans-serif; letter-spacing: -.41px; color: #232426; }
+@media (max-width: 767px) { #ar-m div.nw-in .vf { left: 50%; top: 28px; transform: translateX(-50%) scale(.6); transform-origin: 50% 0; } #ar-m .nw-wv:has(.vf) { height: 340px !important; padding: 0 !important; } }
