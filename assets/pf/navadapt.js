@@ -64,7 +64,11 @@
     '#pf-nav#pf-nav .pf-navin [class*="rounded-[200px]"]:last-child:hover,#pf-nav#pf-nav .pf-navin [class*="rounded-[200px]"]:last-child.hov{background:#3a3d45 !important}' +
     '#pf-nav#pf-nav .pf-navin [class*="rounded-[200px]"]:last-child:hover *,#pf-nav#pf-nav .pf-navin [class*="rounded-[200px]"]:last-child.hov *{color:#fff !important}' +
     '#pf-nav#pf-nav.dark .pf-navin [class*="rounded-[200px]"]:last-child:hover,#pf-nav#pf-nav.dark .pf-navin [class*="rounded-[200px]"]:last-child.hov{background:#e4e6ea !important}' +
-    '#pf-nav#pf-nav.dark .pf-navin [class*="rounded-[200px]"]:last-child:hover *,#pf-nav#pf-nav.dark .pf-navin [class*="rounded-[200px]"]:last-child.hov *{color:#041431 !important}';
+    '#pf-nav#pf-nav.dark .pf-navin [class*="rounded-[200px]"]:last-child:hover *,#pf-nav#pf-nav.dark .pf-navin [class*="rounded-[200px]"]:last-child.hov *{color:#041431 !important}' +
+    /* on light backgrounds the Book a Review button is brand blue */
+    '#pf-nav#pf-nav:not(.dark) .pf-navin [class*="rounded-[200px]"]:last-child{background:#1362f5 !important}' +
+    '#pf-nav#pf-nav:not(.dark) .pf-navin [class*="rounded-[200px]"]:last-child *{color:#fff !important}' +
+    '#pf-nav#pf-nav:not(.dark) .pf-navin [class*="rounded-[200px]"]:last-child:hover,#pf-nav#pf-nav:not(.dark) .pf-navin [class*="rounded-[200px]"]:last-child.hov{background:#0e54d6 !important}';
   document.head.appendChild(st);
   /* top-level "Network" link, placed before Company (clone of the Company item without its chevron) */
   function addNetwork() {
