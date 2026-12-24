@@ -84,26 +84,31 @@
     '<div class="nw-fxp">' + fxGroup('Collect') + fxGroup('Payouts') + '</div>' +
     '<p class="nw-note">Conversion between these currencies and USD is available. Partner banks and Financiers are not named publicly.</p></div>' +
     '</div></div>' });
-  /* 6 how a flow moves: Ramp-style stepper (list left, numbered artwork right, auto-advancing) */
-  var fs = [['See', 'Invoice issued', 'The receivable appears in the manufacturer’s cash forecast.'], ['Collect', 'Paid in GHS, locally', 'The distributor pays into a dedicated GHS virtual account.'], ['Convert', 'GHS to USD', 'Converted at a quoted rate, booked against the invoice.'], ['Pay', 'Settled to Lagos', 'Funds land in the account the manufacturer nominates.'], ['Reconcile', 'Closed in the ERP', 'The invoice is marked paid without a spreadsheet.']];
-  var fan = '<svg viewBox="0 0 200 200" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"><g>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (n) { var a = n * 7.5 * Math.PI / 180; return '<path d="M0 0 L' + (230 * Math.cos(a)).toFixed(1) + ' ' + (230 * Math.sin(a)).toFixed(1) + '"/>'; }).join('') + [40, 80, 120, 160].map(function (r) { return '<path d="M' + r + ' 0 A' + r + ' ' + r + ' 0 0 1 0 ' + r + '"/>'; }).join('') + '</g></svg>';
-  var dots = '<svg viewBox="0 0 200 200" fill="none" stroke="#7aa8ff" stroke-width="1">' + Array.apply(null, Array(64)).map(function (_, n) { var x = (n * 73 % 190) + 5, y = (n * 131 % 190) + 5; return '<circle cx="' + x + '" cy="' + y + '" r="' + (1.5 + n % 3) + '"/>'; }).join('') + '</svg>';
-  var rings = '<svg viewBox="0 0 200 200" fill="none" stroke="rgba(4,20,49,.7)" stroke-width="1">' + [14, 28, 42, 56, 70, 84, 98, 112].map(function (r) { return '<circle cx="70" cy="150" r="' + r + '"/><circle cx="150" cy="60" r="' + r + '"/>'; }).join('') + '</svg>';
-  var pie = '<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#fff" stroke="#fff" stroke-width="4"/><path d="M100 100 L100 4 A96 96 0 0 1 163 28 Z" fill="#3375fb"/></svg>';
-  var tick = '<svg viewBox="0 0 200 200" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.2">' + [0, 1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<path d="M0 ' + (n * 28 + 14) + ' H200"/><path d="M' + (n * 28 + 14) + ' 0 V200"/>'; }).join('') + '<path d="M60 104 L92 136 L148 70" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var cd = function (a, b, c) { return '<div class="nw-cd"><span>' + a + '</span><b>' + b + '</b><em>' + c + '</em></div>'; };
-  var art = [
-    { g: 'linear-gradient(125deg,#0b2a6b 0%,#1362f5 55%,#8fb3ff 100%)', blk: fan, card: cd('INV-2041 · Receivable', 'GHS 184,200.00', 'Due 14 Nov') },
-    { g: 'linear-gradient(135deg,#041431 0%,#0e3f9c 50%,#2a8fae 100%)', blk: dots, card: cd('GHS virtual account', '+ GHS 184,200.00', '0231 4417 08') },
-    { g: 'linear-gradient(120deg,#1362f5 0%,#0b2a6b 70%)', blk: pie, card: cd('GHS → USD · quoted rate', '$11,792.57', 'Rate 15.62') },
-    { g: 'linear-gradient(130deg,#2a8fae 0%,#0e3f9c 60%,#041431 100%)', blk: rings, card: cd('Settled · Lagos', '$11,792.57', 'Status: paid') },
-    { g: 'linear-gradient(120deg,#041431 0%,#1362f5 100%)', blk: tick, card: cd('ERP · Invoice 2041', 'Marked paid', 'Reconciled') }
+  /* 6 how a flow moves: the page's closing proof. One trade followed through every layer above. */
+  var fs = [
+    ['Anchor buyer', 'Approves the invoice.', 'A distributor in Accra approves a Lagos manufacturer’s invoice through its normal process. Payment terms stay exactly as agreed.'],
+    ['Multigate platform', 'Verifies it against the approval.', 'The approved invoice becomes a verified obligation, with one record that every party on the network can trust.'],
+    ['Participating Financier', 'Funds early payment, on its own terms.', 'A Financier chooses to fund the verified invoice at its own pricing and tenor, then funds it in USD.'],
+    ['Bank and payment provider', 'Pay the supplier locally, in NGN.', 'The funds are converted at a quoted rate and paid out to the supplier’s account in Lagos, without a cross-border wire.'],
+    ['Anchor buyer', 'Repays on the original due date.', 'The anchor pays in GHS into a local collection account. The Financier is repaid and the invoice closes on the network.']
   ];
-  var rp = '<div class="nw-rp" data-i="0"><div class="nw-rl">' + eb('How a flow moves', 'nw-on') + '<h2>A distributor in Accra pays a manufacturer in Lagos.</h2><div class="nw-rs">' +
-    fs.map(function (s, i) { return '<button type="button" class="nw-ri' + (i ? '' : ' on') + '" data-i="' + i + '"><span class="nw-rk">' + (i + 1 < 10 ? '0' : '') + (i + 1) + ' · ' + s[0] + '</span><b>' + s[1] + '</b><p>' + s[2] + '</p><i class="nw-pg"></i></button>'; }).join('') +
-    '</div><p class="nw-ill">Illustrative. One trade, five steps, every one visible in the manufacturer’s treasury position.</p></div><div class="nw-rv">' +
-    art.map(function (a, i) { return '<div class="nw-art nw-a' + (i + 1) + (i ? '' : ' on') + '"><div class="nw-pic" style="background:' + a.g + '"><span class="nw-big-n">0' + (i + 1) + '</span></div><div class="nw-grid"></div><div class="nw-blk">' + a.blk + '</div>' + a.card + '<span class="nw-sq"></span></div>'; }).join('') + '</div></div>';
-  S.push({ bg: '#f5f7fb', html: '<div class="nw-b"><div class="nw-in">' + rp + '</div></div>' });
+  var okc = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#1362f5"/><path d="M4.6 8.2l2.3 2.3 4.5-4.8" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var fc = function (lab, fig, rows, pill) {
+    return '<div class="nw-fc"><span class="nw-fcl">' + lab + '</span><b class="nw-fcf">' + fig + '</b><div class="nw-fck">' +
+      rows.map(function (r) { return '<div>' + (r[2] ? okc : '') + '<span>' + r[0] + '</span><em>' + r[1] + '</em></div>'; }).join('') + '</div><i class="nw-fcp">' + pill + '</i></div>';
+  };
+  var art = [
+    fc('Invoice INV-2041', 'GHS 184,200.00', [['Anchor', 'Distributor, Accra'], ['Supplier', 'Manufacturer, Lagos'], ['Payment terms', 'Unchanged'], ['Due date', '14 Nov']], 'Approved'),
+    fc('Verification', 'Verified obligation', [['Approval matched to anchor', '', 1], ['Supplier profile on file', '', 1], ['Settlement record opened', '', 1]], 'Verified'),
+    fc('Financing offer', 'USD 11,792.57', [['Financier', 'Participating bank'], ['Tenor', '45 days'], ['Pricing', 'Set by the Financier'], ['Rate used', 'GHS 15.62 / USD']], 'Funded'),
+    fc('Payout · Lagos', 'NGN 17,984,169.25', [['Converted from', 'USD 11,792.57'], ['Quoted rate', 'NGN 1,525.00 / USD'], ['Paid to', 'Supplier’s account']], 'Paid'),
+    fc('Collection · Accra', 'GHS 184,200.00', [['Paid by', 'Anchor, on the due date'], ['Financier', 'Repaid'], ['Invoice record', 'Closed']], 'Settled')
+  ];
+  var rp = '<div class="nw-rp" data-i="0"><div class="nw-rl"><div class="nw-rs">' +
+    fs.map(function (x, i) { return '<button type="button" class="nw-ri' + (i ? '' : ' on') + '" data-i="' + i + '"><span class="nw-rk">' + (i + 1 < 10 ? '0' : '') + (i + 1) + ' · ' + x[0] + '</span><b>' + x[1] + '</b><p>' + x[2] + '</p><i class="nw-pg"></i></button>'; }).join('') +
+    '</div><p class="nw-ill">Illustrative. Amounts and rates are examples, not live pricing.</p></div><div class="nw-rv">' +
+    art.map(function (c, i) { return '<div class="nw-art' + (i ? '' : ' on') + '">' + c + '</div>'; }).join('') + '</div></div>';
+  S.push({ bg: '#fff', html: '<div class="nw-b"><div class="nw-in"><div class="nw-ch">' + eb('How a flow moves') + '<h2>One trade, followed across the whole network.</h2><p>The business, the OS and the institutions behind it, working on a single invoice from approval to repayment.</p></div>' + rp + '</div></div>' });
   /* stepper: auto-advances while on screen, click to jump */
   var nwReduce = matchMedia('(prefers-reduced-motion: reduce)').matches, nwLast = Date.now();
   function nwSet(p, i) {
