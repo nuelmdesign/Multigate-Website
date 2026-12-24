@@ -241,3 +241,32 @@
 .nw-fl { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; flex: none; display: block; box-shadow: inset 0 0 0 1px rgba(0,0,0,.07); } .nw-fl svg { width: 100%; height: 100%; display: block; }
 @media (max-width:767px) { #ar-m .nw-fxp { padding: 28px 18px 16px; } #ar-m .nw-fxg { grid-template-columns: 1fr; } #ar-m .nw-fxr { font-size: 17px; height: 60px; } #ar-m .nw-fl { width: 28px; height: 28px; } }
 .nwh-cta p, .nwh-cta p * { color: #fff !important; margin: 0 !important; }
+
+/* Working capital row 3 visual: Financing Configuration (Figma 181:4771) */
+div.nw-in .fc { position: absolute; left: 45.5px; top: 94px; width: 510.3px; display: flex; flex-direction: column; gap: 20px; font-family: "DM Sans", sans-serif; }
+div.nw-in .fc p { margin: 0; }
+div.nw-in .fc-c { position: relative; box-sizing: border-box; background: #fff; border: .9px solid #eeeded; border-radius: 16px; overflow: hidden; box-shadow: 0 15.6px 31.2px -11.7px rgba(88,92,95,.1); width: 100%; }
+div.nw-in .fc-c1 { height: 181.9px; } .fc-c2 { height: 170.1px; }
+div.nw-in .fc-t { position: absolute; left: 28.9px; top: 28.9px; font: 500 18px/28.3px "DM Sans", sans-serif; letter-spacing: -.27px; color: #05172e; white-space: nowrap; }
+div.nw-in .fc-tg { position: absolute; left: 301.3px; top: 25.3px; display: flex; align-items: center; gap: 7.2px; padding: 9px 9px 9px 12.7px; border: .9px solid #eff0f2; border-radius: 10.9px; background: #fff; filter: drop-shadow(0 .9px .9px #e4e5e73d); }
+div.nw-in .fc-tg p { font: 500 12.7px/18.1px "Inter Tight", sans-serif; color: #232426; white-space: nowrap; }
+div.nw-in .fc-tg svg { width: 32.6px; height: 18.1px; flex: none; }
+div.nw-in .fc-ins { position: absolute; left: 28.95px; top: 89.6px; width: 449.7px; display: flex; gap: 10.9px; }
+div.nw-in .fc-in { width: 142.65px; display: flex; flex-direction: column; gap: 7.2px; }
+div.nw-in .fc-l { font: 500 12.7px/18.1px "Inter Tight", sans-serif; color: #232426; }
+div.nw-in .fc-b { display: flex; align-items: center; gap: 3.6px; padding: 9px 9px 9px 10.9px; border: .9px solid #eff0f2; border-radius: 10.9px; background: #fff; }
+div.nw-in .fc-b p { flex: 1; font: 400 14.5px/21.7px "Inter Tight", sans-serif; color: #232426; }
+div.nw-in .fc-b img { width: 18.1px; height: 18.1px; flex: none; }
+div.nw-in .fc-r1 { position: absolute; left: 28px; top: 22.6px; width: 451.5px; display: flex; justify-content: space-between; align-items: center; }
+div.nw-in .fc-who { display: flex; align-items: center; gap: 7.2px; }
+div.nw-in .fc-av { width: 32.6px; height: 32.6px; display: block; }
+div.nw-in .fc-va { display: flex; align-items: center; gap: 5.7px; font: 500 10.9px/16.3px "DM Sans", sans-serif; letter-spacing: -.05px; color: #76797f; white-space: nowrap; }
+div.nw-in .fc-va img { width: 12.7px; height: 12.7px; }
+div.nw-in .fc-nm { font: 500 16.3px/19.2px "DM Sans", sans-serif; letter-spacing: -.16px; color: #041431; white-space: nowrap; margin-top: 3.6px !important; }
+div.nw-in .fc-am { display: flex; flex-direction: column; align-items: flex-end; gap: 3.5px; } .fc-am .fc-nm { margin-top: 0 !important; }
+div.nw-in .fc-pl { padding: 3.5px 7.2px; border-radius: 99px; background: #b3e3c0; font: 500 10.9px/14.5px "DM Sans", sans-serif; letter-spacing: -.16px; color: #093916; white-space: nowrap; }
+div.nw-in .fc-f { position: absolute; left: 28px; top: 92px; width: 451.5px; height: 50.7px; box-sizing: border-box; display: flex; align-items: center; gap: 9px; padding: 12.7px; border: .9px solid #eff0f2; border-radius: 10.9px; background: #fff; }
+div.nw-in .fc-f p { flex: 1; font: 500 12.7px/18.1px "Inter Tight", sans-serif; color: #232426; }
+div.nw-in .fc-fi { position: relative; width: 25.3px; height: 25.3px; flex: none; margin-right: 1px; } .fc-fi::before { content: ""; position: absolute; left: -1.8px; top: -1.8px; width: 29px; height: 29px; border-radius: 50%; background: #1362f5; } .fc-fi img { position: absolute; left: 5.4px; top: 5.4px; width: 14.5px; height: 14.5px; }
+div.nw-in .fc-dl { width: 18.1px; height: 18.1px; flex: none; }
+@media (max-width: 767px) { #ar-m div.nw-in .fc { position: absolute; left: 50%; top: 28px; transform: translateX(-50%) scale(.64); transform-origin: 50% 0; } #ar-m .nw-wv:has(.fc) { height: 290px !important; padding: 0 !important; } }
