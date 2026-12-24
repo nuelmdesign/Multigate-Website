@@ -58,7 +58,7 @@
       c.width = Math.round(size * dpr); c.height = Math.round(size * dpr); c.style.cssText = 'display:block;width:' + size + 'px;height:' + size + 'px';
       c.setAttribute('aria-hidden', 'true');
       box.appendChild(c);
-      var o = { d: d, ctx: c.getContext('2d'), size: size, dpr: dpr, lw: Math.max(.9, size / 600 * 2), vis: false };
+      var o = { d: d, ctx: c.getContext('2d'), size: size, dpr: dpr, lw: Math.max(1.35, size / 600 * 3), vis: false };
       c._o = o; inst.push(o); draw(o, 0);
       if (io) io.observe(c); else { o.vis = true; kick(); }
       return c;

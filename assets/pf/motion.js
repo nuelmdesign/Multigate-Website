@@ -545,7 +545,7 @@
     var L = [], TAU = Math.PI * 2;
     function ring(r, y, n, cx, cz) { var a = []; for (var i = 0; i <= n; i++) { var th = i / n * TAU; a.push([(cx || 0) + r * Math.cos(th), y, (cz || 0) + r * Math.sin(th)]); } return a; }
     function line(a, b) { return [a, b]; }
-    var w = .8;                                                         // line weight
+    var w = 1.6;                                                        // line weight
     L.push({ p: ring(1, 0, 56), w: w }, { p: ring(1, .13, 56), w: w }, { p: ring(.9, .13, 56), w: w * .8 }, { p: ring(.62, .13, 40), w: w * .5, f: 1 }, { p: ring(.3, .13, 28), w: w * .5, f: 1 });
     for (var i = 0; i < 28; i++) { var a1 = i / 28 * TAU; L.push({ p: line([Math.cos(a1), 0, Math.sin(a1)], [Math.cos(a1), .13, Math.sin(a1)]), w: w * .8 }); }
     for (var k = 0; k < 8; k++) {                                       // columns
@@ -590,6 +590,7 @@
       var card = shCards[sp[1]], old = card.children[1];
       var bin = atob(window.PF_LOTTIE[sp[0]]), u = new Uint8Array(bin.length); for (var i = 0; i < u.length; i++) u[i] = bin.charCodeAt(i);
       new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).json().then(function (data) {
+        (function dbl(o) { if (!o || typeof o !== 'object') return; if (o.ty === 'st' && o.w && typeof o.w.k === 'number') o.w.k *= 2; for (var k in o) dbl(o[k]); })(data);   // heavier line weight
         var box = document.createElement('div');
         box.style.cssText = 'position:absolute;pointer-events:none;width:' + sp[2] + 'px;height:' + sp[2] + 'px;left:' + (sp[3] - sp[2] / 2) + 'px;top:' + (sp[4] - sp[2] / 2) + 'px';
         box.className = 'pf-uvis'; card.appendChild(box); old.style.display = 'none'; shVis[sp[1]] = box;
