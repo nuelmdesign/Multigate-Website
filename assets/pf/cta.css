@@ -3,7 +3,7 @@
 :root { --cta-h: 36px; }
 [class*="bg-[#1261f2]"][class*="rounded-["], [class*="bg-[#1362f5]"][class*="rounded-["], .bl-more, .ar-end {
   box-sizing: border-box; height: var(--cta-h) !important; min-height: 0 !important; width: auto !important; min-width: 0;
-  padding: 0 16px !important; border-radius: 8px !important; gap: 14px; display: inline-flex; align-items: center; justify-content: space-between;
+  padding: 0 16px !important; border-radius: 999px !important; gap: 14px; display: inline-flex; align-items: center; justify-content: space-between;
 }
 [class*="bg-[#1261f2]"][class*="rounded-["] > p, [class*="bg-[#1362f5]"][class*="rounded-["] > p { font-size: 14px !important; line-height: 1 !important; letter-spacing: -.1px !important; margin: 0; }
 .bl-more, .ar-end { font-size: 14px !important; line-height: 1 !important; letter-spacing: -.1px !important; }
@@ -12,8 +12,8 @@
   .pm-pill.sm { padding: 0 22px; }
 }
 
-/* every button shares the same 8px corner radius */
-[class*="rounded-[200px]"] { border-radius: 8px !important; }
+/* every button is fully rounded */
+[class*="rounded-[200px]"] { border-radius: 999px !important; }
 
 /* inner-page hero: headline left, body + CTA right */
 .hl-hero p { white-space: normal !important; }
@@ -37,8 +37,8 @@
 [class*="bg-[#1362f5"][class*="rounded-["] [class*="size-[6px]"], [class*="bg-[#1261f2"][class*="rounded-["] [class*="size-[6px]"], [class*="rounded-[200px]"] [class*="size-[6px]"] { display: none !important; }
 [class*="bg-[#1362f5"][class*="rounded-["], [class*="bg-[#1261f2"][class*="rounded-["] { justify-content: center !important; }
 .bl-more i, .ar-end i, .pm-dot { display: none !important; }
-.bl-more, .ar-end { justify-content: center !important; border-radius: 8px !important; min-width: 0 !important; }
-.pm-pill { border-radius: 8px !important; justify-content: center; }
+.bl-more, .ar-end { justify-content: center !important; border-radius: 999px !important; min-width: 0 !important; }
+.pm-pill { border-radius: 999px !important; justify-content: center; }
 
 /* white CTA on the dark mission section */
 .mg-white, #pm-mission .pm-pill { background: #fff !important; --hf: #e4e6ea; }
@@ -52,3 +52,6 @@
 [class*="bg-[#1261f2"][class*="rounded-["] [class*="size-[4."], [class*="bg-[#1261f2"][class*="rounded-["] [class*="size-[5."], [class*="bg-[#1261f2"][class*="rounded-["] [class*="size-[6."],
 [class*="bg-[#1362f5"][class*="rounded-["] [class*="size-[4."], [class*="bg-[#1362f5"][class*="rounded-["] [class*="size-[5."], [class*="bg-[#1362f5"][class*="rounded-["] [class*="size-[6."] { display: none !important; }
 @media (min-width:768px){ #header .ab2-hc { width: 880px !important; left: 280px !important; } #header .ab2-hc > div > div:nth-child(2) > div:first-child { width: 880px !important; } }
+
+/* navigation "Book a Review" and the booking dialog buttons are fully rounded too */
+[class*="bg-[#041431]"][class*="h-[36px]"][class*="rounded-["] { border-radius: 999px !important; }

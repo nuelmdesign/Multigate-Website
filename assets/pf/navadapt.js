@@ -49,8 +49,8 @@
     '#pf-nav [role="button"][aria-expanded="true"]{background:transparent !important}' +
     '#pf-nav [role="button"][aria-expanded="true"],#pf-nav [role="button"][aria-expanded="true"] p,#pf-nav [role="button"][aria-expanded="true"] div{color:#1362f5 !important}' +
     '#pf-nav .pf-menu::after{content:"";flex:none;width:1px;height:24px;margin-left:24px;background:currentColor;opacity:.18}' +
-    /* buttons: 8px corners; Sign In is a plain text link, Book a Review is the single filled button */
-    '#pf-nav .pf-navin [class*="rounded-[200px]"]{border-radius:8px !important;height:32px !important}' +
+    /* buttons: fully rounded; Sign In is a plain text link, Book a Review is the single filled button */
+    '#pf-nav .pf-navin [class*="rounded-[200px]"]{border-radius:999px !important;height:32px !important}' +
     '#pf-nav .pf-navin [class*="rounded-[200px]"]:first-child,#pf-nav.dark .pf-navin [class*="rounded-[200px]"]:first-child{background:transparent !important;box-shadow:none !important;padding-left:14px !important;padding-right:14px !important}' +
     '#pf-nav .pf-navin > div > div:first-child > a img{height:22px !important;width:auto !important}' +
     /* page dims behind an open menu so the white panel stands out */
