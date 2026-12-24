@@ -214,7 +214,7 @@
 .nw-li { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-top: 1px solid #eff0f2; margin-top: 4px; } .nw-vh + .nw-li { margin-top: 18px; } .nw-li b { display: block; font: 500 17px/22px "DM Sans", sans-serif; } .nw-li span { font: 400 13px/18px "DM Sans", sans-serif; color: #76797f; }
 .nw-hint { margin: 14px 0 0; padding-top: 16px; border-top: 1px solid #eff0f2; font: 400 12px "DM Sans", sans-serif; color: #76797f; }
 @media (max-width:767px) {
-  #ar-m .nw-hws { grid-template-columns: 1fr; } #ar-m .nw-hc { height: 340px; }
+  #ar-m .nw-hws { grid-template-columns: 1fr; width: 100%; margin: 0; gap: 16px; } #ar-m .nw-hc { height: 340px; }
   #ar-m .nw-ch h2 { font-size: 30px; line-height: 36px; }
   #ar-m .nw-row, #ar-m .nw-row.nw-rev { grid-template-columns: 1fr; gap: 28px; padding: 44px 0; } #ar-m .nw-row.nw-rev .nw-rt { order: 0; }
   #ar-m .nw-in .nw-rows h3 { font-size: 28px; line-height: 34px; }
@@ -301,3 +301,9 @@ div.nw-in .vf-abt { position: absolute; left: 25.9px; top: 18.6px; width: 285.8p
 div.nw-in .vf-abl { font: 500 14.5px/20.7px "Inter Tight", sans-serif; color: #76797f; }
 div.nw-in .vf-abn { font: 600 20.7px/26.9px "DM Sans", sans-serif; letter-spacing: -.41px; color: #232426; }
 @media (max-width: 767px) { #ar-m div.nw-in .vf { left: 50%; top: 28px; transform: translateX(-50%) scale(.6); transform-origin: 50% 0; } #ar-m .nw-wv:has(.vf) { height: 340px !important; padding: 0 !important; } }
+
+/* how-it-works illustrations (wireframe style shared with the About page values) */
+.nw-hc { position: relative; }
+.nw-hc .nw-hi { position: absolute; left: 50%; top: 64px; width: auto; height: 260px; max-width: 88%; transform: translateX(-50%); object-fit: contain; pointer-events: none; transition: transform .7s cubic-bezier(.23,1,.32,1); }
+@media (hover: hover) and (pointer: fine) { .nw-hc:hover .nw-hi { transform: translateX(-50%) translateY(-6px) scale(1.03); } }
+@media (max-width: 767px) { #ar-m .nw-hc { height: 460px; } #ar-m .nw-hc .nw-hi { top: 56px; height: 210px; } }

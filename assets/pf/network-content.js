@@ -49,12 +49,12 @@
     '<p>African businesses operate across fragmented banking systems, markets and financial providers. Multigate connects them, and the banks, payment providers and Financiers that serve them, on one network.</p>' + btn('nw-bb', 'See how it works', '#how') + '</div></div>' });
   /* 2 how it works (light, centred header, three grey cards) */
   var tick = '<img src="assets/pf/net/hw-check.svg" alt="">';
-  var hw = function (lab, ttl, items) { return '<div class="nw-hc"><div class="nw-hl">' + lab + '</div><div class="nw-hb"><b>' + ttl + '</b>' + items.map(function (x) { return '<span>' + tick + x + '</span>'; }).join('') + '</div></div>'; };
+  var hw = function (lab, ttl, items, ill) { return '<div class="nw-hc"><div class="nw-hl">' + lab + '</div><img class="nw-hi" src="' + ill + '" alt=""><div class="nw-hb"><b>' + ttl + '</b>' + items.map(function (x) { return '<span>' + tick + x + '</span>'; }).join('') + '</div></div>'; };
   S.push({ bg: '#fff', id: 'how', html:
     '<div class="nw-b"><div class="nw-in">' +
     '<div class="nw-ch">' + eb('How it works') + '<h2 style="max-width:576px">One network for businesses and financial partners</h2><p style="max-width:430px">Businesses run treasury and trade on the network. Financial partners meet eligible needs.</p></div>' +
-    '<div class="nw-hws">' + hw('Enterprise demand', 'Businesses', ['Cash and liquidity across entities', 'Payments, collections and FX', 'Approved supplier payables']) +
-    hw('The interface', 'Treasury and Trade OS', ['Connects', 'Verify', 'Orchestrate']) + hw('Financial capabilities', 'Participating Institutions', ['Banks', 'Payment Providers', 'Financiers']) + '</div>' +
+    '<div class="nw-hws">' + hw('Enterprise demand', 'Businesses', ['Cash and liquidity across entities', 'Payments, collections and FX', 'Approved supplier payables'], 'assets/pf/net/h-coins.svg') +
+    hw('The interface', 'Treasury and Trade OS', ['Connects', 'Verify', 'Orchestrate'], 'assets/pf/net/h-switch.svg') + hw('Financial capabilities', 'Participating Institutions', ['Banks', 'Payment Providers', 'Financiers'], 'assets/pf/net/h-bank.svg') + '</div>' +
     '</div></div>' });
   /* 3 working capital network (light rows) */
   S.push({ bg: '#fff', html:
