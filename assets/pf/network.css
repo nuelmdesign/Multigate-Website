@@ -307,3 +307,15 @@ div.nw-in .vf-abn { font: 600 20.7px/26.9px "DM Sans", sans-serif; letter-spacin
 .nw-hc .nw-hi { position: absolute; left: 50%; top: 64px; width: auto; height: 260px; max-width: 88%; transform: translateX(-50%); object-fit: contain; pointer-events: none; transition: transform .7s cubic-bezier(.23,1,.32,1); }
 @media (hover: hover) and (pointer: fine) { .nw-hc:hover .nw-hi { transform: translateX(-50%) translateY(-6px) scale(1.03); } }
 @media (max-width: 767px) { #ar-m .nw-hc { height: 460px; } #ar-m .nw-hc .nw-hi { top: 56px; height: 210px; } }
+
+/* Figma 181:4613 update: DM Sans titles, 20px ticks, 14/22 list, text block lower; illustration centred in the free space */
+.nw-hc { display: block; padding: 0; }
+.nw-hc .nw-hl { position: absolute; left: 26px; top: 26px; }
+.nw-hws > .nw-hc:nth-child(2) .nw-hl { top: 21px; } .nw-hws > .nw-hc:nth-child(3) .nw-hl { top: 20px; }
+.nw-hc .nw-hb { position: absolute; left: 26px; top: 344px; width: 274px; display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.nw-hws > .nw-hc:nth-child(n+2) .nw-hb { top: 345px; }
+.nw-hc .nw-hb b { display: flex; align-items: center; height: 36px; margin: 0 0 8px; font: 500 24px/32px "DM Sans", sans-serif; letter-spacing: -1px; color: #041431; white-space: nowrap; }
+.nw-hc .nw-hb span { gap: 8px; font: 400 14px/22px "DM Sans", sans-serif; letter-spacing: -.14px; color: #707070; white-space: nowrap; }
+.nw-hc .nw-hb span img { width: 20px; height: 20px; }
+.nw-hc .nw-hi { top: 84px; height: 216px; max-width: 80%; }
+@media (max-width: 767px) { #ar-m .nw-hc .nw-hb { left: 20px; } #ar-m .nw-hc .nw-hl { left: 20px; } #ar-m .nw-hc { height: 500px; } #ar-m .nw-hc .nw-hi { top: 84px; height: 216px; } }
