@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Guinea Bissau" clip-path="url(#clip0_0_187)">
+<path id="Vector" d="M10 0C9.09742 0 8.22305 0.120313 7.39129 0.344492L6.52176 10L7.39133 19.6555C8.22305 19.8797 9.09742 20 10 20C15.5228 20 20 15.5228 20 10C20 4.47719 15.5228 0 10 0Z" fill="#FFDA44"/>
+<path id="Vector_2" d="M6.52176 10L7.39133 19.6555C8.22305 19.8797 9.09742 20 10 20C15.5228 20 20 15.5228 20 10H6.52176Z" fill="#6DA544"/>
+<g id="Group">
+<path id="Vector_3" d="M0 10C0 13.7904 2.10898 17.0881 5.21738 18.7841V1.2159C2.10898 2.91191 0 6.20957 0 10Z" fill="#D80027"/>
+<path id="Vector_4" d="M0 10C0 14.6203 3.13363 18.508 7.39129 19.6555V0.344492C3.13363 1.49199 0 5.37973 0 10Z" fill="#D80027"/>
+</g>
+<path id="Vector_5" d="M3.77875 7.39129L4.42621 9.3841H6.52176L4.82652 10.6158L5.47395 12.6087L3.77875 11.377L2.08348 12.6087L2.73105 10.6158L1.03582 9.3841H3.13125L3.77875 7.39129Z" fill="black"/>
+</g>
+<defs>
+<clipPath id="clip0_0_187">
+<rect width="20" height="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>

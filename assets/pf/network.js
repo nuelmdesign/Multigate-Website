@@ -9,7 +9,7 @@
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var P = function (txt, root) { return $$('p', root).filter(function (p) { return p.textContent.trim().indexOf(txt) === 0; })[0]; };
-  var ids = ['header', 'nw1', 'nw2', 'nw3', 'nw4', 'nw5', 'nw6', 'footer'];
+  var ids = ['header', 'nw1', 'nw2', 'nw3', 'nw4', 'footer'];
   var sec = {}; ids.forEach(function (i) { sec[i] = document.getElementById(i); });
   if (!sec.header) return;
   var inn = function (id) { return sec[id].firstElementChild; };
@@ -364,6 +364,8 @@
       var id = 'nw' + (i + 1), el = document.getElementById(id); sec[id] = el; nws.push(id);
       el.style.background = s.bg; el.firstElementChild.innerHTML = s.html; if (s.id) el.firstElementChild.firstElementChild.id = s.id;
     });
+    $$('.nwx-row').forEach(function (r) { if (r.children[0]) r.children[0].classList.add('nwx-n'); if (r.children[1]) r.children[1].classList.add('nwx-t'); });
+    $$('.nwf-card').forEach(function (c) { [].slice.call(c.children, 1).forEach(function (m) { m.classList.add('nwf-mk'); }); });
   }
   function artFit() {
     nws.forEach(function (id) {
@@ -376,7 +378,7 @@
     if (reduce) return;
     nws.forEach(function (id, i) {
       var b = inn(id).firstElementChild;
-      $$('h1, h2, .nw-eb, .nw-ch p, .nw-hc, .nw-row, .nw-head > p, .nw-card, .nw-big, .nw-rp, .nw-stats > div, .nw-trio > div, .nw-tbl', b).forEach(function (n, k) { rise(n, { y: 24, delay: i ? 0 : 120 + k * 90, trigger: i ? n : false }); });
+      $$('h1, h2, .nw-eb, .nw-ch p, .nw-hc, .nw-row, .nw-head > p, .nw-card, .nw-big, .nw-rp, .nw-stats > div, .nw-trio > div, .nw-tbl, .nwx-hd, .nwx-row, .nwx-cg, .nwf-h, .nwf-card', b).forEach(function (n, k) { rise(n, { y: 24, delay: i ? 0 : 120 + k * 90, trigger: i ? n : false }); });
     });
   }
 
@@ -388,16 +390,27 @@
     var dy = sy - lastY; lastY = sy;
     nav.classList.toggle('stuck', sy > 24);
     if (menuOpen) { nav.classList.remove('hide'); if (Math.abs(sy - menuY) > 40 && window.__pfCloseMenu) window.__pfCloseMenu(); } else if (sy > 160 && dy > 4) nav.classList.add('hide'); else if (dy < -4 || sy <= 160) nav.classList.remove('hide');
+    parallax();
     var r = sec.footer.getBoundingClientRect();
   }
 
-  var heroBtn = $('a[href="#how"]', sec.header);
-  if (heroBtn) heroBtn.addEventListener('click', function (e) {
-    e.preventDefault();
-    var r = $('#how'); if (r) scrollTo({ top: r.getBoundingClientRect().top + scrollY - 40 * S, behavior: reduce ? 'auto' : 'smooth' });
-  });
+  var heroBtn = $('.nwh-cta', sec.header);
+  if (heroBtn) heroBtn.addEventListener('click', function (e) { e.preventDefault(); if (window.__pfBook) window.__pfBook(); });
+  /* parallax: the hero globe panel drifts slower than the page, and the card artwork in 'How a flow moves' drifts against its card */
+  var pxHero = $('.nwh-r', sec.header), pxMocks = [];
+  function pxInit() { pxMocks = $$('.nwf-mk'); }
+  function parallax() {
+    if (reduce || matchMedia('(max-width: 767px)').matches) return;
+    if (pxHero) pxHero.style.translate = '0 ' + (Math.min(sy, 700) * .07).toFixed(1) + 'px';
+    for (var i = 0; i < pxMocks.length; i++) {
+      var m = pxMocks[i], card = m.parentNode, r = card.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) continue;
+      var d = ((r.top + r.height / 2) - vh / 2) / vh;
+      m.style.translate = '0 ' + (clamp(d, -1, 1) * -14).toFixed(1) + 'px';
+    }
+  }
   /* ================= boot ================= */
-  render(); buttons(); footerBleed(); footerRebuild(); hoverFx(); megaMenu(); reveals(); layout();
+  render(); pxInit(); buttons(); footerBleed(); footerRebuild(); hoverFx(); megaMenu(); reveals(); layout();
   addEventListener('hashchange', function () { render(); layout(); scrollTo(0, 0); update(); });
   addEventListener('scroll', function () { if (!rafPending) { rafPending = true; requestAnimationFrame(function () { rafPending = false; update(); }); } }, { passive: true });
   addEventListener('resize', function () { vh = innerHeight; setTimeout(function () { layout(); update(); }, 30); });

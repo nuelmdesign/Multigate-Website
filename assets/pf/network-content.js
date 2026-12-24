@@ -45,11 +45,11 @@
     '<h1>One connected financial ecosystem.</h1>' +
     '<p>African businesses operate across fragmented banking systems, markets and financial providers. Multigate connects them, and the banks, payment providers and Financiers that serve them, on one network.</p>' + btn('nw-bb', 'See how it works', '#how') + '</div></div>' });
   /* 2 how it works (light, centred header, three grey cards) */
-  var tick = '<svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#232426"/><path d="M5.2 9.2l2.6 2.6 5-5.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var tick = '<img src="assets/pf/net/hw-check.svg" alt="">';
   var hw = function (lab, ttl, items) { return '<div class="nw-hc"><div class="nw-hl">' + lab + '</div><div class="nw-hb"><b>' + ttl + '</b>' + items.map(function (x) { return '<span>' + tick + x + '</span>'; }).join('') + '</div></div>'; };
   S.push({ bg: '#fff', id: 'how', html:
     '<div class="nw-b"><div class="nw-in">' +
-    '<div class="nw-ch">' + eb('How it works') + '<h2>One network for businesses and financial partners</h2><p>Businesses run treasury and trade on the network. Financial partners meet eligible needs.</p></div>' +
+    '<div class="nw-ch">' + eb('How it works') + '<h2 style="max-width:576px">One network for businesses and financial partners</h2><p style="max-width:430px">Businesses run treasury and trade on the network. Financial partners meet eligible needs.</p></div>' +
     '<div class="nw-hws">' + hw('Enterprise demand', 'Businesses', ['Cash and liquidity across entities', 'Payments, collections and FX', 'Approved supplier payables']) +
     hw('The interface', 'Treasury and Trade OS', ['Connects', 'Verify', 'Orchestrate']) + hw('Financial capabilities', 'Participating Institutions', ['Banks', 'Payment Providers', 'Financiers']) + '</div>' +
     '</div></div>' });
@@ -63,79 +63,10 @@
     row('Participating Financiers', 'Fund early payment, on their own terms.', ['Banks and lenders decide which anchors and suppliers they fund, and set their own pricing, limits and tenors.', 'They see verified, buyer-approved invoices only, so credit decisions rest on the strength of the anchor.', 'Repayment comes from the anchor on the original due date, collected and reconciled through the platform.'], vis3) +
     row('Suppliers', 'Supply the anchor as usual.', ['Suppliers keep selling to, and invoicing, the anchor the way they do today.', 'Eligible suppliers choose which approved invoices to cash early, and when, instead of waiting for the due date.', 'One supplier profile works across every anchor on the network, so each new anchor needs no new onboarding.'], vis4, 1) +
     '</div></div></div>' });
-  /* 4 why participation matters */
-  S.push({ bg: '#f5f7fb', html:
-    '<div class="nw-b"><div class="nw-in">' +
-    '<div class="nw-head nw-one"><div>' + eb('Why participation matters') + '<h2>More connectivity. More choice. Greater utility.</h2></div><p>As connected institutions, services and markets grow, each side of the network gains from the other.</p></div>' +
-    '<div class="nw-two">' +
-    '<div class="nw-big"><span class="nw-lab">For businesses</span><h3>More financial options, from one interface.</h3><p>Every bank connected and every Financier that joins widens what a business can do from the OS, without a new integration, portal or relationship to manage.</p></div>' +
-    '<div class="nw-big nw-navy"><span class="nw-lab">For participating institutions</span><h3>Access to verified enterprise demand.</h3><p>Every business on the OS brings real financial activity (payments, collections, conversions and approved payables) that banks, payment providers and Financiers can serve.</p></div>' +
-    '</div></div></div>' });
-  /* 5 network today + currencies */
-  S.push({ bg: '#fff', html:
-    '<div class="nw-b"><div class="nw-in">' +
-    '<div class="nw-head nw-one"><div>' + eb('The network today') + '<h2>Who is connected.</h2></div></div>' +
-    '<div class="nw-stats">' +
-    '<div><span class="nw-n">—</span><b>Partner banks</b><p>Connected for collections, payouts and corporate connectivity.</p></div>' +
-    '<div><span class="nw-n">—</span><b>Participating Financiers</b><p>Banks and lenders participating in Payables Financing.</p></div>' +
-    '<div><span class="nw-n">—</span><b>Enterprises and institutions</b><p>Corporates, fintechs and payment companies running on the network.</p></div>' +
-    '<div class="nw-hi"><span class="nw-n">3</span><b>African currencies</b><p>Available today for collection and payout.</p></div></div>' +
-    '<div class="nw-cur"><div class="nw-curh"><div><h3>Currency availability</h3><p>Currencies available today for local collection and payout. Specific corridors and currency pairs are confirmed during onboarding.</p></div></div>' +
-    '<div class="nw-fxp">' + fxGroup('Collect') + fxGroup('Payouts') + '</div>' +
-    '<p class="nw-note">Conversion between these currencies and USD is available. Partner banks and Financiers are not named publicly.</p></div>' +
-    '</div></div>' });
-  /* 6 how a flow moves: the page's closing proof. One trade followed through every layer above. */
-  var fs = [
-    ['See', 'Invoice issued', 'The receivable appears in the manufacturer’s cash forecast.'],
-    ['Collect', 'Paid in GHS, locally', 'The distributor pays into a dedicated GHS virtual account.'],
-    ['Convert', 'GHS to USD', 'Converted at a quoted rate, booked against the invoice.'],
-    ['Pay', 'Settled to Lagos', 'Funds land in the account the manufacturer nominates.'],
-    ['Reconcile', 'Closed in the ERP', 'The invoice is marked paid without a spreadsheet.']
-  ];
-  var okc = '';
-  var fc = function (lab, fig, rows, pill) {
-    return '<div class="nw-fc"><span class="nw-fcl">' + lab + '</span><b class="nw-fcf">' + fig + '</b><div class="nw-fck">' +
-      rows.map(function (r) { return '<div><span>' + r[0] + '</span><em>' + r[1] + '</em></div>'; }).join('') + '</div><i class="nw-fcp">' + pill + '</i></div>';
-  };
-  var art = [
-    fc('Invoice INV-2041 · Receivable', 'GHS 184,200.00', [['Service', 'Treasury and Trade OS'], ['Manufacturer', 'Lagos'], ['Distributor', 'Accra'], ['Due date', '14 Nov']], 'In the cash forecast'),
-    fc('GHS virtual account', '+ GHS 184,200.00', [['Service', 'Partner banks · local collection'], ['Account', '0231 4417 08'], ['Paid by', 'Distributor, Accra']], 'Collected'),
-    fc('GHS to USD · quoted rate', '$11,792.57', [['Service', 'FX and conversion'], ['Rate', '15.62'], ['From', 'GHS 184,200.00'], ['Booked against', 'INV-2041']], 'Converted'),
-    fc('Settled · Lagos', '$11,792.57', [['Service', 'Payouts · banks and payment providers'], ['Paid to', 'Account the manufacturer nominates']], 'Paid'),
-    fc('ERP · Invoice 2041', 'Marked paid', [['Service', 'Treasury and Trade OS'], ['Treasury position', 'Updated'], ['Spreadsheet', 'Not needed']], 'Reconciled')
-  ];
-  var rp = '<div class="nw-rp" data-i="0"><div class="nw-rl"><div class="nw-rs">' +
-    fs.map(function (x, i) { return '<button type="button" class="nw-ri' + (i ? '' : ' on') + '" data-i="' + i + '"><span class="nw-rk">' + (i + 1 < 10 ? '0' : '') + (i + 1) + ' · ' + x[0] + '</span><b>' + x[1] + '</b><p>' + x[2] + '</p><i class="nw-pg"></i></button>'; }).join('') +
-    '</div><p class="nw-ill">Illustrative. One trade, five steps, every one visible in the manufacturer’s treasury position.</p></div><div class="nw-rv">' +
-    art.map(function (c, i) { return '<div class="nw-art' + (i ? '' : ' on') + '">' + c + '</div>'; }).join('') + '</div></div>';
-  S.push({ bg: '#fff', html: '<div class="nw-b"><div class="nw-in"><div class="nw-ch">' + eb('How a flow moves') + '<h2>One collection, across every service on the network.</h2><p>A distributor in Accra pays a manufacturer in Lagos. Each step runs on a service you have just seen: the OS, local collections, FX and payouts.</p></div>' + rp + '</div></div>' });
-  /* stepper: auto-advances while on screen, click to jump */
-  var nwReduce = matchMedia('(prefers-reduced-motion: reduce)').matches, nwLast = Date.now();
-  function nwSet(p, i) {
-    p.setAttribute('data-i', i); p._pg = 0;
-    [].forEach.call(p.querySelectorAll('.nw-ri'), function (x, k) { x.classList.toggle('on', k === i); x.style.setProperty('--pg', k < i ? 1 : 0); });
-    [].forEach.call(p.querySelectorAll('.nw-art'), function (x, k) { x.classList.toggle('on', k === i); });
-  }
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('.nw-ri'); if (!b) return;
-    nwSet(b.closest('.nw-rp'), +b.getAttribute('data-i'));
-  });
-  if (!nwReduce) setInterval(function () {
-    var now = Date.now(), dt = now - nwLast; nwLast = now;
-    [].forEach.call(document.querySelectorAll('.nw-rp'), function (p) {
-      var r = p.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || p.matches(':hover')) return;
-      p._pg = (p._pg || 0) + dt / 5500; var i = +p.getAttribute('data-i');
-      if (p._pg >= 1) { nwSet(p, (i + 1) % fs.length); return; }
-      var on = p.querySelector('.nw-ri.on'); if (on) on.style.setProperty('--pg', p._pg);
-    });
-  }, 80);
-
-  /* 7 join */
-  S.push({ bg: '#e8f0ff', id: 'join', html:
-    '<div class="nw-b"><div class="nw-in"><div class="nw-two nw-join">' +
-    '<div class="nw-big"><span class="nw-lab">For Financiers</span><h3>Fund verified trade.</h3><p>Buyer-approved payables from large anchor buyers, verified, documented and serviced on the network. You set your appetite and your terms.</p>' + btn('nw-bn', 'Become a Financier', '#') + '</div>' +
-    '<div class="nw-big"><span class="nw-lab">For banks</span><h3>Serve enterprise demand, without the build.</h3><p>Corporate connectivity and ISO 20022 messaging infrastructure that brings your corporate clients’ treasury activity to you.</p>' + btn('nw-bn', 'Financial Infrastructure for Banks', '#') + '</div>' +
-    '</div></div></div>' });
+  /* 4 + 5: sections generated from the Figma frame (dark Why participation + currency availability, then How a flow moves) */
+  var X = window.PF_NETX || {};
+  S.push({ bg: '#041431', dark: true, cls: 'nwx', html: '<div class="nw-b"><div class="nw-in nwx">' + (X.navy || '') + '</div></div>' });
+  S.push({ bg: '#fff', cls: 'nwx', html: '<div class="nw-b"><div class="nw-in nwx">' + (X.flow || '') + '</div></div>' });
 
   window.PF_NETWORK = { sections: S };
   /* tab filter for the currency table (delegated; works for desktop and phone copies) */
