@@ -4,7 +4,7 @@
 .nwx-navy { position: relative; width: 1440px; height: 2097px; background: #041431; overflow: hidden; }
 .nwx-flow { display: flex; flex-direction: column; gap: 60px; width: 1440px; padding: 100px 0 150px; box-sizing: border-box; background: #fff; }
 .nwx-flow > .nwf-h { width: 1240px; margin: 0 auto; padding-left: 0; }
-.nwx-cards { width: 1237px; margin: 0 0 0 102px; height: 1026px; position: relative; }
+.nwf.nwx-flow > .nwx-cards { width: 1237px; margin: 0 auto !important; transform: translateX(.5px); height: 1026px; position: relative; }
 .nwx-cards > div { height: 1026px; }
 .nwf .nwf-h a { text-decoration: none; }
 .nwf-card { isolation: isolate; }
@@ -38,7 +38,7 @@
   #ar-m .nwx-flow > .nwf-h { width: 100%; }
   #ar-m .nwf-h p[class*="w-[592px]"], #ar-m .nwf-h div[class*="w-[496px]"] { width: 100% !important; }
   #ar-m .nwf-h p[class*="text-[40px]"] { font-size: 30px; }
-  #ar-m .nwx-cards { width: 100%; margin: 0; height: auto; }
+  #ar-m .nwf.nwx-flow > .nwx-cards { width: 100%; margin: 0 !important; transform: none; height: auto; }
   #ar-m .nwx-cards > div { height: auto; }
   #ar-m .nwx-cards > div > div { flex-direction: column !important; gap: 16px !important; width: 100%; align-items: stretch !important; }
   #ar-m .nwf-card { width: 100% !important; height: 500px !important; }
