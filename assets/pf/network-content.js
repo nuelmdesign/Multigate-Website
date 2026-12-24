@@ -54,7 +54,7 @@
     '<div class="nw-b"><div class="nw-in">' +
     '<div class="nw-ch">' + eb('How it works') + '<h2 style="max-width:576px">One network for businesses and financial partners</h2><p style="max-width:430px">Businesses run treasury and trade on the network. Financial partners meet eligible needs.</p></div>' +
     '<div class="nw-hws">' + hw('Enterprise demand', 'Business', ['Cash and liquidity across entities', 'Payments, collections and FX', 'Approved supplier payables'], 'assets/pf/net/h-coins.svg') +
-    hw('The interface', 'Treasury and Trade OS', ['Connect', 'Verify', 'Orchestrate'], 'assets/pf/net/h-donut.svg') + hw('Financial capabilities', 'Participating Institution', ['Banks', 'Payment providers', 'Financiers'], 'assets/pf/scrollh-ff863.svg') + '</div>' +
+    hw('The interface', 'Treasury and Trade OS', ['Connect', 'Verify', 'Orchestrate'], 'assets/pf/net/h-donut.svg') + hw('Financial capabilities', 'Participating Institution', ['Banks', 'Payment providers', 'Financiers'], 'assets/pf/net/h-rotunda.svg') + '</div>' +
     '</div></div>' });
   /* 3 working capital network (light rows) */
   S.push({ bg: '#fff', html:
