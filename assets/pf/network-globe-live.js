@@ -32,9 +32,6 @@
     return (bytes[k >> 2] >> ((k & 3) * 2)) & 3 ? 1 : 0;
   }
 
-  /* arcs and nodes from the design; their ends are pinned to places on the map so they travel with it */
-  var pin = [{ lon: -4, lat: 40 }, { lon: 37, lat: -1 }, { lon: 24, lat: -11 }];  // Iberia, East Africa, Zambia
-
   function init() {
     var nwg = host.querySelector('.nwg'), svg = nwg && nwg.querySelector('.nwg-svg');
     if (!svg || nwg.getAttribute('data-live')) return; nwg.setAttribute('data-live', '1');
@@ -47,8 +44,11 @@
     svg.innerHTML =
       '<g fill="none" stroke="#041431" stroke-width="1.5" class="nwg-arcs"><path id="nwa1"/><path id="nwa2"/><path id="nwa3" stroke-dasharray="6 5"/></g>' +
       '<g fill="#041431" class="nwg-nodes"><rect width="16" height="16"/><rect width="16" height="16"/><rect width="16" height="16"/></g>';
-    var arcs = [svg.querySelector('#nwa1'), svg.querySelector('#nwa2'), svg.querySelector('#nwa3')];
-    var nodes = svg.querySelectorAll('.nwg-nodes rect'), ag = svg.querySelector('.nwg-arcs'), ng = svg.querySelector('.nwg-nodes');
+    svg.querySelector('#nwa1').setAttribute('d', 'M265 192C450 175 650 250 673 557');
+    svg.querySelector('#nwa2').setAttribute('d', 'M330 287C350 420 395 560 401 678');
+    svg.querySelector('#nwa3').setAttribute('d', 'M401 678C440 560 560 540 673 557');
+    [[257, 184], [665, 549], [393, 671]].forEach(function (p, i) { var r = svg.querySelectorAll('.nwg-nodes rect')[i]; r.setAttribute('x', p[0]); r.setAttribute('y', p[1]); });
+    var ag = svg.querySelector('.nwg-arcs'), ng = svg.querySelector('.nwg-nodes');
 
     var cur = 0, target = 0, tilt = 0, tiltT = 0, vel = 0, drag = false, lastX = 0, base = SETTLE_L, over = false, vis = true;
     var t0 = performance.now(), ease = function (t) { return 1 - Math.pow(1 - t, 4); };
@@ -83,17 +83,9 @@
       }
       ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fill(white);
       ctx.fillStyle = '#1362f5'; ctx.fill(blue);
-      /* arcs + nodes pinned to the map */
-      var q = pin.map(function (p) { return P(p.lon, p.lat); });
+      /* arcs + nodes stay fixed to their widgets while the map turns beneath them */
       var fade = Math.max(0, Math.min(1, (prog - .55) / .45));
-      var vis3 = q.map(function (p) { return Math.max(0, Math.min(1, (p[2] - .08) / .3)); });
-      var A = q[0], B = q[1], C = q[2];
-      arcs[0].setAttribute('d', 'M' + A[0] + ' ' + A[1] + 'C' + (A[0] + 185) + ' ' + (A[1] - 17) + ' ' + (B[0] - 23) + ' ' + (B[1] - 307) + ' ' + B[0] + ' ' + B[1]);
-      arcs[1].setAttribute('d', 'M330 287C350 420 ' + (C[0] - 6) + ' ' + (C[1] - 118) + ' ' + C[0] + ' ' + C[1]);
-      arcs[2].setAttribute('d', 'M' + C[0] + ' ' + C[1] + 'C' + (C[0] + 39) + ' ' + (C[1] - 118) + ' ' + (B[0] - 113) + ' ' + (B[1] - 17) + ' ' + B[0] + ' ' + B[1]);
-      arcs[0].style.opacity = Math.min(vis3[0], vis3[1]); arcs[1].style.opacity = vis3[2]; arcs[2].style.opacity = Math.min(vis3[1], vis3[2]);
       ag.style.opacity = fade;
-      for (i = 0; i < 3; i++) { nodes[i].setAttribute('x', q[i][0] - 8); nodes[i].setAttribute('y', q[i][1] - 8); nodes[i].style.opacity = vis3[i]; }
       ng.style.opacity = fade;
     }
 
