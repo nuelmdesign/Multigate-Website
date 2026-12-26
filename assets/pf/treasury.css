@@ -160,6 +160,7 @@ div.nw-in.tr-uc { padding: 100px; flex-direction: row; align-items: center; gap:
 .tr-uv img.on { opacity: 1; transform: none; }
 .tr-ur { flex: 1; display: flex; flex-direction: column; gap: 32px; }
 div.nw-in .tr-ur h2 { margin: 0; font: 400 44px/50px "PT Serif", Georgia, serif; letter-spacing: -1.2px; color: #232426 !important; }
+div.nw-in .tr-ur p.tr-ub { margin: -16px 0 0; max-width: 500px; font: 400 18px/26px "DM Sans", sans-serif; letter-spacing: 0; color: #76797f !important; }
 .tr-tabs { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .tr-tabs button { border: 0; background: none; padding: 0; cursor: pointer; font: 500 12px/20px "JetBrains Mono", monospace; letter-spacing: .6px; text-transform: uppercase; color: #a3a6ad; transition: color .25s; }
 .tr-tabs button.on { color: #232426; }

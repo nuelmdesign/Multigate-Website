@@ -100,7 +100,7 @@
   ];
   S.push({ bg: '#fff', html:
     '<div class="nw-b"><div class="nw-in tr-s tr-uc"><div class="tr-uv">' + U.map(function (u) { return '<img class="' + (u.on ? 'on' : '') + '" src="' + u.img + '" alt="">'; }).join('') + '</div>' +
-    '<div class="tr-ur">' + lab('Use cases') + '<h2>Built for every treasury team.</h2><div class="tr-tabs" role="tablist">' + U.map(function (u, i) { return '<button type="button" role="tab" class="' + (u.on ? 'on' : '') + '" data-i="' + i + '">' + u.tab + '</button>'; }).join('') + '</div>' +
+    '<div class="tr-ur">' + lab('Use cases') + '<h2>Built for every treasury team.</h2><p class="tr-ub">Whether you run cash for one entity or a whole group, Multigate fits how your team works, from daily visibility to supplier payments.</p><div class="tr-tabs" role="tablist">' + U.map(function (u, i) { return '<button type="button" role="tab" class="' + (u.on ? 'on' : '') + '" data-i="' + i + '">' + u.tab + '</button>'; }).join('') + '</div>' +
     '<div class="tr-up">' + U.map(function (u) { return '<div class="tr-upi' + (u.on ? ' on' : '') + '"><h3>' + u.ttl + '</h3><p>' + u.body + '</p></div>'; }).join('') + '</div>' +
     '<div class="tr-bn"><button type="button" class="tr-ar" data-d="-1" aria-label="Previous">' + arL + '</button><button type="button" class="tr-ar" data-d="1" aria-label="Next">' + arR + '</button></div></div></div></div>' });
 
