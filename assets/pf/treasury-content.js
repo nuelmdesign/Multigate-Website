@@ -22,7 +22,8 @@
     cp('assets/pf/tr/g1.png', 'See', 'See every balance, live.', 'Bring accounts from every bank, entity and currency into one view. Watch cash positions, transactions and liquidity update as they happen, so decisions rest on what is true now.', 1) +
     cp('assets/pf/tr/g2.png', 'Move', 'Move money with control.', 'Pay, collect and convert from one workflow. Every payment follows your approvals and limits, with a full audit trail from request to settlement.') +
     cp('assets/pf/tr/g3.png', 'Connect', 'Connect once, work everywhere.', 'Link banks through SWIFT messaging and direct channels, and your ERPs through ready connectors, so data flows in and out without manual re-entry.') +
-    '<div class="tr-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div></div></div>' });
+    cp('assets/pf/tr/r2.png', 'Control', 'Reconcile and stay in control.', 'Match bank transactions to your records automatically, set approvals, limits and permissions once, and keep a complete audit trail of every action.') +
+    '<div class="tr-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div></div></div>' });
 
   /* 3 benefit cards: a row that scrolls sideways */
   var bc = function (p, t, b) { return '<div class="tr-bc"><span class="tr-bi">' + ic(p) + '</span><h3>' + t + '</h3><p>' + b + '</p></div>'; };

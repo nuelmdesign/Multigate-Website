@@ -50,7 +50,7 @@
     p.go = function (i) { scrollTo({ top: wrap.getBoundingClientRect().top + scrollY - p.top + ((i + .5) / n) * travel, behavior: 'smooth' }); };
     pins.push(p); return p;
   }
-  var pc = cap && mkPin(cap, 1200, 3, function (i) {
+  var pc = cap && mkPin(cap, 1600, 4, function (i) {
     $$('.tr-cp', cap).forEach(function (c, k) { c.classList.toggle('on', k === i); });
     $$('.tr-dots i', cap).forEach(function (d, k) { d.classList.toggle('on', k === i); });
   });
