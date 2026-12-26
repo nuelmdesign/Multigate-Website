@@ -41,6 +41,22 @@
     $$('.tr-ar', ub).forEach(function (b) { b.addEventListener('click', function () { go(cur + +b.getAttribute('data-d')); }); });
   }
 
+  /* ---------- reconciliation widget ---------- */
+  (function () {
+    var tiles = $$('.rc-t'); if (!tiles.length || reduce) return;
+    var D = [['Access Bank', '$12,450.00', 'INV-2041'], ['UBA', '$9,350.00', 'INV-2042'], ['Standard Chartered', '$6,820.00', 'INV-2043'], ['Optimus Bank', '$3,450.00', 'PAY-1187'], ['GTBank', '$8,720.00', 'INV-2045']];
+    var card = $('.rc-card'), src = $('#rcSrc'), amt = $('#rcAmt'), ref = $('#rcRef'), st = $('#rcSt'), lg = $('.rc-card .rc-v .rc-lg img'), k = 0, t1, t2;
+    function show(i) {
+      k = i; card.classList.add('rc-fade'); st.textContent = 'MATCHING'; st.classList.add('pend');
+      tiles.forEach(function (t, n) { t.classList.toggle('on', n === i); });
+      clearTimeout(t1); clearTimeout(t2);
+      t1 = setTimeout(function () { lg.src = tiles[i].querySelector('img').src; src.textContent = D[i][0]; amt.textContent = D[i][1]; ref.textContent = D[i][2]; card.classList.remove('rc-fade'); }, 300);
+      t2 = setTimeout(function () { st.textContent = 'RECONCILED'; st.classList.remove('pend'); }, 1300);
+    }
+    var iv = setInterval(function () { if (document.hidden) return; show((k + 1) % tiles.length); }, 3600);
+    tiles.forEach(function (t, n) { t.style.cursor = 'pointer'; t.addEventListener('click', function () { show(n); clearInterval(iv); }); });
+  })();
+
   /* ---------- pinned sections ---------- */
   var cap = null, stp = $('.tr-stp');
   if (phone || reduce) { if (cap) cap.classList.add('tr-flat'); if (stp) { $$('.tr-si').forEach(function (s) { s.classList.add('on'); }); } return; }

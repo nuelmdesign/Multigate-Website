@@ -46,13 +46,23 @@
     prow('GH', '#c4d0f2', 'Ghana Ltd', 'Operating account', '$8,000', ap(3, 3), '<span class="pw-st pw-ok"><u>Completed</u></span>') +
     '</div></div>';
 
+  /* Control visual: bank statements flow into one unified ledger and reconcile */
+  var RC = [['Access Bank'], ['UBA'], ['Standard Chartered'], ['Optimus Bank'], ['GTBank']];
+  var rcImgs = ['assets/pf/tr/cx-access.png', 'assets/pf/tr/cx-uba.png', 'assets/pf/tr/cx-stanchart.png', 'assets/pf/tr/cx-optimus.png', 'assets/pf/tr/lg-gtb.png'];
+  var rcHtml = '<div class="cx rc"><div class="rc-card"><div class="rc-h"><span class="rc-mk"><img src="assets/pf/tr/mark-w.png" alt=""></span><b>Unified ledger</b><em>1 FORMAT &middot; 5 SOURCES</em></div>' +
+    '<div class="rc-r"><span>SOURCE</span><div class="rc-v"><span class="rc-lg"><img src="assets/pf/tr/cx-access.png" alt=""></span><b id="rcSrc">Access Bank</b></div></div>' +
+    '<div class="rc-r"><span>AMOUNT</span><div class="rc-v rc-big"><b id="rcAmt">$12,450.00</b></div></div>' +
+    '<div class="rc-r"><span>MATCHED TO</span><div class="rc-v"><b id="rcRef">INV-2041</b></div></div>' +
+    '<div class="rc-r rc-s"><span>STATUS</span><div class="rc-v"><i class="rc-pill" id="rcSt">RECONCILED</i></div></div></div>' +
+    '<div class="rc-ss">' + RC.map(function (x, k) { return '<div class="rc-t' + (k === 0 ? ' on' : '') + '"><span class="rc-lg"><img src="' + rcImgs[k] + '" alt=""></span><span class="rc-tx"><em>STATEMENT &middot; MT940</em><b>' + x[0] + '</b></span></div>'; }).join('') + '</div></div>';
+
   S.push({ bg: '#fff', html:
     '<div class="nw-b"><div class="nw-in tr-s tr-cap"><div class="tr-hd">' + lab('Capabilities') + '<h2>Everything your treasury team needs, connected and working in one place.</h2><p>From the first bank connection to the last reconciled payment, every account, entity and currency runs through one connected workflow.</p></div>' +
     '<div class="tr-capw">' +
     cp(CNX, 'Connect', 'Connect everything.', 'Link your banks, ERPs and payment channels so treasury data flows without manual re-entry.', ['Connect to your banks through SWIFT messaging and direct channels.', 'Streamline the payment journey for any ERP, globally.', 'Bring statements and balances in automatically.']) +
     cp('assets/pf/tr/g1.png', 'See', 'See every balance, live.', 'Bring every bank, entity and currency into one live view of your cash.', ['Watch balances and transactions update as they happen.', 'Slice cash positions by bank, entity and currency.', 'Plan liquidity with what is true now, not last month.']) +
     cp(pwHtml, 'Move', 'Move with control.', 'Pay, collect and convert from one workflow, under your own approvals.', ['Send payments and track every status to settlement.', 'Convert currencies at competitive rates when you need to.', 'Follow your approval chains and limits on every payment.']) +
-    cp('assets/pf/tr/r2.png', 'Control', 'Stay in control.', 'Let matching run on its own and keep a record of every action.', ['Reconcile bank transactions to your records automatically.', 'Set approvals, limits and permissions once.', 'Keep a complete audit trail from request to settlement.']) +
+    cp(rcHtml, 'Control', 'Stay in control.', 'Let matching run on its own and keep a record of every action.', ['Reconcile bank transactions to your records automatically.', 'Set approvals, limits and permissions once.', 'Keep a complete audit trail from request to settlement.']) +
     '</div></div></div>' });
 
   /* 3 benefit cards: a row that scrolls sideways */
