@@ -9,12 +9,12 @@
   /* 1 hero (phone only; desktop uses the header section in the page) */
   S.push({ bg: '#fff', html:
     '<div class="nw-b nw-hero tr-mh"><div class="nw-in">' + eb('Solutions') + '<h1>Treasury Management System</h1>' +
-    '<p>Manage bank accounts, payments, liquidity, and supplier finance in one place with Treasury &amp; Trade OS.</p>' + btn('Book a Treasury Review') +
+    '<p>Manage bank accounts, payments, liquidity, and supplier finance in one place.</p>' + btn('Book a Treasury Review') +
     '<div class="tr-mv"><img src="assets/pf/tr/hero.png" alt=""></div></div></div>' });
   /* 2 one operating system: four capabilities */
   S.push({ bg: '#fff', id: 'os', html:
-    '<div class="nw-b"><div class="nw-in tr-s"><div class="tr-hd"><h2>One operating system for connected banking, finance, and trade workflows.</h2>' +
-    '<p>The OS is where treasury runs. Payments &amp; FX and Payables Financing run on it, through participating banks, payment providers and Financiers.</p></div>' +
+    '<div class="nw-b"><div class="nw-in tr-s"><div class="tr-hd"><h2>One system for connected banking, finance, and trade workflows.</h2>' +
+    '<p>The Treasury Management System is where treasury runs. Payments &amp; FX and Payables Financing run on it, through participating banks, payment providers and Financiers.</p></div>' +
     '<div class="tr-rows">' +
     item('assets/pf/tr/r1.png', 'Multi-Bank Connectivity', 'Connect multiple banks in one place to view balances and statements, and manage payments with greater efficiency and control.') +
     item('assets/pf/tr/r2.png', 'SWIFT for Corporates (MT Messages)', 'Connect with banks via secure SWIFT MT messaging to automate account management and reconciliation.') +

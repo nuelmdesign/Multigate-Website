@@ -55,7 +55,7 @@
     '<div class="nw-hxl">' + eb('How it works') + '<h2>One network for businesses and financial partners</h2><p>Businesses run treasury and trade on the network. Financial partners meet eligible needs.</p></div>' +
     '<div class="nw-hxr"><div class="nw-hxlist">' +
     hx('01', 'Businesses', ['Cash and liquidity across entities', 'Payments, collections and FX', 'Approved supplier payables']) +
-    hx('02', 'Treasury and Trade OS', ['Connects', 'Verify', 'Orchestrate']) +
+    hx('02', 'Treasury Management System', ['Connects', 'Verify', 'Orchestrate']) +
     hx('03', 'Participating Institutions', ['Banks', 'Payment Providers', 'Financiers']) +
     '</div></div></div></div></div>' });
   /* 3 working capital network (light rows) */
