@@ -1,35 +1,68 @@
-/* Multigate Treasury Management System page content (Figma 192:8806). Shared by the desktop (network.js) and phone (network-mobile.js) builds.
-   PF_NETWORK / PF_ARTICLE keep the shape the Network page scripts expect. */
+/* Multigate Treasury Management System page. One structure shared by every solution page:
+   hero, three pinned capabilities, benefit cards, step by step, use cases, closing band.
+   Shared by the desktop (network.js) and phone (network-mobile.js) builds. */
 (function () {
   'use strict';
   var eb = function (t) { return '<div class="nw-eb">' + t + '</div>'; };
   var btn = function (t) { return '<a href="#" class="tr-btn tr-bk"><p>' + t + '</p><i></i></a>'; };
-  var item = function (img, ttl, body) { return '<div class="tr-it"><div class="tr-im"><img src="' + img + '" alt=""></div><div class="tr-tx"><h3>' + ttl + '</h3><p>' + body + '</p></div></div>'; };
+  var lab = function (t) { return '<div class="tr-lab"><i></i>' + t + '</div>'; };
+  var ic = function (p) { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; };
   var S = [];
   /* 1 hero (phone only; desktop uses the header section in the page) */
   S.push({ bg: '#fff', html:
-    '<div class="nw-b nw-hero tr-mh"><div class="nw-in">' + eb('Solutions') + '<h1>Treasury Management System</h1>' +
-    '<p>Manage bank accounts, payments, liquidity, and supplier finance in one place.</p>' + btn('Book a Treasury Review') +
+    '<div class="nw-b nw-hero tr-mh"><div class="nw-in">' + eb('Product') + '<h1>Treasury Management System</h1>' +
+    '<p>Connect your banks and ERPs, see your cash in real time, and pay, collect and convert under your own approvals.</p>' + btn('Book a Treasury Review') +
     '<div class="tr-mv"><img src="assets/pf/tr/hero.png" alt=""></div></div></div>' });
-  /* 2 one operating system: four capabilities */
-  S.push({ bg: '#fff', id: 'os', html:
-    '<div class="nw-b"><div class="nw-in tr-s"><div class="tr-hd"><h2>One system for connected banking, finance, and trade workflows.</h2>' +
-    '<p>The Treasury Management System is where treasury runs. Payments &amp; FX and Payables Financing run on it, through participating banks, payment providers and Financiers.</p></div>' +
-    '<div class="tr-rows">' +
-    item('assets/pf/tr/r1.png', 'Multi-Bank Connectivity', 'Connect multiple banks in one place to view balances and statements, and manage payments with greater efficiency and control.') +
-    item('assets/pf/tr/r2.png', 'SWIFT for Corporates (MT Messages)', 'Connect with banks via secure SWIFT MT messaging to automate account management and reconciliation.') +
-    item('assets/pf/tr/r3.png', 'Cash &amp; Liquidity Management', 'Track real-time cash flows across accounts, optimise liquidity, and make informed decisions with confidence.') +
-    item('assets/pf/tr/r4.png', 'FX Solutions', 'Manage currency risk with competitive rates, instant conversions, and simpler global transactions.') +
-    '</div></div></div>' });
-  /* 3 turn treasury into a strategic partner: three outcomes */
-  var gc = function (img, ttl, body) { return '<div class="tr-gc"><div class="tr-gi"><img src="' + img + '" alt=""></div><div class="tr-gt"><h3>' + ttl + '</h3><p>' + body + '</p></div></div>'; };
+
+  /* 2 capabilities: three panels, the page pins and scrolling moves through them */
+  var cp = function (img, l, ttl, body, on) { return '<div class="tr-cp' + (on ? ' on' : '') + '"><div class="tr-cv"><img src="' + img + '" alt=""></div><div class="tr-ct">' + lab(l) + '<h3>' + ttl + '</h3><p>' + body + '</p></div></div>'; };
   S.push({ bg: '#fff', html:
-    '<div class="nw-b"><div class="nw-in tr-s tr-s3"><div class="tr-hd tr-hd3"><h2>Turn treasury into a strategic partner.</h2></div>' +
-    '<div class="tr-g3">' +
-    gc('assets/pf/tr/g1.png', 'Gain full cash visibility.', 'Empower your treasury with real-time cash visibility. Instantly monitor cash positions, transactions, and liquidity to drive informed decisions on liquidity management, forecasting, and investments.') +
-    gc('assets/pf/tr/g2.png', 'Automate treasury processes.', 'Eliminate manual processes by automating routine tasks like payments, reconciliation, and reporting to boost efficiency, minimize errors, and empower treasury staff for strategic initiatives.') +
-    gc('assets/pf/tr/g3.png', 'Simplify data integration &amp; connectivity.', 'Easily connect source systems and other technologies with standard connectivity to banks, ERPs, payments, and treasury systems.') +
-    '</div>' + '<div class="tr-more">' + '<a href="#" class="tr-btn tr-bk"><p>Learn more</p><i></i></a></div></div></div>' });
+    '<div class="nw-b"><div class="nw-in tr-s tr-cap"><div class="tr-hd"><h2>Everything treasury needs, in one place.</h2><p>From the first bank connection to the last reconciled payment.</p></div>' +
+    '<div class="tr-capw">' +
+    cp('assets/pf/tr/g1.png', 'See', 'See every balance, live.', 'Bring accounts from every bank, entity and currency into one view. Watch cash positions, transactions and liquidity update as they happen, so decisions rest on what is true now.', 1) +
+    cp('assets/pf/tr/g2.png', 'Move', 'Move money with control.', 'Pay, collect and convert from one workflow. Every payment follows your approvals and limits, with a full audit trail from request to settlement.') +
+    cp('assets/pf/tr/g3.png', 'Connect', 'Connect once, work everywhere.', 'Link banks through SWIFT messaging and direct channels, and your ERPs through ready connectors, so data flows in and out without manual re-entry.') +
+    '<div class="tr-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div></div></div>' });
+
+  /* 3 benefit cards: a row that scrolls sideways */
+  var bc = function (p, t, b) { return '<div class="tr-bc"><span class="tr-bi">' + ic(p) + '</span><h3>' + t + '</h3><p>' + b + '</p></div>'; };
+  var arL = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>';
+  var arR = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
+  S.push({ bg: '#fff', html:
+    '<div class="nw-b"><div class="nw-in tr-s tr-ben"><div class="tr-hd"><h2>Built for how treasury teams work.</h2><p>Everything a finance team needs to run cash, payments and controls across banks, entities and currencies.</p></div>' +
+    '<div class="tr-bw"><div class="tr-bs">' +
+    bc('<path d="M3 10 12 4.5 21 10M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>', 'Multi-bank connectivity', 'View balances and statements from every bank in one place, and manage payments with greater efficiency and control.') +
+    bc('<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>', 'SWIFT messaging', 'Connect with banks through secure SWIFT MT messaging to automate account management and reconciliation.') +
+    bc('<path d="M3 20V4M3 20h18M7 15l4-4 3 2.5 5-6"/>', 'Real-time cash position', 'Track cash flows across accounts and entities as they move, and plan liquidity with confidence.') +
+    bc('<path d="M5 8h13l-3.5-3.5M19 16H6l3.5 3.5"/>', 'Payments and FX', 'Pay, collect and convert in one workflow, with competitive rates and clear status at every step.') +
+    bc('<path d="M6 3h8l4 4v14H6z"/><path d="m9 13 2.2 2.2L15.5 11"/>', 'Automated reconciliation', 'Match bank transactions to your records automatically, so teams spend less time gathering data and more time managing cash.') +
+    bc('<path d="M12 3 19 6v6c0 4-3 6.8-7 8.5C8 18.8 5 16 5 12V6z"/><path d="m9 12 2 2 4-4"/>', 'Controls and audit trail', 'Set approvals, limits and permissions once, and keep a complete record of every action.') +
+    '</div><div class="tr-bn"><button type="button" class="tr-ar" data-d="-1" aria-label="Previous">' + arL + '</button><button type="button" class="tr-ar" data-d="1" aria-label="Next">' + arR + '</button></div></div></div></div>' });
+
+  /* 4 step by step: the page pins and each step takes focus in turn */
+  var st = function (n, t, b, on) { return '<div class="tr-si' + (on ? ' on' : '') + '"><span class="tr-sn">' + n + '</span><div class="tr-stx"><b>' + t + '</b><p>' + b + '</p></div></div>'; };
+  S.push({ bg: '#fff', html:
+    '<div class="nw-b"><div class="nw-in tr-s tr-stp"><div class="tr-sl"><h2>Get started, step by step.</h2>' + btn('Book a Treasury Review') + '</div>' +
+    '<div class="tr-sr"><div class="tr-trk"><i class="tr-fill"></i></div><div class="tr-sis">' +
+    st('01', 'Connect', 'Link your banks and ERPs once, through the channels you already use.', 1) +
+    st('02', 'See', 'Watch balances and transactions come together across accounts, entities and currencies.') +
+    st('03', 'Act', 'Pay, collect and convert with your approvals, and let reconciliation run on its own.') +
+    '</div></div></div></div>' });
+
+  /* 5 use cases: tabs */
+  var uc = function (img, tab, ttl, body, on) { return { img: img, tab: tab, ttl: ttl, body: body, on: on }; };
+  var U = [
+    uc('assets/pf/tr/r1.png', 'Group cash', 'Multi-entity cash visibility', 'See cash across subsidiaries, banks and currencies in one view, without waiting on month-end reports.', 1),
+    uc('assets/pf/tr/r2.png', 'Payment operations', 'Payments with fewer touches', 'Send payments through one approved workflow, follow their status end to end, and reconcile automatically.'),
+    uc('assets/pf/tr/r4.png', 'FX and cross-border', 'Convert on your terms', 'Manage currency risk with competitive rates and instant conversions, and keep clear sight of what each transfer costs.'),
+    uc('assets/pf/tr/r3.png', 'Supplier payments', 'Pay suppliers in the currency they expect', 'Send payments to suppliers across markets, and connect to Payables Financing when they want to be paid early.')
+  ];
+  S.push({ bg: '#fff', html:
+    '<div class="nw-b"><div class="nw-in tr-s tr-uc"><div class="tr-uv">' + U.map(function (u) { return '<img class="' + (u.on ? 'on' : '') + '" src="' + u.img + '" alt="">'; }).join('') + '</div>' +
+    '<div class="tr-ur"><h2>Built for every treasury team.</h2><div class="tr-tabs" role="tablist">' + U.map(function (u, i) { return '<button type="button" role="tab" class="' + (u.on ? 'on' : '') + '" data-i="' + i + '">' + u.tab + '</button>'; }).join('') + '</div>' +
+    '<div class="tr-up">' + U.map(function (u) { return '<div class="tr-upi' + (u.on ? ' on' : '') + '"><h3>' + u.ttl + '</h3><p>' + u.body + '</p></div>'; }).join('') + '</div>' +
+    '<div class="tr-bn"><button type="button" class="tr-ar" data-d="-1" aria-label="Previous">' + arL + '</button><button type="button" class="tr-ar" data-d="1" aria-label="Next">' + arR + '</button></div></div></div></div>' });
+
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.tr-bk'); if (!b) return; e.preventDefault(); if (window.__pfBook) window.__pfBook(); });
   window.PF_NETWORK = { sections: S };
   window.PF_ARTICLE = {
