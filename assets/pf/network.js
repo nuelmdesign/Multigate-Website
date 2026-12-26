@@ -373,12 +373,64 @@
       sec[id].style.setProperty('--h', tot + 'px'); sec[id].style.height = tot * S + 'px'; inn(id).style.height = tot + 'px';
     });
   }
-  function layout() { fit(); layoutNav(); artFit(); }
+
+  /* ---------- How it works: the section pins, and scrolling brings each option into focus in turn ---------- */
+  var howPin = null, howList = null, howItems = [], hCur = 0, hTar = 0, hBusy = false, hStep = 180, hHs = 0, hTop = 0, TRAVEL = 1000;
+  function howInit() {
+    var s = sec.nw1; howList = s && $('.nw-hxlist', s); if (!howList) return;
+    howItems = $$('.nw-hxi', s);
+    if (reduce) { s.classList.add('nw-hx-static'); howList = null; return; }
+    howPin = document.createElement('div'); howPin.className = 'pf-pin'; howPin.style.cssText = 'position:relative;z-index:4;background:#fff';
+    s.parentNode.insertBefore(howPin, s); howPin.appendChild(s); s.style.position = 'sticky';
+    howItems.forEach(function (it, i) {
+      it.setAttribute('role', 'button'); it.tabIndex = 0;
+      it.addEventListener('click', function () { howGo(i); });
+      it.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); howGo(i); } });
+    });
+    howPaint();
+  }
+  function howGo(i) {
+    if (!howPin) return;
+    var to = howPin.getBoundingClientRect().top + scrollY - hTop + (i / 2) * TRAVEL;
+    scrollTo({ top: to, behavior: 'smooth' });
+  }
+  function howPaint() {
+    howList.style.transform = 'translate3d(0,' + (-hCur * hStep).toFixed(2) + 'px,0)';
+    howItems.forEach(function (it, i) {
+      var d = i - hCur;
+      it.style.opacity = (d >= 0 ? 1 - .76 * Math.min(1, d) : Math.max(0, 1 + d)).toFixed(3);
+    });
+  }
+  function howTick() {
+    hCur += (hTar - hCur) * .14;
+    if (Math.abs(hTar - hCur) < .002) hCur = hTar;
+    howPaint();
+    hBusy = hCur !== hTar; if (hBusy) requestAnimationFrame(howTick);
+  }
+  function howScroll() {
+    if (!howPin || !hHs) return;
+    var pr = clamp((hTop - howPin.getBoundingClientRect().top) / TRAVEL, 0, 1) * 2;     // 0..2
+    var f = Math.floor(pr), fr = pr - f, t = clamp((fr - .3) / .4, 0, 1);               // hold near each option, change in the middle
+    hTar = Math.min(2, f + t * t * (3 - 2 * t));
+    if (!hBusy) { hBusy = true; requestAnimationFrame(howTick); }
+  }
+  function howLayout() {
+    if (!howPin) return;
+    var phone = matchMedia('(max-width: 767px)').matches;
+    howPin.style.display = phone ? 'none' : '';
+    if (phone) { hHs = 0; return; }
+    hHs = H('nw1') * S; if (!hHs) return;
+    hTop = Math.max(0, (vh - hHs) / 2); sec.nw1.style.top = hTop + 'px';
+    howPin.style.height = (hHs + TRAVEL) + 'px';
+    if (howItems[1]) { var p = howItems[1].offsetTop - howItems[0].offsetTop; if (p > 0) hStep = p; }
+    howScroll();
+  }
+  function layout() { fit(); layoutNav(); artFit(); howLayout(); }
   function reveals() {
     if (reduce) return;
     nws.forEach(function (id, i) {
       var b = inn(id).firstElementChild;
-      $$('h1, h2, .nw-eb, .nw-ch p, .nw-hc, .nw-row, .nw-head > p, .nw-card, .nw-big, .nw-rp, .nw-stats > div, .nw-trio > div, .nw-tbl, .nwx-hd, .nwx-row, .nwx-cg, .nwf-h, .nwf-card', b).forEach(function (n, k) { rise(n, { y: 24, delay: i ? 0 : 120 + k * 90, trigger: i ? n : false }); });
+      $$('h1, h2, .nw-eb, .nw-ch p, .nw-hxl p, .nw-row, .nw-head > p, .nw-card, .nw-big, .nw-rp, .nw-stats > div, .nw-trio > div, .nw-tbl, .nwx-hd, .nwx-row, .nwx-cg, .nwf-h, .nwf-card', b).forEach(function (n, k) { rise(n, { y: 24, delay: i ? 0 : 120 + k * 90, trigger: i ? n : false }); });
     });
   }
 
@@ -390,7 +442,7 @@
     var dy = sy - lastY; lastY = sy;
     nav.classList.toggle('stuck', sy > 24);
     if (menuOpen) { nav.classList.remove('hide'); if (Math.abs(sy - menuY) > 40 && window.__pfCloseMenu) window.__pfCloseMenu(); } else if (sy > 160 && dy > 4) nav.classList.add('hide'); else if (dy < -4 || sy <= 160) nav.classList.remove('hide');
-    parallax();
+    parallax(); howScroll();
     var r = sec.footer.getBoundingClientRect();
   }
 
@@ -410,7 +462,7 @@
     }
   }
   /* ================= boot ================= */
-  render(); pxInit(); buttons(); footerBleed(); footerRebuild(); hoverFx(); megaMenu(); reveals(); layout();
+  render(); howInit(); pxInit(); buttons(); footerBleed(); footerRebuild(); hoverFx(); megaMenu(); reveals(); layout();
   addEventListener('hashchange', function () { render(); layout(); scrollTo(0, 0); update(); });
   addEventListener('scroll', function () { if (!rafPending) { rafPending = true; requestAnimationFrame(function () { rafPending = false; update(); }); } }, { passive: true });
   addEventListener('resize', function () { vh = innerHeight; setTimeout(function () { layout(); update(); }, 30); });

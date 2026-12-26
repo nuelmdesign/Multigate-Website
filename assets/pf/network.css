@@ -319,3 +319,40 @@ div.nw-in .vf-abn { font: 600 20.7px/26.9px "DM Sans", sans-serif; letter-spacin
 .nw-hc .nw-hb span img { width: 20px; height: 20px; }
 .nw-hc .nw-hi { top: 84px; height: 216px; max-width: 80%; }
 @media (max-width: 767px) { #ar-m .nw-hc .nw-hb { left: 20px; } #ar-m .nw-hc .nw-hl { left: 20px; } #ar-m .nw-hc { height: 500px; } #ar-m .nw-hc .nw-hi { top: 84px; height: 216px; } }
+
+/* ---- How it works: header left, options right, one in focus at a time (Figma 189:8360) ---- */
+.nw-hxs { padding-top: 112px; padding-bottom: 112px; }
+.nw-hx { position: relative; width: 1240px; height: 347px; }
+.nw-hxl { position: absolute; left: 0; top: 0; width: 576px; }
+.nw-hxl .nw-eb { display: flex; align-items: center; gap: 12px; font: 500 14px/normal "JetBrains Mono", monospace; letter-spacing: .56px; color: rgba(158,160,164,.82); }
+.nw-hxl .nw-eb::before { content: ""; width: 8px; height: 8px; background: #3375fb; }
+.nw-hxl h2 { margin: 16px 0 0; width: 576px; font: 400 40px/1.2 "PT Serif", serif; letter-spacing: -.72px; color: #000; }
+.nw-hxl p { margin: 20px 0 0; width: 430px; font: 500 18px/1.4 "DM Sans", sans-serif; letter-spacing: -.5px; color: #707070; }
+.nw-hxr { position: absolute; left: 667px; top: 34px; width: 573px; height: 313px; overflow: hidden; }
+.nw-hxlist { display: flex; flex-direction: column; gap: 40px; will-change: transform; }
+.nw-hxi { display: flex; align-items: flex-start; gap: 32px; cursor: pointer; }
+.nw-hxi:nth-child(2) { gap: 26px; } .nw-hxi:nth-child(3) { gap: 30px; }
+.nw-hxn { font: 500 40px/1.1 "DM Sans", sans-serif; letter-spacing: -2px; color: #000; white-space: nowrap; }
+.nw-hxt { width: 274px; display: flex; flex-direction: column; gap: 8px; }
+.nw-hxt b { display: flex; align-items: center; height: 36px; margin-bottom: 8px; font: 400 24px/32px "PT Serif", serif; letter-spacing: -1px; color: #041431; white-space: nowrap; }
+.nw-hxt span { display: flex; align-items: center; gap: 8px; font: 400 16px/24px "DM Sans", sans-serif; letter-spacing: -.16px; color: #707070; white-space: nowrap; }
+.nw-hxt span img { width: 24px; height: 24px; flex: none; }
+.nw-hx-static .nw-hxr { height: auto; overflow: visible; }
+.nw-hx-static .nw-hxi { opacity: 1 !important; }
+@media (max-width: 767px) {
+  #ar-m .nw-hxs { padding: 64px 20px; }
+  #ar-m .nw-hx { width: 100%; height: auto; display: flex; flex-direction: column; gap: 36px; }
+  #ar-m .nw-hxl, #ar-m .nw-hxl h2, #ar-m .nw-hxl p { position: static; width: 100%; }
+  #ar-m .nw-hxl h2 { font-size: 30px; letter-spacing: -.5px; }
+  #ar-m .nw-hxl p { font-size: 16px; }
+  #ar-m .nw-hxr { position: static; width: 100%; height: auto; overflow: visible; }
+  #ar-m .nw-hxlist { transform: none !important; gap: 28px; }
+  #ar-m .nw-hxi { opacity: 1 !important; gap: 20px !important; }
+  #ar-m .nw-hxn { font-size: 32px; }
+  #ar-m .nw-hxt { width: auto; }
+  #ar-m .nw-hxt b { font-size: 22px; }
+  #ar-m .nw-hxt span { white-space: normal; }
+}
+div.nw-in .nw-hxl p { margin: 20px 0 0 !important; }
+div.nw-in .nw-hxl h2 { margin: 16px 0 0 !important; }
+div.nw-in .nw-hxl p { color: #707070 !important; }
