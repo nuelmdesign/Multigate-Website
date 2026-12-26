@@ -3,11 +3,14 @@
 (function () {
   'use strict';
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) [].forEach.call(document.querySelectorAll('.cx-dot'), function (d) { d.remove(); });
   var phone = matchMedia('(max-width: 767px)').matches;
   var root = phone ? document.getElementById('ar-m') : document;
   if (!root) return;
   var $ = function (s, r) { return (r || root).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || root).querySelectorAll(s)); };
+  var fitCx = function () { $$('.cx').forEach(function (x) { var w = x.parentNode.clientWidth; x.style.transform = w && w < 620 ? 'scale(' + (w / 620) + ')' : ''; }); };
+  fitCx(); addEventListener('resize', fitCx); setTimeout(fitCx, 600);
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var pins = [];
 

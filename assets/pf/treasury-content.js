@@ -16,11 +16,25 @@
 
   /* 2 capabilities: stacked rows. Pill tag, short headline, one line, three checks; tinted panel with the visual */
   var chk = '<svg width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="15" fill="#e6ecf4"/><path d="m9.5 15.4 3.7 3.7 7.3-7.6" stroke="#232426" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var cp = function (img, tag, ttl, intro, pts) { return '<div class="tr-cp"><div class="tr-ct"><span class="tr-tag">' + tag + '</span><h3>' + ttl + '</h3><p class="tr-in">' + intro + '</p><ul>' + pts.map(function (t) { return '<li>' + chk + '<span>' + t + '</span></li>'; }).join('') + '</ul></div><div class="tr-cv"><img src="' + img + '" alt=""></div></div>'; };
+  var cp = function (img, tag, ttl, intro, pts) { return '<div class="tr-cp"><div class="tr-ct"><span class="tr-tag">' + tag + '</span><h3>' + ttl + '</h3><p class="tr-in">' + intro + '</p><ul>' + pts.map(function (t) { return '<li>' + chk + '<span>' + t + '</span></li>'; }).join('') + '</ul></div><div class="tr-cv' + (img === CNX ? ' tr-cnx' : '') + '">' + (img === CNX ? cnxHtml : '<img src="' + img + '" alt="">') + '</div></div>'; };
+  var node = function (logo, name, sub, side, ic) { return '<div class="cx-n cx-' + side + '"><span class="cx-lg">' + logo + '</span><span class="cx-tx"><b>' + name + '</b><i>' + sub + '</i></span></div>'; };
+  var img = function (p) { return '<img src="' + p + '" alt="">'; };
+  var gl = function (d) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1362f5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+  var CNX = 'CNX';
+  var cnxHtml = '<div class="cx"><svg class="cx-ln" viewBox="0 0 620 560" fill="none" aria-hidden="true">' +
+    ['M212 112C250 112 250 262 270 262', 'M212 280H258', 'M212 448C250 448 250 298 270 298', 'M408 112C370 112 370 262 350 262', 'M408 280H362', 'M408 448C370 448 370 298 350 298'].map(function (d, i) { return '<path d="' + d + '" stroke="#d3d8e0" stroke-width="1.5"/><circle r="3.5" fill="#1362f5" class="cx-dot"><animateMotion dur="' + (3 + (i % 3) * .5) + 's" begin="' + (i * .45) + 's" repeatCount="indefinite" path="' + (i < 3 ? d : d) + '" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle>'; }).join('') + '</svg>' +
+    node(img('assets/pf/tr/lg-access.png'), 'Access Bank', 'Statement received', 'l') +
+    node(img('assets/pf/tr/lg-zenith.png'), 'Zenith Bank', 'Balances in', 'l') +
+    node(img('assets/pf/tr/lg-gtb.png'), 'GTBank', 'Payment sent', 'l') +
+    node(gl('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/>'), 'Your ERP', 'Payments posted', 'r') +
+    node(gl('<path d="M3 7l9 6 9-6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>'), 'SWIFT messaging', 'MT940 statement', 'r') +
+    node(gl('<path d="M5 12h14M13 6l6 6-6 6"/>'), 'Direct channel', 'Payment status', 'r') +
+    '<div class="cx-hub"><img src="assets/pf/tr/mark.png" alt=""></div>' +
+    '<div class="cx-chip"><i></i>Balances and statements updated</div></div>';
   S.push({ bg: '#fff', html:
     '<div class="nw-b"><div class="nw-in tr-s tr-cap"><div class="tr-hd">' + lab('Capabilities') + '<h2>Everything your treasury team needs, connected and working in one place.</h2><p>From the first bank connection to the last reconciled payment, every account, entity and currency runs through one connected workflow.</p></div>' +
     '<div class="tr-capw">' +
-    cp('assets/pf/tr/g3.png', 'Connect', 'Connect everything.', 'Link your banks, ERPs and payment channels so treasury data flows without manual re-entry.', ['Connect to your banks through SWIFT messaging and direct channels.', 'Streamline the payment journey for any ERP, globally.', 'Bring statements and balances in automatically.']) +
+    cp(CNX, 'Connect', 'Connect everything.', 'Link your banks, ERPs and payment channels so treasury data flows without manual re-entry.', ['Connect to your banks through SWIFT messaging and direct channels.', 'Streamline the payment journey for any ERP, globally.', 'Bring statements and balances in automatically.']) +
     cp('assets/pf/tr/g1.png', 'See', 'See every balance, live.', 'Bring every bank, entity and currency into one live view of your cash.', ['Watch balances and transactions update as they happen.', 'Slice cash positions by bank, entity and currency.', 'Plan liquidity with what is true now, not last month.']) +
     cp('assets/pf/tr/g2.png', 'Move', 'Move with control.', 'Pay, collect and convert from one workflow, under your own approvals.', ['Send payments and track every status to settlement.', 'Convert currencies at competitive rates when you need to.', 'Follow your approval chains and limits on every payment.']) +
     cp('assets/pf/tr/r2.png', 'Control', 'Stay in control.', 'Let matching run on its own and keep a record of every action.', ['Reconcile bank transactions to your records automatically.', 'Set approvals, limits and permissions once.', 'Keep a complete audit trail from request to settlement.']) +

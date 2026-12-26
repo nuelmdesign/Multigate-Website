@@ -33,7 +33,7 @@ div.nw-in .tr-ct p.tr-in { margin: 0; font: 400 18px/28px "DM Sans", sans-serif;
 .tr-ct li span { font: 400 17px/24px "DM Sans", sans-serif; color: #232426; }
 .tr-cv { flex: none; width: 620px; height: 560px; border-radius: 16px; background: #f8f8f8; overflow: hidden; position: relative; }
 .tr-cv img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform 1s cubic-bezier(.23,1,.32,1); }
-@media (hover: hover) and (pointer: fine) { .tr-cp:hover .tr-cv img { transform: scale(1.02); } }
+@media (hover: hover) and (pointer: fine) { .tr-cp:hover .tr-cv > img { transform: scale(1.02); } }
 /* benefit cards (sideways row) */
 .tr-bw { width: 1240px; }
 .tr-bs { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; padding: 2px 0 4px; }
@@ -48,6 +48,28 @@ div.nw-in .tr-bc p { margin: 0; font: 500 16px/24px "DM Sans", sans-serif; color
 .tr-ar:active { transform: scale(.94); }
 .tr-ar[disabled] { opacity: .35; cursor: default; }
 @media (hover: hover) and (pointer: fine) { .tr-ar:not([disabled]):hover { background: #f8f8f8; border-color: #cfd2d8; } }
+
+/* connect widget */
+.cx { position: absolute; inset: 0; }
+.cx-ln { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cx-n { position: absolute; width: 196px; height: 64px; box-sizing: border-box; padding: 0 14px; display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 14px; box-shadow: 0 1px 0 rgba(20,30,50,.04), 0 6px 18px rgba(20,30,50,.06); transition: transform .45s cubic-bezier(.23,1,.32,1), box-shadow .45s cubic-bezier(.23,1,.32,1); }
+.cx-l { left: 16px; } .cx-r { left: 408px; }
+.cx-n:nth-of-type(1) { top: 80px; } .cx-n:nth-of-type(2) { top: 248px; } .cx-n:nth-of-type(3) { top: 416px; }
+.cx-n:nth-of-type(4) { top: 80px; } .cx-n:nth-of-type(5) { top: 248px; } .cx-n:nth-of-type(6) { top: 416px; }
+.cx-lg { flex: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #eef3fd; }
+.tr-cv .cx-lg img { position: static; inset: auto; width: 100%; height: 100%; display: block; object-fit: cover; transform: none; }
+.cx-tx { display: flex; flex-direction: column; min-width: 0; }
+.cx-tx b { font: 500 14px/18px "DM Sans", sans-serif; color: #232426; white-space: nowrap; }
+.cx-tx i { font: 400 12px/16px "DM Sans", sans-serif; font-style: normal; color: #8a8e96; white-space: nowrap; }
+.cx-hub { position: absolute; left: 258px; top: 232px; width: 104px; height: 96px; border-radius: 24px; background: #fff; box-shadow: 0 1px 0 rgba(20,30,50,.04), 0 12px 30px rgba(20,30,50,.10); display: flex; align-items: center; justify-content: center; }
+.cx-hub::before { content: ""; position: absolute; inset: -14px; border-radius: 36px; border: 1px solid rgba(19,98,245,.18); animation: cxPulse 3.6s cubic-bezier(.23,1,.32,1) infinite; }
+.tr-cv .cx-hub img { position: static; inset: auto; width: 58px; height: auto; transform: none; }
+.cx-chip { position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; background: #1362f5; color: #fff; font: 500 14px/20px "DM Sans", sans-serif; padding: 9px 18px 9px 14px; border-radius: 999px; white-space: nowrap; box-shadow: 0 8px 20px rgba(19,98,245,.25); }
+.cx-chip i { width: 8px; height: 8px; border-radius: 50%; background: #fff; display: block; }
+@keyframes cxPulse { 0% { opacity: .9; transform: scale(.92); } 70%, 100% { opacity: 0; transform: scale(1.12); } }
+@media (hover: hover) and (pointer: fine) { .cx-n:hover { transform: translateY(-3px); box-shadow: 0 1px 0 rgba(20,30,50,.04), 0 12px 26px rgba(20,30,50,.10); } }
+@media (prefers-reduced-motion: reduce) { .cx-hub::before { animation: none; opacity: 0; } .cx-n { transition: none; } }
+@media (max-width: 767px) { #ar-m .tr-cnx { height: auto; aspect-ratio: 620 / 560; } #ar-m .cx { inset: auto; left: 0; top: 0; width: 620px; height: 560px; transform-origin: 0 0; } }
 /* step by step (pinned) */
 div.nw-in.tr-stp { padding: 100px; flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; }
 .tr-sl { width: 520px; display: flex; flex-direction: column; align-items: flex-start; gap: 40px; }
