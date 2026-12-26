@@ -20,7 +20,7 @@
   /* type scale: eyebrow 12px, hero headline 54/58 at -0.74px, body 16/24 at 0 */
   function scale(root) {
     if (innerWidth >= 768) (root || document).querySelectorAll('#header h1, #header p').forEach(function (e) {
-      if (e.closest('#ab-nav, #pf-nav')) return;
+      if (e.closest('#ab-nav, #pf-nav') || e.hasAttribute('data-own-type')) return;
       var c = getComputedStyle(e), fs = parseFloat(c.fontSize);
       if (/PT Serif/i.test(c.fontFamily) && fs >= 40 && fs <= 60) {
         e.classList.add('mg-h54'); e.style.setProperty('line-height', '58px', 'important'); e.style.setProperty('font-size', '54px', 'important'); e.style.setProperty('letter-spacing', '-.74px', 'important');

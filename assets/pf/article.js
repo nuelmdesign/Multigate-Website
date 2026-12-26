@@ -269,7 +269,7 @@
       { l: 'Accounts', i: [['Named virtual accounts', 'A dedicated account per customer', 'acct'], ['Cash visibility', 'One live view across your banks', 'eye']] },
       { l: 'Payments', i: [['Payments and FX', 'Collect, convert and pay in Africa', 'swap']] },
       { l: 'Financing', i: [['Payables Financing', 'Get suppliers paid early', 'coin']] },
-      { l: 'Treasury', i: [['Treasury management system', 'Control your money across banks', 'chart']] }] },
+      { l: 'Treasury', i: [['Treasury management system', 'Control your money across banks', 'chart', 'treasury.html']] }] },
     { name: 'Solutions', feat: { img: 'assets/pf/scrollh-8918e.svg', t: 'Pay suppliers early', c: 'Early payment, terms unchanged' }, secs: [
       { l: 'Visibility', i: [['See your cash', 'All your balances in one place', 'eye'], ['Reconcile faster', 'Match payments to invoices', 'doc']] },
       { l: 'Move money', i: [['Pay and collect in Africa', 'Collections, FX and payouts', 'swap'], ['Pay suppliers early', 'Early pay on approved invoices', 'coin']] },

@@ -1,0 +1,51 @@
+/* Treasury Management System page (Figma 192:8806) */
+.tr-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 16px 16px 24px; border-radius: 999px; background: #1362f5; text-decoration: none; overflow: hidden; transition: background-color .25s cubic-bezier(.23,1,.32,1), transform .25s cubic-bezier(.23,1,.32,1); }
+.tr-btn p, div.nw-in .tr-btn p { margin: 0 !important; font: 500 14px/normal "DM Sans", sans-serif !important; color: #fff !important; white-space: nowrap; }
+.tr-btn i { width: 6px; height: 6px; border-radius: 50%; background: #fff; display: block; flex: none; }
+.tr-btn:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .tr-btn:hover { background: #0e54d6; } }
+#header .nwh-l { top: 217px; }
+#header .nwh-l p { max-width: 488px; }
+#header .nwh-l h1 { width: 488px; max-width: 488px; letter-spacing: -2px !important; color: #232426 !important; }
+.tr-hr { background: #f8f8f8; }
+.tr-hr .tr-hi { position: absolute; left: 0; top: 89px; width: 620px; height: auto; max-width: none; animation: trFloat 7s cubic-bezier(.45,0,.55,1) infinite alternate; }
+@keyframes trFloat { from { transform: translateY(8px); } to { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .tr-hr .tr-hi { animation: none; } }
+/* sections */
+div.nw-in.tr-s { padding: 100px; gap: 80px; align-items: center; }
+.tr-hd { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+div.nw-in .tr-hd h2 { margin: 0; width: 671px; font: 400 40px/40px "PT Serif", Georgia, serif; letter-spacing: -.72px; color: #000 !important; text-align: center; }
+div.nw-in .tr-hd p { margin: 0; width: 579px; font: 500 18px/1.4 "DM Sans", sans-serif; letter-spacing: -.6px; color: #76797f !important; text-align: center; }
+.tr-hd3 h2 { width: 462px !important; }
+.tr-rows { display: grid; grid-template-columns: 600px 600px; gap: 40px; width: 1240px; }
+.tr-im { width: 600px; height: 600px; border-radius: 16px; background: #f8f8f8; overflow: hidden; position: relative; }
+.tr-im img, .tr-gi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.23,1,.32,1); }
+.tr-tx { padding: 24px 8px; display: flex; flex-direction: column; gap: 12px; }
+div.nw-in .tr-tx h3 { margin: 0; font: 400 28px/40px "PT Serif", Georgia, serif; letter-spacing: -.56px; color: #232426 !important; }
+div.nw-in .tr-tx p { margin: 0; max-width: 584px; font: 500 16px/24px "DM Sans", sans-serif; color: #76797f !important; }
+.tr-g3 { display: grid; grid-template-columns: repeat(3, 387px); gap: 40px; width: 1240px; align-items: start; }
+.tr-gi { width: 387px; height: 386px; border-radius: 16px; background: #f8f8f8; overflow: hidden; position: relative; }
+.tr-gt { padding: 24px 8px; display: flex; flex-direction: column; gap: 12px; }
+div.nw-in .tr-gt h3 { margin: 0; font: 400 24px/32px "PT Serif", Georgia, serif; letter-spacing: -.48px; color: #232426 !important; }
+div.nw-in .tr-gt p { margin: 0; font: 500 16px/24px "DM Sans", sans-serif; color: #76797f !important; }
+.tr-more { display: flex; justify-content: center; }
+@media (hover: hover) and (pointer: fine) { .tr-it:hover .tr-im img, .tr-gc:hover .tr-gi img { transform: scale(1.025); } }
+@media (prefers-reduced-motion: reduce) { .tr-im img, .tr-gi img { transition: none; } }
+/* phone */
+@media (max-width: 767px) {
+  #ar-m .tr-mh { height: auto; min-height: 0; background: #fff; }
+  #ar-m .nw-hero.tr-mh .nw-in { align-items: flex-start; text-align: left; padding: 112px 20px 48px; gap: 20px; }
+  #ar-m .tr-mh .nw-eb { color: #9ea0a4; }
+  #ar-m .tr-mh h1 { color: #232426 !important; font-size: 40px; line-height: 44px; letter-spacing: -1.2px; }
+  #ar-m .tr-mh p { color: #76797f; font: 500 17px/1.45 "DM Sans", sans-serif; }
+  #ar-m .tr-mv { position: relative; width: 100%; height: 250px; margin-top: 8px; border-radius: 16px; background: #f8f8f8; overflow: hidden; }
+  #ar-m .tr-mv img { position: absolute; left: -24px; top: 36px; width: 520px; max-width: none; height: auto; }
+  #ar-m div.nw-in.tr-s { padding: 56px 20px; gap: 36px; align-items: stretch; }
+  #ar-m div.nw-in .tr-hd h2, #ar-m .tr-hd3 h2 { width: 100% !important; font-size: 30px; line-height: 34px; letter-spacing: -.6px; }
+  #ar-m div.nw-in .tr-hd p { width: 100%; font-size: 16px; }
+  #ar-m .tr-rows, #ar-m .tr-g3 { grid-template-columns: 1fr; width: 100%; gap: 28px; }
+  #ar-m .tr-im { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+  #ar-m .tr-gi { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+  #ar-m div.nw-in .tr-tx h3 { font-size: 24px; line-height: 32px; }
+  #ar-m .tr-more { justify-content: flex-start; }
+}
