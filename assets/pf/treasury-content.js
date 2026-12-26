@@ -17,7 +17,7 @@
   /* 2 capabilities: three panels, the page pins and scrolling moves through them */
   var cp = function (img, l, ttl, body, on) { return '<div class="tr-cp' + (on ? ' on' : '') + '"><div class="tr-cv"><img src="' + img + '" alt=""></div><div class="tr-ct">' + lab(l) + '<h3>' + ttl + '</h3><p>' + body + '</p></div></div>'; };
   S.push({ bg: '#fff', html:
-    '<div class="nw-b"><div class="nw-in tr-s tr-cap"><div class="tr-hd">' + lab('Capabilities') + '<h2>Everything treasury needs, in one place.</h2><p>From the first bank connection to the last reconciled payment.</p></div>' +
+    '<div class="nw-b"><div class="nw-in tr-s tr-cap"><div class="tr-hd">' + lab('Capabilities') + '<h2>Everything your treasury team needs, connected and working in one place.</h2><p>From the first bank connection to the last reconciled payment, every account, entity and currency runs through one connected workflow.</p></div>' +
     '<div class="tr-capw">' +
     cp('assets/pf/tr/g1.png', 'See', 'See every balance, live.', 'Bring accounts from every bank, entity and currency into one view. Watch cash positions, transactions and liquidity update as they happen, so decisions rest on what is true now.', 1) +
     cp('assets/pf/tr/g2.png', 'Move', 'Move money with control.', 'Pay, collect and convert from one workflow. Every payment follows your approvals and limits, with a full audit trail from request to settlement.') +

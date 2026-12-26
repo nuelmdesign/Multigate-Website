@@ -15,7 +15,7 @@
 div.nw-in.tr-s { padding: 100px; gap: 64px; align-items: center; }
 .tr-hd { display: flex; flex-direction: column; align-items: center; gap: 0; text-align: center; }
 div.nw-in .tr-hd h2 { margin: 16px 0 0; width: 820px; max-width: none; font: 400 44px/50px "PT Serif", Georgia, serif; letter-spacing: -1.2px; color: #000 !important; text-align: center; }
-div.nw-in .tr-hd p { margin: 16px 0 0; width: 579px; font: 400 18px/26px "DM Sans", sans-serif; letter-spacing: 0; color: #76797f !important; text-align: center; }
+div.nw-in .tr-hd p { margin: 16px 0 0; width: 680px; font: 400 18px/26px "DM Sans", sans-serif; letter-spacing: 0; color: #76797f !important; text-align: center; }
 .tr-sl .tr-lab, .tr-ur .tr-lab { margin-bottom: -16px; }
 .tr-lab { display: flex; align-items: center; gap: 12px; font: 500 14px/normal "JetBrains Mono", monospace; letter-spacing: .56px; text-transform: uppercase; color: #9ea0a4; }
 .tr-lab i { width: 8px; height: 8px; background: #3375fb; display: block; }
