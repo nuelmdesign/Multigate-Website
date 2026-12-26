@@ -39,7 +39,7 @@
   }
 
   /* ---------- pinned sections ---------- */
-  var cap = $('.tr-cap'), stp = $('.tr-stp');
+  var cap = null, stp = $('.tr-stp');
   if (phone || reduce) { if (cap) cap.classList.add('tr-flat'); if (stp) { $$('.tr-si').forEach(function (s) { s.classList.add('on'); }); } return; }
   var vh = innerHeight, S = 1;
   function mkPin(inner, travel, n, paint) {

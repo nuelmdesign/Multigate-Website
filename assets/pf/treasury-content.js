@@ -14,16 +14,17 @@
     '<p>Modern businesses hold money across banks, entities and currencies. Multigate connects them all, shows your cash in real time, and lets you pay, collect and convert under your own approvals, so your capital keeps working wherever it is.</p>' + btn('Book a Treasury Review') +
     '<div class="tr-mv"><img src="assets/pf/tr/hero.png" alt=""></div></div></div>' });
 
-  /* 2 capabilities: three panels, the page pins and scrolling moves through them */
-  var cp = function (img, l, ttl, body, on) { return '<div class="tr-cp' + (on ? ' on' : '') + '"><div class="tr-cv"><img src="' + img + '" alt=""></div><div class="tr-ct">' + lab(l) + '<h3>' + ttl + '</h3><p>' + body + '</p></div></div>'; };
+  /* 2 capabilities: stacked rows. Pill tag, short headline, one line, three checks; tinted panel with the visual */
+  var chk = '<svg width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="15" fill="#e6ecf4"/><path d="m9.5 15.4 3.7 3.7 7.3-7.6" stroke="#232426" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var cp = function (img, tag, ttl, intro, pts) { return '<div class="tr-cp"><div class="tr-ct"><span class="tr-tag">' + tag + '</span><h3>' + ttl + '</h3><p class="tr-in">' + intro + '</p><ul>' + pts.map(function (t) { return '<li>' + chk + '<span>' + t + '</span></li>'; }).join('') + '</ul></div><div class="tr-cv"><img src="' + img + '" alt=""></div></div>'; };
   S.push({ bg: '#fff', html:
     '<div class="nw-b"><div class="nw-in tr-s tr-cap"><div class="tr-hd">' + lab('Capabilities') + '<h2>Everything your treasury team needs, connected and working in one place.</h2><p>From the first bank connection to the last reconciled payment, every account, entity and currency runs through one connected workflow.</p></div>' +
     '<div class="tr-capw">' +
-    cp('assets/pf/tr/g1.png', 'See', 'See every balance, live.', 'Bring accounts from every bank, entity and currency into one view. Watch cash positions, transactions and liquidity update as they happen, so decisions rest on what is true now.', 1) +
-    cp('assets/pf/tr/g2.png', 'Move', 'Move money with control.', 'Pay, collect and convert from one workflow. Every payment follows your approvals and limits, with a full audit trail from request to settlement.') +
-    cp('assets/pf/tr/g3.png', 'Connect', 'Connect once, work everywhere.', 'Link banks through SWIFT messaging and direct channels, and your ERPs through ready connectors, so data flows in and out without manual re-entry.') +
-    cp('assets/pf/tr/r2.png', 'Control', 'Reconcile and stay in control.', 'Match bank transactions to your records automatically, set approvals, limits and permissions once, and keep a complete audit trail of every action.') +
-    '<div class="tr-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div></div></div>' });
+    cp('assets/pf/tr/g3.png', 'Connect', 'Connect everything.', 'Link your banks, ERPs and payment channels so treasury data flows without manual re-entry.', ['Connect to your banks through SWIFT messaging and direct channels.', 'Streamline the payment journey for any ERP, globally.', 'Bring statements and balances in automatically.']) +
+    cp('assets/pf/tr/g1.png', 'See', 'See every balance, live.', 'Bring every bank, entity and currency into one live view of your cash.', ['Watch balances and transactions update as they happen.', 'Slice cash positions by bank, entity and currency.', 'Plan liquidity with what is true now, not last month.']) +
+    cp('assets/pf/tr/g2.png', 'Move', 'Move with control.', 'Pay, collect and convert from one workflow, under your own approvals.', ['Send payments and track every status to settlement.', 'Convert currencies at competitive rates when you need to.', 'Follow your approval chains and limits on every payment.']) +
+    cp('assets/pf/tr/r2.png', 'Control', 'Stay in control.', 'Let matching run on its own and keep a record of every action.', ['Reconcile bank transactions to your records automatically.', 'Set approvals, limits and permissions once.', 'Keep a complete audit trail from request to settlement.']) +
+    '</div></div></div>' });
 
   /* 3 benefit cards: a row that scrolls sideways */
   var bc = function (p, t, b) { return '<div class="tr-bc"><span class="tr-bi">' + ic(p) + '</span><h3>' + t + '</h3><p>' + b + '</p></div>'; };
