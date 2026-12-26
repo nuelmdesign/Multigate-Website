@@ -17,7 +17,7 @@
   /* 2 capabilities: three panels, the page pins and scrolling moves through them */
   var cp = function (img, l, ttl, body, on) { return '<div class="tr-cp' + (on ? ' on' : '') + '"><div class="tr-cv"><img src="' + img + '" alt=""></div><div class="tr-ct">' + lab(l) + '<h3>' + ttl + '</h3><p>' + body + '</p></div></div>'; };
   S.push({ bg: '#fff', html:
-    '<div class="nw-b"><div class="nw-in tr-s tr-cap"><div class="tr-hd"><h2>Everything treasury needs, in one place.</h2><p>From the first bank connection to the last reconciled payment.</p></div>' +
+    '<div class="nw-b"><div class="nw-in tr-s tr-cap"><div class="tr-hd">' + lab('Treasury Management System') + '<h2>Everything treasury needs, in one place.</h2><p>From the first bank connection to the last reconciled payment.</p></div>' +
     '<div class="tr-capw">' +
     cp('assets/pf/tr/g1.png', 'See', 'See every balance, live.', 'Bring accounts from every bank, entity and currency into one view. Watch cash positions, transactions and liquidity update as they happen, so decisions rest on what is true now.', 1) +
     cp('assets/pf/tr/g2.png', 'Move', 'Move money with control.', 'Pay, collect and convert from one workflow. Every payment follows your approvals and limits, with a full audit trail from request to settlement.') +
@@ -30,7 +30,7 @@
   var arL = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>';
   var arR = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
   S.push({ bg: '#fff', html:
-    '<div class="nw-b"><div class="nw-in tr-s tr-ben"><div class="tr-hd"><h2>Built for how treasury teams work.</h2><p>Everything a finance team needs to run cash, payments and controls across banks, entities and currencies.</p></div>' +
+    '<div class="nw-b"><div class="nw-in tr-s tr-ben"><div class="tr-hd">' + lab('Built for treasury teams') + '<h2>Built for how treasury teams work.</h2><p>Everything a finance team needs to run cash, payments and controls across banks, entities and currencies.</p></div>' +
     '<div class="tr-bw"><div class="tr-bs">' +
     bc('<path d="M3 10 12 4.5 21 10M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>', 'Multi-bank connectivity', 'View balances and statements from every bank in one place, and manage payments with greater efficiency and control.') +
     bc('<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>', 'SWIFT messaging', 'Connect with banks through secure SWIFT MT messaging to automate account management and reconciliation.') +
@@ -43,7 +43,7 @@
   /* 4 step by step: the page pins and each step takes focus in turn */
   var st = function (n, t, b, on) { return '<div class="tr-si' + (on ? ' on' : '') + '"><span class="tr-sn">' + n + '</span><div class="tr-stx"><b>' + t + '</b><p>' + b + '</p></div></div>'; };
   S.push({ bg: '#fff', html:
-    '<div class="nw-b"><div class="nw-in tr-s tr-stp"><div class="tr-sl"><h2>Get started, step by step.</h2>' + btn('Book a Treasury Review') + '</div>' +
+    '<div class="nw-b"><div class="nw-in tr-s tr-stp"><div class="tr-sl">' + lab('Get started') + '<h2>Get started, step by step.</h2>' + btn('Book a Treasury Review') + '</div>' +
     '<div class="tr-sr"><div class="tr-trk"><i class="tr-fill"></i></div><div class="tr-sis">' +
     st('01', 'Connect', 'Link your banks and ERPs once, through the channels you already use.', 1) +
     st('02', 'See', 'Watch balances and transactions come together across accounts, entities and currencies.') +
@@ -60,7 +60,7 @@
   ];
   S.push({ bg: '#fff', html:
     '<div class="nw-b"><div class="nw-in tr-s tr-uc"><div class="tr-uv">' + U.map(function (u) { return '<img class="' + (u.on ? 'on' : '') + '" src="' + u.img + '" alt="">'; }).join('') + '</div>' +
-    '<div class="tr-ur"><h2>Built for every treasury team.</h2><div class="tr-tabs" role="tablist">' + U.map(function (u, i) { return '<button type="button" role="tab" class="' + (u.on ? 'on' : '') + '" data-i="' + i + '">' + u.tab + '</button>'; }).join('') + '</div>' +
+    '<div class="tr-ur">' + lab('Use cases') + '<h2>Built for every treasury team.</h2><div class="tr-tabs" role="tablist">' + U.map(function (u, i) { return '<button type="button" role="tab" class="' + (u.on ? 'on' : '') + '" data-i="' + i + '">' + u.tab + '</button>'; }).join('') + '</div>' +
     '<div class="tr-up">' + U.map(function (u) { return '<div class="tr-upi' + (u.on ? ' on' : '') + '"><h3>' + u.ttl + '</h3><p>' + u.body + '</p></div>'; }).join('') + '</div>' +
     '<div class="tr-bn"><button type="button" class="tr-ar" data-d="-1" aria-label="Previous">' + arL + '</button><button type="button" class="tr-ar" data-d="1" aria-label="Next">' + arR + '</button></div></div></div></div>' });
 
