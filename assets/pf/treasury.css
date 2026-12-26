@@ -4,9 +4,9 @@
 .tr-btn i { width: 6px; height: 6px; border-radius: 50%; background: #fff; display: block; flex: none; }
 .tr-btn:active { transform: scale(.97); }
 @media (hover: hover) and (pointer: fine) { .tr-btn:hover { background: #0e54d6; } }
-#header .nwh-l { top: 217px; }
-#header .nwh-l p { max-width: 488px; }
-#header .nwh-l h1 { width: 488px; max-width: 488px; letter-spacing: -2px !important; color: #232426 !important; }
+#header .nwh-l { top: 170px; }
+#header .nwh-l p { max-width: 520px; }
+#header .nwh-l h1 { width: 520px; max-width: 520px; letter-spacing: -2px !important; color: #232426 !important; }
 .tr-hr { background: #f8f8f8; }
 .tr-hr .tr-hi { position: absolute; left: 0; top: 89px; width: 620px; height: auto; max-width: none; animation: trFloat 7s cubic-bezier(.45,0,.55,1) infinite alternate; }
 @keyframes trFloat { from { transform: translateY(8px); } to { transform: translateY(-8px); } }

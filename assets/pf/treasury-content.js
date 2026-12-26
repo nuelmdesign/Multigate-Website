@@ -10,14 +10,14 @@
   var S = [];
   /* 1 hero (phone only; desktop uses the header section in the page) */
   S.push({ bg: '#fff', html:
-    '<div class="nw-b nw-hero tr-mh"><div class="nw-in">' + eb('Product') + '<h1>Treasury Management System</h1>' +
-    '<p>Connect your banks and ERPs, see your cash in real time, and pay, collect and convert under your own approvals.</p>' + btn('Book a Treasury Review') +
+    '<div class="nw-b nw-hero tr-mh"><div class="nw-in">' + eb('Treasury Management System') + '<h1>See all your cash.<br>Move it with control.</h1>' +
+    '<p>Modern businesses hold money across banks, entities and currencies. Multigate connects them all, shows your cash in real time, and lets you pay, collect and convert under your own approvals, so your capital keeps working wherever it is.</p>' + btn('Book a Treasury Review') +
     '<div class="tr-mv"><img src="assets/pf/tr/hero.png" alt=""></div></div></div>' });
 
   /* 2 capabilities: three panels, the page pins and scrolling moves through them */
   var cp = function (img, l, ttl, body, on) { return '<div class="tr-cp' + (on ? ' on' : '') + '"><div class="tr-cv"><img src="' + img + '" alt=""></div><div class="tr-ct">' + lab(l) + '<h3>' + ttl + '</h3><p>' + body + '</p></div></div>'; };
   S.push({ bg: '#fff', html:
-    '<div class="nw-b"><div class="nw-in tr-s tr-cap"><div class="tr-hd">' + lab('Treasury Management System') + '<h2>Everything treasury needs, in one place.</h2><p>From the first bank connection to the last reconciled payment.</p></div>' +
+    '<div class="nw-b"><div class="nw-in tr-s tr-cap"><div class="tr-hd">' + lab('Capabilities') + '<h2>Everything treasury needs, in one place.</h2><p>From the first bank connection to the last reconciled payment.</p></div>' +
     '<div class="tr-capw">' +
     cp('assets/pf/tr/g1.png', 'See', 'See every balance, live.', 'Bring accounts from every bank, entity and currency into one view. Watch cash positions, transactions and liquidity update as they happen, so decisions rest on what is true now.', 1) +
     cp('assets/pf/tr/g2.png', 'Move', 'Move money with control.', 'Pay, collect and convert from one workflow. Every payment follows your approvals and limits, with a full audit trail from request to settlement.') +
