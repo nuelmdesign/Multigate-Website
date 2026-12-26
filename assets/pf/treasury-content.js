@@ -20,8 +20,8 @@
   /* Connect visual: Multigate at the centre, banks, ERPs and SWIFT around it. Logos only. */
   var CNX = 'CNX';
   var tiles = [
-    ['assets/pf/tr/cx-sap.png', 'SAP', 'sap'], ['assets/pf/tr/cx-access.png', 'Access Bank', 'bank'], ['assets/pf/tr/cx-dynamics.png', 'Microsoft Dynamics', 'dyn'], ['assets/pf/tr/cx-zenith.png', 'Zenith Bank', 'bank'],
-    ['assets/pf/tr/cx-oracle.png', 'Oracle', 'ora'], ['assets/pf/tr/cx-uba.png', 'UBA', 'uba'], ['SWIFT', 'SWIFT', 'swift'], ['assets/pf/tr/lg-gtb.png', 'GTBank', 'bank']
+    ['assets/pf/tr/cx-sap.png', 'SAP', 'sap'], ['assets/pf/tr/cx-access.png', 'Access Bank', 'bank'], ['assets/pf/tr/cx-dynamics.png', 'Microsoft Dynamics', 'dyn'], ['assets/pf/tr/cx-optimus.png', 'Optimus Bank', 'opt'],
+    ['assets/pf/tr/cx-oracle.png', 'Oracle', 'ora'], ['assets/pf/tr/cx-uba.png', 'UBA', 'uba'], ['assets/pf/tr/cx-swift.png', 'SWIFT', 'swift'], ['assets/pf/tr/cx-stanchart.png', 'Standard Chartered', 'sc']
   ];
   var cnxHtml = (function () {
     var cx = 310, cy = 280, rx = 214, ry = 190, ln = '', tl = '';

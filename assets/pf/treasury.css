@@ -57,6 +57,9 @@ div.nw-in .tr-bc p { margin: 0; font: 500 16px/24px "DM Sans", sans-serif; color
 .tr-cv .cx-bank img { max-width: 62px; max-height: 62px; }
 .tr-cv .cx-uba img { max-width: 56px; max-height: 56px; border-radius: 12px; }
 .tr-cv .cx-dyn img { max-height: 54px; }
+.tr-cv .cx-opt img { max-width: 62px; max-height: 46px; }
+.tr-cv .cx-sc img { max-width: 44px; max-height: 58px; }
+.tr-cv .cx-swift img { max-width: 58px; max-height: 58px; }
 .cx-sw { font: 700 21px/1 "DM Sans", sans-serif; letter-spacing: 1.5px; color: #1b1b1d; }
 .cx-hub { position: absolute; left: 246px; top: 216px; width: 128px; height: 128px; border-radius: 32px; background: #050b1a; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 34px rgba(5,11,26,.22); }
 .cx-hub::before { content: ""; position: absolute; inset: -14px; border-radius: 44px; border: 1px solid rgba(5,11,26,.14); animation: cxPulse 3.6s cubic-bezier(.23,1,.32,1) infinite; }
