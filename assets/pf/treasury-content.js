@@ -16,7 +16,7 @@
 
   /* 2 capabilities: stacked rows. Pill tag, short headline, one line, three checks; tinted panel with the visual */
   var chk = '<svg width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="15" fill="#e6ecf4"/><path d="m9.5 15.4 3.7 3.7 7.3-7.6" stroke="#232426" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var cp = function (img, tag, ttl, intro, pts) { return '<div class="tr-cp"><div class="tr-ct"><span class="tr-tag">' + tag + '</span><h3>' + ttl + '</h3><p class="tr-in">' + intro + '</p><ul>' + pts.map(function (t) { return '<li>' + chk + '<span>' + t + '</span></li>'; }).join('') + '</ul></div><div class="tr-cv' + (img === CNX ? ' tr-cnx' : '') + '">' + (img === CNX ? cnxHtml : '<img src="' + img + '" alt="">') + '</div></div>'; };
+  var cp = function (img, tag, ttl, intro, pts) { return '<div class="tr-cp"><div class="tr-ct"><span class="tr-tag">' + tag + '</span><h3>' + ttl + '</h3><p class="tr-in">' + intro + '</p><ul>' + pts.map(function (t) { return '<li>' + chk + '<span>' + t + '</span></li>'; }).join('') + '</ul></div><div class="tr-cv' + (img === CNX || img.charAt(0) === '<' ? ' tr-cnx' : '') + '">' + (img === CNX ? cnxHtml : img.charAt(0) === '<' ? img : '<img src="' + img + '" alt="">') + '</div></div>'; };
   /* Connect visual: Multigate at the centre, banks, ERPs and SWIFT around it. Logos only. */
   var CNX = 'CNX';
   var tiles = [
@@ -33,12 +33,23 @@
     return '<div class="cx"><svg class="cx-ln" viewBox="0 0 620 560" fill="none" aria-hidden="true">' + ln + '</svg>' + tl + '<div class="cx-hub"><img src="assets/pf/tr/mark-w.png" alt="Multigate"></div></div>';
   })();
 
+  /* Move visual: payments table with approval status and ERP sync */
+  var cloud = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"/></svg>';
+  var prow = function (ini, col, name, how, amt, st, cls, sync, extra) { return '<div class="pw-r' + (extra || '') + '"><div class="pw-c1"><span class="pw-av" style="background:' + col + '">' + ini + '</span><span class="pw-nm"><b>' + name + '</b><i>' + how + '</i></span></div><div class="pw-c2">' + amt + '</div><div class="pw-c3">' + st + '</div><div class="pw-c4">' + sync + '</div></div>'; };
+  var pwHtml = '<div class="cx pw"><div class="pw-card"><div class="pw-k">Payables</div><div class="pw-t">Payments</div>' +
+    '<div class="pw-tabs"><span class="on">Payments<em>3</em></span><span>Collections<em>2</em></span></div>' +
+    '<div class="pw-h"><div class="pw-c1">Payment</div><div class="pw-c2">Amount</div><div class="pw-c3">Status</div><div class="pw-c4">ERP sync</div></div>' +
+    prow('NS', '#b9d3c0', 'Northwind Supplies', 'SWIFT transfer', '$20,000', '<span class="pw-st pw-a"><u>In approval</u><u class="pw-b">Approved</u></span>', '', '<span class="pw-sy pw-q">' + cloud + '</span><span class="pw-sy pw-ok pw-late">' + cloud + 'Posted to ERP</span>', ' pw-live') +
+    prow('SC', '#f5c3a6', 'Summit Logistics', 'Local transfer', '$1,696', '<span class="pw-st pw-ok"><u>Settled</u></span>', '', '<span class="pw-sy pw-ok">' + cloud + 'Posted to ERP</span>') +
+    prow('BC', '#c4d0f2', 'Beta Components', 'SWIFT transfer', '$8,000', '<span class="pw-st pw-ok"><u>Settled</u></span>', '', '<span class="pw-sy pw-ok">' + cloud + 'Posted to ERP</span>') +
+    '</div></div>';
+
   S.push({ bg: '#fff', html:
     '<div class="nw-b"><div class="nw-in tr-s tr-cap"><div class="tr-hd">' + lab('Capabilities') + '<h2>Everything your treasury team needs, connected and working in one place.</h2><p>From the first bank connection to the last reconciled payment, every account, entity and currency runs through one connected workflow.</p></div>' +
     '<div class="tr-capw">' +
     cp(CNX, 'Connect', 'Connect everything.', 'Link your banks, ERPs and payment channels so treasury data flows without manual re-entry.', ['Connect to your banks through SWIFT messaging and direct channels.', 'Streamline the payment journey for any ERP, globally.', 'Bring statements and balances in automatically.']) +
     cp('assets/pf/tr/g1.png', 'See', 'See every balance, live.', 'Bring every bank, entity and currency into one live view of your cash.', ['Watch balances and transactions update as they happen.', 'Slice cash positions by bank, entity and currency.', 'Plan liquidity with what is true now, not last month.']) +
-    cp('assets/pf/tr/g2.png', 'Move', 'Move with control.', 'Pay, collect and convert from one workflow, under your own approvals.', ['Send payments and track every status to settlement.', 'Convert currencies at competitive rates when you need to.', 'Follow your approval chains and limits on every payment.']) +
+    cp(pwHtml, 'Move', 'Move with control.', 'Pay, collect and convert from one workflow, under your own approvals.', ['Send payments and track every status to settlement.', 'Convert currencies at competitive rates when you need to.', 'Follow your approval chains and limits on every payment.']) +
     cp('assets/pf/tr/r2.png', 'Control', 'Stay in control.', 'Let matching run on its own and keep a record of every action.', ['Reconcile bank transactions to your records automatically.', 'Set approvals, limits and permissions once.', 'Keep a complete audit trail from request to settlement.']) +
     '</div></div></div>' });
 
