@@ -76,7 +76,7 @@ div.nw-in .tr-bc p { margin: 0; font: 500 16px/24px "DM Sans", sans-serif; color
 .pw-tabs span { font: 400 15px/20px "DM Sans", sans-serif; color: #8a8e96; padding: 0 0 10px; display: flex; align-items: center; gap: 8px; border-bottom: 2px solid transparent; }
 .pw-tabs span.on { color: #111214; border-bottom-color: #111214; }
 .pw-tabs em { font-style: normal; font-size: 12px; background: #f0f1f3; border-radius: 999px; min-width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; color: #4a4d53; }
-.pw-h, .pw-r { display: grid; grid-template-columns: 204px 84px 124px 160px; align-items: center; }
+.pw-h, .pw-r { display: grid; grid-template-columns: 204px 86px 134px 130px; align-items: center; }
 .pw-h { height: 38px; border: 1px solid #eef0f2; border-right: 0; font: 400 13px/16px "DM Sans", sans-serif; color: #8a8e96; }
 .pw-h > div { padding-left: 14px; }
 .pw-h .pw-c2 { font: 400 13px/16px "DM Sans", sans-serif; color: #8a8e96; text-align: left; padding-right: 0; }
@@ -92,10 +92,15 @@ div.nw-in .tr-bc p { margin: 0; font: 500 16px/24px "DM Sans", sans-serif; color
 .pw-st u { text-decoration: none; display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 6px; font: 500 13px/1 "DM Sans", sans-serif; background: #eeeeef; color: #3a3c40; white-space: nowrap; }
 .pw-st.pw-ok u { background: #e5f4e9; color: #1b7a3a; }
 .pw-st u.pw-b { position: absolute; left: 0; top: 0; background: #e5f4e9; color: #1b7a3a; opacity: 0; }
+.pw-ap { display: inline-flex; align-items: center; gap: 4px; }
+.pw-ap i { width: 8px; height: 8px; border-radius: 50%; background: #dfe2e6; display: block; }
+.pw-ap i.on { background: #1362f5; }
+.pw-ap b { font: 500 13px/18px "DM Sans", sans-serif; color: #3a3c40; margin-left: 6px; white-space: nowrap; }
 .pw-sy { display: inline-flex; align-items: center; gap: 8px; font: 500 13px/18px "DM Sans", sans-serif; color: #1b7a3a; white-space: nowrap; }
 .pw-sy.pw-q { color: #9a9ea6; }
 .pw-live .pw-sy { position: absolute; left: 14px; top: 50%; margin-top: -9px; }
-.pw-live .pw-c4 { position: relative; height: 100%; }
+.pw-live .pw-c3, .pw-live .pw-c4 { position: relative; height: 100%; }
+.pw-live .pw-st { position: absolute; left: 14px; top: 50%; margin-top: -13px; }
 .pw-live .pw-late { opacity: 0; }
 .pw-live .pw-st u:first-child { animation: pwA 8s ease-in-out infinite; }
 .pw-live .pw-st u.pw-b { animation: pwB 8s ease-in-out infinite; }

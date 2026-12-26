@@ -35,13 +35,15 @@
 
   /* Move visual: payments table with approval status and ERP sync */
   var cloud = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"/></svg>';
-  var prow = function (ini, col, name, how, amt, st, cls, sync, extra) { return '<div class="pw-r' + (extra || '') + '"><div class="pw-c1"><span class="pw-av" style="background:' + col + '">' + ini + '</span><span class="pw-nm"><b>' + name + '</b><i>' + how + '</i></span></div><div class="pw-c2">' + amt + '</div><div class="pw-c3">' + st + '</div><div class="pw-c4">' + sync + '</div></div>'; };
+  var dots = function (n, t) { var o = ''; for (var k = 0; k < t; k++) o += '<i class="' + (k < n ? 'on' : '') + '"></i>'; return o; };
+  var ap = function (n, t) { return '<span class="pw-ap">' + dots(n, t) + '<b>' + n + ' of ' + t + '</b></span>'; };
+  var prow = function (ini, col, name, sub, amt, apHtml, stHtml, extra) { return '<div class="pw-r' + (extra || '') + '"><div class="pw-c1"><span class="pw-av" style="background:' + col + '">' + ini + '</span><span class="pw-nm"><b>' + name + '</b><i>' + sub + '</i></span></div><div class="pw-c2">' + amt + '</div><div class="pw-c3">' + apHtml + '</div><div class="pw-c4">' + stHtml + '</div></div>'; };
   var pwHtml = '<div class="cx pw"><div class="pw-card"><div class="pw-k">Payables</div><div class="pw-t">Payments</div>' +
     '<div class="pw-tabs"><span class="on">Payments<em>3</em></span><span>Collections<em>2</em></span></div>' +
-    '<div class="pw-h"><div class="pw-c1">Payment</div><div class="pw-c2">Amount</div><div class="pw-c3">Status</div><div class="pw-c4">ERP sync</div></div>' +
-    prow('NS', '#b9d3c0', 'Northwind Supplies', 'SWIFT transfer', '$20,000', '<span class="pw-st pw-a"><u>In approval</u><u class="pw-b">Approved</u></span>', '', '<span class="pw-sy pw-q">' + cloud + '</span><span class="pw-sy pw-ok pw-late">' + cloud + 'Posted to ERP</span>', ' pw-live') +
-    prow('SC', '#f5c3a6', 'Summit Logistics', 'Local transfer', '$1,696', '<span class="pw-st pw-ok"><u>Settled</u></span>', '', '<span class="pw-sy pw-ok">' + cloud + 'Posted to ERP</span>') +
-    prow('BC', '#c4d0f2', 'Beta Components', 'SWIFT transfer', '$8,000', '<span class="pw-st pw-ok"><u>Settled</u></span>', '', '<span class="pw-sy pw-ok">' + cloud + 'Posted to ERP</span>') +
+    '<div class="pw-h"><div class="pw-c1">Entity</div><div class="pw-c2">Amount</div><div class="pw-c3">Approvals</div><div class="pw-c4">Status</div></div>' +
+    prow('NG', '#b9d3c0', 'Nigeria Ltd', 'Operating account', '$20,000', '<span class="pw-sy pw-q">' + ap(2, 3) + '</span><span class="pw-sy pw-late">' + ap(3, 3) + '</span>', '<span class="pw-st"><u>Processing</u><u class="pw-b">Completed</u></span>', ' pw-live') +
+    prow('KE', '#f5c3a6', 'Kenya Ltd', 'Collections account', '$1,696', ap(2, 2), '<span class="pw-st pw-ok"><u>Completed</u></span>') +
+    prow('GH', '#c4d0f2', 'Ghana Ltd', 'Operating account', '$8,000', ap(3, 3), '<span class="pw-st pw-ok"><u>Completed</u></span>') +
     '</div></div>';
 
   S.push({ bg: '#fff', html:
