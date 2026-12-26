@@ -26,9 +26,9 @@
   S.push({ bg: '#fff', html:
     '<div class="nw-b"><div class="nw-in tr-s tr-s3"><div class="tr-hd tr-hd3"><h2>Turn treasury into a strategic partner.</h2></div>' +
     '<div class="tr-g3">' +
-    gc('assets/pf/tr/g1.png', 'Gain 100% cash visibility.', 'Empower your treasury with real-time cash visibility. Instantly monitor cash positions, transactions, and liquidity to drive informed decisions on liquidity management, forecasting, and investments.') +
+    gc('assets/pf/tr/g1.png', 'Gain full cash visibility.', 'Empower your treasury with real-time cash visibility. Instantly monitor cash positions, transactions, and liquidity to drive informed decisions on liquidity management, forecasting, and investments.') +
     gc('assets/pf/tr/g2.png', 'Automate treasury processes.', 'Eliminate manual processes by automating routine tasks like payments, reconciliation, and reporting to boost efficiency, minimize errors, and empower treasury staff for strategic initiatives.') +
-    gc('assets/pf/tr/g3.png', 'Simplify data integration &amp; connectivity.', 'Easily connect source systems and other technologies with standard connectivity to over 10,000 banks, ERPs, payments, and treasury systems.') +
+    gc('assets/pf/tr/g3.png', 'Simplify data integration &amp; connectivity.', 'Easily connect source systems and other technologies with standard connectivity to banks, ERPs, payments, and treasury systems.') +
     '</div>' + '<div class="tr-more">' + '<a href="#" class="tr-btn tr-bk"><p>Learn more</p><i></i></a></div></div></div>' });
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.tr-bk'); if (!b) return; e.preventDefault(); if (window.__pfBook) window.__pfBook(); });
   window.PF_NETWORK = { sections: S };
