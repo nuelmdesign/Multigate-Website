@@ -270,7 +270,7 @@
       { l: 'Use cases', i: [['Corporates', 'Banks, payments and financing', 'brief'], ['Financiers', 'Fund invoices buyers have approved', 'coin'], ['Banks', 'ERP connectivity and ISO 20022', 'bank'], ['Financial Institutions', 'Collections and payouts via one API', 'users']] }] },
     { name: 'Network', link: 'network.html', secs: [] },
     { name: 'Company', secs: [
-      { l: 'Company', i: [['About us', 'Who we are and why we exist', 'users', 'about.html'], ['Careers', 'Join the team', 'brief', 'careers.html'], ['Leadership', 'The people building the network', 'users', 'about.html'], ['Licences and Regulations', 'Licences, certifications, security', 'shield', 'licences.html'], ['Contact us', 'Talk to the team', 'doc']] }] },
+      { l: 'Company', i: [['About us', 'Who we are and why we exist', 'users', 'about.html'], ['Careers', 'Join the team', 'brief', 'careers.html'], ['Leadership', 'The people building the network', 'users', 'about.html#crew'], ['Licences and Regulations', 'Licences, certifications, security', 'shield', 'licences.html'], ['Contact us', 'Talk to the team', 'doc']] }] },
     { name: 'Resources', secs: [
       { l: 'Resources', i: [['News and Insights', 'News, analysis and expert views', 'doc', 'blog.html'], ['API', 'Build on Multigate', 'swap']] }] }
   ];
@@ -494,4 +494,13 @@
   addEventListener('scroll', function () { if (!rafPending) { rafPending = true; requestAnimationFrame(function () { rafPending = false; update(); }); } }, { passive: true });
   addEventListener('resize', function () { vh = innerHeight; setTimeout(function () { layout(); update(); }, 30); });
   setTimeout(function () { layout(); update(); }, 80); update();
+})();
+
+/* arriving with #crew (menu: Leadership) lands on the team section once the page has laid itself out */
+(function () {
+  if (location.hash !== '#crew') return;
+  var go = function () { var e = document.getElementById('ab-team') || document.getElementById('crew'); if (!e) return; var top = e.getBoundingClientRect().top + scrollY - (document.getElementById('pm-nav') ? 60 : 80); scrollTo(0, top); };
+  [500, 1200, 2200].forEach(function (t) { setTimeout(go, t); });
+  var cancel = function () { removeEventListener('wheel', cancel); removeEventListener('touchstart', cancel); };
+  ['wheel', 'touchstart'].forEach(function (ev) { addEventListener(ev, function () { go = function () {}; }, { passive: true, once: true }); });
 })();

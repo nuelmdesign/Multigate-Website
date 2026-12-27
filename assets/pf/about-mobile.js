@@ -153,3 +153,12 @@
     $$('.pm-rv').forEach(function (n) { io.observe(n); });
   } else $$('.pm-rv').forEach(function (n) { n.classList.add('in'); });
 })();
+
+/* arriving with #crew (menu: Leadership) lands on the team section once the page has laid itself out */
+(function () {
+  if (location.hash !== '#crew') return;
+  var go = function () { var e = document.getElementById('ab-team') || document.getElementById('crew'); if (!e) return; var top = e.getBoundingClientRect().top + scrollY - (document.getElementById('pm-nav') ? 60 : 80); scrollTo(0, top); };
+  [500, 1200, 2200].forEach(function (t) { setTimeout(go, t); });
+  var cancel = function () { removeEventListener('wheel', cancel); removeEventListener('touchstart', cancel); };
+  ['wheel', 'touchstart'].forEach(function (ev) { addEventListener(ev, function () { go = function () {}; }, { passive: true, once: true }); });
+})();
