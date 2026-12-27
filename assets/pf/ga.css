@@ -42,9 +42,10 @@
 .ga-v1 .ga-card .r span.s { font: 400 12px/1 "DM Sans", sans-serif; color: #1c7a43; display: flex; align-items: center; gap: 6px; }
 
 /* row 2: in and out */
-.ga-v2 .ga-card.m { left: 48px; top: 64px; width: 504px; height: 428px; }
-.ga-v2 .top { padding: 26px 28px 0; display: flex; justify-content: space-between; align-items: flex-start; }
-.ga-v2 .top .bl { font: 500 36px/1 "DM Sans", sans-serif; letter-spacing: -1.2px; margin-top: 12px; }
+.ga-v2 .ga-card.m, .ga-v5 .ga-card.m { left: 48px; top: 64px; width: 504px; height: 428px; }
+.ga-v5 .ga-card.m { height: 396px; }
+.ga-v2 .top, .ga-v5 .top { padding: 26px 28px 0; display: flex; justify-content: space-between; align-items: flex-start; }
+.ga-v2 .top .bl, .ga-v5 .top .bl { font: 500 36px/1 "DM Sans", sans-serif; letter-spacing: -1.2px; margin-top: 12px; }
 .ga-v2 .seg { display: flex; padding: 3px; background: #f1f3f6; border-radius: 999px; }
 .ga-v2 .seg span { padding: 7px 14px; border-radius: 999px; font: 500 12.5px/1 "DM Sans", sans-serif; color: #7b7f86; }
 .ga-v2 .seg span.on { background: #fff; color: #232426; box-shadow: 0 1px 3px rgba(20,30,50,.1); }
@@ -107,7 +108,7 @@
 .ga-f4 .hd b { font: 500 15px/1 "DM Sans", sans-serif; }
 
 @media (hover: hover) and (pointer: fine) {
-  .tr-cv:hover .ga-v1 .ga-card:nth-child(odd), .tr-cv:hover .ga-v2 .ga-card { transform: translateY(-3px); }
+  .tr-cv:hover .ga-v1 .ga-card:nth-child(odd), .tr-cv:hover .ga-v2 .ga-card, .tr-cv:hover .ga-v5 .ga-card { transform: translateY(-3px); }
   .tr-cv:hover .ga-v1 .ga-card:nth-child(even) { transform: translateY(3px); }
   .tr-cv:hover .ga-code { transform: translateY(-3px); }
   .tr-hr:hover .ga-h .main { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(20,30,50,.10); }
@@ -117,3 +118,13 @@
   .ga-chip { transition: background-color .25s, color .25s; }
 }
 @media (max-width: 767px) { #ar-m .ga-fit { }  }
+
+.ga-v5 .fxr { display: flex; justify-content: space-between; align-items: center; height: 64px; padding: 0 28px; border-top: 1px solid #eef0f2; }
+.ga-v5 .top + .fxr { margin-top: 26px; }
+.ga-v5 .fxr b { font: 500 15px/1 "JetBrains Mono", monospace; }
+.ga-v5 .fxs { padding: 22px 28px; border-top: 1px solid #eef0f2; }
+.ga-f5 .ga-card { top: 34px; height: 232px; padding: 22px 24px; }
+.ga-f5 .f5a { margin-top: 18px; font: 500 24px/1 "JetBrains Mono", monospace; letter-spacing: .3px; }
+.ga-f5 .f5b { margin-top: 12px; color: #1362f5; font: 500 20px/1 "DM Sans", sans-serif; }
+.ga-f5 .f5c { margin-top: 22px; padding-top: 16px; border-top: 1px dashed #e3e6ea; display: flex; justify-content: space-between; font: 400 13px/1 "DM Sans", sans-serif; color: #8a8e96; }
+.ga-f5 .f5c b { font-weight: 500; color: #232426; }

@@ -44,18 +44,27 @@
     '<div class="ga-code a"><span class="ga-chip ok st">Request</span><span class="c">POST /accounts</span><br><span class="c">{</span><br>&nbsp;&nbsp;<span class="k">"customer"</span>: <span class="s">"Amara Okafor"</span>,<br>&nbsp;&nbsp;<span class="k">"currency"</span>: <span class="s">"NGN"</span><br><span class="c">}</span></div>' +
     '<div class="ga-code b"><span class="ga-chip ok st">Response</span><span class="c">{</span><br>&nbsp;&nbsp;<span class="k">"account_number"</span>: <span class="s">"0123456789"</span>,<br>&nbsp;&nbsp;<span class="k">"account_name"</span>: <span class="s">"Amara Okafor"</span>,<br>&nbsp;&nbsp;<span class="k">"currency"</span>: <span class="s">"NGN"</span>,<br>&nbsp;&nbsp;<span class="k">"status"</span>: <span class="s">"active"</span><br><span class="c">}</span></div><span class="ga-note" style="left:48px;top:506px">Illustrative request</span>');
 
+  var v5 = fit(600, 550, 'ga-v5',
+    '<div class="ga-card m"><div class="top"><div><span class="ga-lbl">You collect &middot; NGN</span><div class="bl">1,500,000.00</div></div><span class="ga-chip on">Rate quoted</span></div>' +
+    '<div class="fxr"><span class="ga-lbl">Rate</span><b>1 USD = 1,500.00 NGN</b></div>' +
+    '<div class="fxr"><span class="ga-lbl">Converted</span><b>1,000.00 USD</b></div>' +
+    '<div class="fxr"><span class="ga-lbl">Paid out abroad</span><b>Platform account</b></div>' +
+    '<div class="fxs"><span class="ga-chip ok">Status &middot; Settled</span></div></div><span class="ga-note" style="left:48px;top:506px">Illustrative amounts</span>');
+
   var f1 = fit(395, 309, 'ga-f ga-f1', '<div class="ga-card"><div class="ga-lbl">Create your account</div><div class="fld"><span>Full name</span><div>Amara Okafor</div></div><div class="fld"><span>National ID</span><div>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div></div><div class="go">Create account</div></div>');
-  var f2 = fit(395, 309, 'ga-f ga-f2', '<div class="ga-code"><span class="c">POST /accounts</span><br><span class="c">{</span><br>&nbsp;&nbsp;<span class="k">"customer"</span>: <span class="s">"Amara Okafor"</span>,<br>&nbsp;&nbsp;<span class="k">"currency"</span>: <span class="s">"NGN"</span><br><span class="c">}</span><br><br><span class="ga-chip ok ok">201 &middot; Account created</span></div>');
+  var f2 = fit(395, 309, 'ga-f ga-f2', '<div class="ga-code"><span class="c">POST /your-webhook</span><br><span class="c">{</span><br>&nbsp;&nbsp;<span class="k">"event"</span>: <span class="s">"payment.received"</span>,<br>&nbsp;&nbsp;<span class="k">"customer"</span>: <span class="s">"Amara Okafor"</span>,<br>&nbsp;&nbsp;<span class="k">"currency"</span>: <span class="s">"NGN"</span><br><span class="c">}</span><br><br><span class="ga-chip ok ok">Matched to buyer and order</span></div>');
   var f3 = fit(395, 309, 'ga-f ga-f3', '<div class="ga-card"><div class="hd">' + av('AO', '#f9c9ad', 40) + '<div><b>Amara Okafor</b><i>Account details</i></div><span class="ga-chip on">NGN</span></div><div class="no">Account number</div><div class="nn">0123 456 789</div><div class="nm"><span>Account name</span><b>Amara Okafor</b></div></div>');
   var f4 = fit(395, 309, 'ga-f ga-f4', '<div class="ga-card"><div class="hd"><b>Activity</b><span class="ga-chip">NGN</span></div>' +
     '<div class="rw"><span class="ic">' + inI + '</span><div><b>Received</b><i>Customer payment</i></div><span class="a in">+250,000.00</span></div>' +
     '<div class="rw"><span class="ic o">' + outI + '</span><div><b>Sent</b><i>Local payout</i></div><span class="a">-80,000.00</span></div>' +
     '<div class="rw"><span class="ic">' + inI + '</span><div><b>Received</b><i>Customer payment</i></div><span class="a in">+45,500.00</span></div></div>');
 
+  var f5 = fit(395, 309, 'ga-f ga-f5', '<div class="ga-card"><div class="ga-lbl">Convert</div><div class="f5a">NGN 1,500,000</div><div class="f5b">&darr;</div><div class="f5a">USD 1,000.00</div><div class="f5c"><span>Rate</span><b>Quoted via API</b></div></div>');
+
   /* ---- hero (phone only; desktop uses the header in the page) ---- */
   S.push({ bg: '#fff', html:
-    '<div class="nw-b nw-hero tr-mh"><div class="nw-in">' + eb('Global Accounts') + '<h1>Give every customer a local account.</h1>' +
-    '<p>Give your customers accounts in the currencies they trade in, each in their own name. Collect and pay out locally and know the moment a payment lands, all through one API.</p>' + btn('Book a Review') +
+    '<div class="nw-b nw-hero tr-mh"><div class="nw-in">' + eb('Global Accounts') + '<h1>Collect and pay out locally, through one API.</h1>' +
+    '<p>Give your customers local accounts in the currencies they trade in. Collect, pay out and convert through one integration, and know the moment a payment lands.</p>' + btn('Book a Review') +
     '<div class="tr-mv">' + heroW + '</div></div></div>' });
 
   var row = function (flip, eyebrow, ttl, intro, pts, vis) {
@@ -65,25 +74,25 @@
   var hr = '<hr class="tr-hr2">';
 
   S.push({ bg: '#fff', html:
-    '<div class="nw-b"><div class="nw-in tr-s tr-cap"><div class="tr-hd">' + lab('Capabilities') + '<h2>Everything you need to give customers a local account.</h2><p>From the first sign-up to the last payment, accounts, collections, payouts and notifications run through one integration.</p></div>' +
+    '<div class="nw-b"><div class="nw-in tr-s tr-cap"><div class="tr-hd">' + lab('Cross-border collections and payment infrastructure') + '<h2>Africa is many markets. Your integration should not have to be.</h2><p>Four building blocks, one integration. Use one, or combine them into a full collect, convert and settle flow for your merchants and customers.</p></div>' +
     '<div class="tr-capw">' +
-    row(0, 'Named accounts', 'An account in their name.', 'Each customer gets an account in their own name, shown inside your product as your own.', ['One account per customer, in their name.', 'Account number and name appear in your app.', 'Every payment tied to the right customer from the start.'], v1) + hr +
-    row(1, 'In and out', 'Money in. Money out.', 'Customers get paid into the account and send money on from the same place.', ['Collect from anyone, in the local currency.', 'Pay out locally with a single instruction.', 'One balance and one history for both directions.'], v2) + hr +
-    row(0, 'Notifications', 'Know the moment it lands.', 'Every payment sends a webhook to your system, so your product is always right.', ['A webhook on every payment.', 'A notification you can pass on to your customer.', 'No statements to refresh and no guessing.'], v3) + hr +
-    row(1, 'Integration', 'One integration. Every market.', 'Accounts, payments and notifications all run through our API, in XOF, GHS and NGN today.', ['Open an account with one call.', 'Add a currency without changing how you work.', 'Matching runs on its own, with a record of every action.'], v4) +
+    row(0, 'Pay-ins', 'Every customer, their own account.', 'No separate provider and contract for each country. Customers receive payments in-country, into a local account in their own name.', ['A dedicated local-currency account per customer.', 'Account number and name shown in your product.', 'Each receipt identified on arrival.'], v1) + hr +
+    row(1, 'Payouts', 'Pay out locally, and track it.', 'Domestic payouts in the markets we support, with a status from instruction to credit, so beneficiaries are never left guessing.', ['Local payouts in NGN, GHS and XOF.', 'A status on every payout, from instruction to credit.', 'One balance and one history for money in and out.'], v2) + hr +
+    row(0, 'Notifications', 'Know who paid, the moment it lands.', 'Matching a bank transfer to a customer should not be manual. Every receipt carries who it is for, with a webhook to your system.', ['A webhook on every payment.', 'Payments tied to the right customer and order.', 'A notification you can pass on to your customer.'], v3) + hr +
+    row(1, 'Cross-border and FX', 'Collect locally. Settle abroad.', 'Quote, book and settle conversions through the same API, and take the proceeds abroad when you need to.', ['Collect locally in African currencies, settle abroad.', 'See the rate before you commit to it.', 'Corridors and currency pairs confirmed at onboarding.'], v5) +
     '</div></div></div>' });
 
   S.push({ bg: '#e8f0ff', html:
-    '<div class="nw-b"><div class="nw-in tr-s tr-qt"><blockquote>Offering local accounts should not mean becoming a bank. Your customers get an account in their own name. You get one integration, and the markets keep opening.</blockquote><p class="tr-qa">&mdash; Multigate Global Accounts</p></div></div>' });
+    '<div class="nw-b"><div class="nw-in tr-s tr-qt"><blockquote>Live for collection and payout today, in Nigeria, Ghana and the WAEMU zone. One integration, and the markets keep opening.</blockquote><p class="tr-qa">&mdash; NGN &middot; GHS &middot; XOF, with more on the way</p></div></div>' });
 
   var fc = function (n, ttl, body, vis) { return '<div class="tr-fc"><div class="tr-fh"><span class="tr-fn"><i></i>' + n + '</span><h3>' + ttl + '</h3><p style="line-height:22px">' + body + '</p></div><div class="tr-fv">' + vis + '</div></div>'; };
   S.push({ bg: '#fff', html:
-    '<div class="nw-b"><div class="nw-in tr-s tr-flow"><div class="tr-hd">' + lab('How it works') + '<h2>From sign-up to a local account number, in four steps.</h2><p>Your customer signs up the way they do today. We handle the rest, and the account appears in your product under your brand.</p></div>' +
-    '<div class="tr-fw"><div class="tr-fs" tabindex="0" aria-label="How it works">' +
-    fc('01', 'Your customer signs up', 'They create an account with you, the same way they already do.', f1) +
-    fc('02', 'You call our API', 'Ask for an account in the currency they need, with one request.', f2) +
-    fc('03', 'Account in their name', 'Their account number and name appear in your product, under your brand.', f3) +
-    fc('04', 'Money moves in and out', 'Collect locally, pay out locally, and get a webhook on every payment.', f4) +
+    '<div class="nw-b"><div class="nw-in tr-s tr-flow"><div class="tr-hd">' + lab('How a flow works') + '<h2>A global platform collects from buyers in Lagos.</h2><p>An illustrative flow, from the first local payment to settlement abroad.</p></div>' +
+    '<div class="tr-fw"><div class="tr-fs" tabindex="0" aria-label="How a flow works">' +
+    fc('01', 'Buyer pays in NGN', 'Into a dedicated local account, in the buyer\'s name.', f3) +
+    fc('02', 'Payment matched', 'To the buyer and order, with a webhook to your system.', f2) +
+    fc('03', 'NGN to USD', 'At a rate quoted through the API.', f5) +
+    fc('04', 'Paid out abroad', 'To the platform\'s nominated account.', f4) +
     '</div></div></div></div>' });
 
   var gh = document.getElementById('ga-hero'); if (gh) gh.innerHTML = heroW;
