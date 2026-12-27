@@ -1039,21 +1039,14 @@
     brief: '<rect x="3" y="6" width="14" height="10" rx="1.5"/><path d="M7.5 6V4.5h5V6M3 10.5h14"/>'
   };
   var MENUS = [
-    { name: 'Product', feat: { img: 'assets/pf/scrollh-fb47a.svg', t: 'See your money', c: 'Live cash view across all your banks' }, secs: [
-      { l: 'Accounts', i: [['Named virtual accounts', 'A dedicated account per customer', 'acct'], ['Cash visibility', 'One live view across your banks', 'eye']] },
-      { l: 'Payments', i: [['Payments and FX', 'Collect, convert and pay in Africa', 'swap']] },
-      { l: 'Financing', i: [['Payables Financing', 'Get suppliers paid early', 'coin']] },
-      { l: 'Treasury', i: [['Treasury management system', 'Control your money across banks', 'chart', 'treasury.html']] }] },
-    { name: 'Solutions', feat: { img: 'assets/pf/scrollh-8918e.svg', t: 'Pay suppliers early', c: 'Early payment, terms unchanged' }, secs: [
-      { l: 'Visibility', i: [['See your cash', 'All your balances in one place', 'eye'], ['Reconcile faster', 'Match payments to invoices', 'doc']] },
-      { l: 'Move money', i: [['Pay and collect in Africa', 'Collections, FX and payouts', 'swap'], ['Pay suppliers early', 'Early pay on approved invoices', 'coin']] },
-      { l: 'Control', i: [['Approvals and controls', 'Approve and send from one screen', 'shield']] }] },
-    { name: 'Who we serve', feat: { img: 'assets/pf/scrollh-ff863.svg', t: 'One network', c: 'Corporates, banks and financiers' }, secs: [
-      { l: 'Businesses', i: [['Corporates', 'Banks, payments and financing', 'brief']] },
-      { l: 'Institutions', i: [['Financiers', 'Fund invoices buyers have approved', 'coin'], ['Banks', 'ERP connectivity and ISO 20022', 'bank'], ['Financial Institutions', 'Collections and payouts via one API', 'users']] }] },
-    { name: 'Company', feat: { img: 'assets/pf/scrollh-800c1.svg', t: 'Building the network', c: 'Reflections from our team' }, secs: [
-      { l: 'Company', i: [['About us', 'Who we are and why we exist', 'users', 'about.html'], ['Leadership', 'The people building the network', 'users'], ['Careers', 'Join the team', 'brief', 'careers.html']] },
-      { l: 'Resources', i: [['News and Insights', 'News, analysis and expert views', 'doc', 'blog.html'], ['Trust Centre', 'Licences, certifications, security', 'shield', 'licences.html']] }] }
+    { name: 'Solutions', secs: [
+      { l: 'Solutions', i: [['Treasury management system', 'Control your money across banks', 'chart', 'treasury.html'], ['Global accounts', 'Hold and move money across markets', 'acct'], ['Working capital', 'Get suppliers paid early', 'coin']] },
+      { l: 'Use cases', i: [['Corporates', 'Banks, payments and financing', 'brief'], ['Financiers', 'Fund invoices buyers have approved', 'coin'], ['Banks', 'ERP connectivity and ISO 20022', 'bank'], ['Financial Institutions', 'Collections and payouts via one API', 'users']] }] },
+    { name: 'Network', link: 'network.html', secs: [] },
+    { name: 'Company', secs: [
+      { l: 'Company', i: [['About us', 'Who we are and why we exist', 'users', 'about.html'], ['Careers', 'Join the team', 'brief', 'careers.html'], ['Leadership', 'The people building the network', 'users', 'about.html'], ['Licences and Regulations', 'Licences, certifications, security', 'shield', 'licences.html'], ['Contact us', 'Talk to the team', 'doc']] }] },
+    { name: 'Resources', secs: [
+      { l: 'Resources', i: [['News and Insights', 'News, analysis and expert views', 'doc', 'blog.html'], ['API', 'Build on Multigate', 'swap']] }] }
   ];
   window.PF_MENUS = MENUS;
   function megaMenu() {
@@ -1062,6 +1055,7 @@
     var chev = items[0].querySelector('[class*="w-[10px]"]');
     if (items[4]) items[4].style.display = 'none';                       // Resources now lives inside Company
     [2, 3].forEach(function (k) { var it = items[k]; it.style.display = 'flex'; it.style.alignItems = 'center'; it.style.gap = '4px'; if (chev) it.appendChild(chev.cloneNode(true)); });
+    items.slice(0, 4).forEach(function (it, k) { var p = it.querySelector('p'); if (p) p.textContent = MENUS[k].name; if (MENUS[k].link) [].slice.call(it.querySelectorAll('[class*="w-[10px]"]')).forEach(function (x) { x.remove(); }); });
     var ind = document.createElement('div'); ind.id = 'pf-ind'; document.body.appendChild(ind);
     var bd = document.createElement('div'); bd.id = 'pf-mbd'; document.body.appendChild(bd);
     var panel = document.createElement('div'); panel.id = 'pf-mega'; panel.setAttribute('role', 'region'); document.body.appendChild(panel);
@@ -1071,7 +1065,7 @@
       var secs = m.secs;
       if (m.name === 'Product') secs = [{ l: 'Platform', i: [].concat.apply([], m.secs.map(function (s) { return s.i; })) }];
       var cols = secs.map(function (sec) {
-        return '<div class="pfm-sec' + (sec.i.length > 3 ? ' two' : '') + '"><div class="pfm-l">' + sec.l + '</div><div class="pfm-items">' + sec.i.map(function (it) {
+        return '<div class="pfm-sec' + (sec.i.length > 5 ? ' two' : '') + '"><div class="pfm-l">' + sec.l + '</div><div class="pfm-items">' + sec.i.map(function (it) {
           return '<a href="' + (it[3] || '#') + '" class="pfm-it"><span class="pfm-ico"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + (IC[it[2]] || IC.doc) + '</svg></span><span class="pfm-tx"><b>' + it[0] + '</b><i>' + it[1] + '</i></span></a>';
         }).join('') + '</div></div>';
       }).join('');
@@ -1090,6 +1084,7 @@
     }
     function mark(i) {
       items.slice(0, 4).forEach(function (it, k) {
+        if (MENUS[k].link) return;
         var on = k === i, ch = it.querySelector('[class*="w-[10px]"]');
         it.setAttribute('aria-expanded', String(on)); if (ch) { ch.style.transition = 'transform .35s cubic-bezier(.2,.7,.2,1)'; ch.style.transform = on ? 'rotate(180deg)' : ''; }
       });
@@ -1118,6 +1113,13 @@
     }
     window.__pfCloseMenu = close;
     items.slice(0, 4).forEach(function (it, k) {
+      if (MENUS[k].link) {
+        it.setAttribute('role', 'link'); it.setAttribute('tabindex', '0'); it.style.cursor = 'pointer';
+        var go = function () { location.href = MENUS[k].link; };
+        it.addEventListener('click', go); it.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+        it.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') close(); });
+        return;
+      }
       it.setAttribute('role', 'button'); it.setAttribute('tabindex', '0'); it.setAttribute('aria-expanded', 'false'); it.style.cursor = 'pointer';
       it.addEventListener('click', function (e) { e.preventDefault(); menuIdx === k && menuOpen ? close() : open(k); });
       it.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); menuIdx === k && menuOpen ? close() : open(k); } });

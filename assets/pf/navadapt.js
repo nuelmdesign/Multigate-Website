@@ -71,7 +71,7 @@
     '#pf-nav#pf-nav:not(.dark) .pf-navin [class*="rounded-[200px]"]:last-child:hover,#pf-nav#pf-nav:not(.dark) .pf-navin [class*="rounded-[200px]"]:last-child.hov{background:#0e54d6 !important}';
   document.head.appendChild(st);
   /* top-level "Network" link, placed before Company (clone of the Company item without its chevron) */
-  function addNetwork() {
+  function addNetwork() { return;
     var nv = document.querySelector('#pf-nav .pf-navin');
     if (!nv || nv.querySelector('[data-net]')) return;
     var its = [].slice.call(nv.querySelectorAll('[class*="rounded-[8px]"]')).filter(function (e) { return e.offsetParent !== null || e.style.display === 'flex'; });
