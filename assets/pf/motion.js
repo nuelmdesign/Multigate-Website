@@ -1080,7 +1080,9 @@
       panel.style.top = (r.bottom + 8) / z + 'px'; bd.style.top = r.bottom + 'px';
       var vw = document.documentElement.clientWidth / z; panel.style.maxWidth = (vw - 32) + 'px';
       var w = panel.offsetWidth;
-      panel.style.left = Math.max(16, (vw - w) / 2) + 'px';   /* always centred, whichever item opened it */
+      var it = items[menuIdx], ir = it ? it.getBoundingClientRect() : null;   /* sits directly under the item that opened it, kept inside the window */
+      var cx = ir ? (ir.left + ir.width / 2) / z : vw / 2;
+      panel.style.left = Math.max(16, Math.min(cx - w / 2, vw - w - 16)) + 'px';
     }
     function mark(i) {
       items.slice(0, 4).forEach(function (it, k) {
