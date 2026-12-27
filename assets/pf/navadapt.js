@@ -119,6 +119,16 @@
         if (it.getAttribute('aria-expanded') !== 'true') { it.click(); run(); }
       });
     });
+    /* moving onto Sign In, Book a Review or the logo closes any open dropdown straight away */
+    [].slice.call(nv.querySelectorAll('[class*="rounded-[200px]"], a')).forEach(function (el) {
+      if (el._hc) return; el._hc = 1;
+      el.addEventListener('pointerenter', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        clearTimeout(hoverGap);
+        if (window.__pfCloseMenu) window.__pfCloseMenu();
+        run();
+      });
+    });
     if (!nv._mo) { nv._mo = 1; new MutationObserver(function () { queue(); }).observe(nv, { attributes: true, attributeFilter: ['class'] }); }
     [nv, pn].forEach(function (el) {
       if (!el || el._hl) return; el._hl = 1;
