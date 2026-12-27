@@ -266,7 +266,7 @@
   };
   var MENUS = [
     { name: 'Solutions', secs: [
-      { l: 'Solutions', i: [['Treasury management system', 'Control your money across banks', 'chart', 'treasury.html'], ['Global accounts', 'Hold and move money across markets', 'acct'], ['Working capital', 'Get suppliers paid early', 'coin']] },
+      { l: 'Solutions', i: [['Treasury management system', 'Control your money across banks', 'chart', 'treasury.html'], ['Global accounts', 'Local accounts for your customers', 'acct', 'globalaccounts.html'], ['Working capital', 'Get suppliers paid early', 'coin']] },
       { l: 'Use cases', i: [['Corporates', 'Banks, payments and financing', 'brief'], ['Financiers', 'Fund invoices buyers have approved', 'coin'], ['Banks', 'ERP connectivity and ISO 20022', 'bank'], ['Financial Institutions', 'Collections and payouts via one API', 'users']] }] },
     { name: 'Network', link: 'network.html', secs: [] },
     { name: 'Company', secs: [

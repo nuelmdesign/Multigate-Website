@@ -9,6 +9,8 @@
   if (!root) return;
   var $$ = function (s, r) { return [].slice.call((r || root).querySelectorAll(s)); };
   var fitCx = function () { $$('.cx').forEach(function (x) { var w = x.parentNode.clientWidth; x.style.transform = w && w < 600 ? 'scale(' + (w / 600) + ')' : ''; }); };
+  var fitW = function () { $$('[data-fit]').forEach(function (x) { var d = +x.getAttribute('data-fit'), w = x.parentNode.clientWidth; x.style.transform = w && w < d ? 'scale(' + (w / d) + ')' : ''; }); };
+  fitW(); addEventListener('resize', fitW); setTimeout(fitW, 600);
   fitCx(); addEventListener('resize', fitCx); setTimeout(fitCx, 600);
 
   /* load reveals: fade-and-rise as sections enter; hero staggers in on load */
