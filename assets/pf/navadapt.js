@@ -40,7 +40,8 @@
     '#pf-nav .pf-navin .pf-menu{position:static !important;left:auto !important;top:auto !important;transform:none !important;margin-left:auto !important;margin-right:28px !important}' +
     '#pf-nav:not(.menu).stuck{background:rgba(250,250,250,.55) !important;border-bottom-color:transparent !important;-webkit-backdrop-filter:saturate(1.4) blur(14px) !important;backdrop-filter:saturate(1.4) blur(14px) !important}' +
     '#pf-nav.dark:not(.menu).stuck{background:rgba(4,20,49,.6) !important;border-bottom-color:transparent !important;-webkit-backdrop-filter:saturate(1.4) blur(14px) !important;backdrop-filter:saturate(1.4) blur(14px) !important}' +
-    '#pf-nav.mopen:not(.menu){background:#fff !important;border-bottom-color:#eff0f2 !important}' +
+    '#pf-nav.mopen:not(.menu),#pf-nav.nethov:not(.menu){background:#fff !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;border-bottom-color:#eff0f2 !important}' +
+    '#pf-nav [data-link]:hover p,#pf-nav [data-link]:hover div{color:#1362f5 !important}' +
     /* no chevrons on the menu items: the dropdown opens on hover */
     '#pf-nav .pf-menu [class*="w-[10px]"]{display:none !important}' +
     '#pf-nav .pf-menu > *{gap:0 !important}' +
@@ -99,7 +100,7 @@
     if (!sc) { sc = document.createElement('div'); sc.id = 'pf-scrim'; sc.setAttribute('aria-hidden', 'true'); document.body.appendChild(sc); }
     sc.classList.toggle('on', !!desk && desk.classList.contains('mopen') && !desk.classList.contains('menu'));
     /* with a dropdown open the bar turns solid white, so the logo and text go dark */
-    if (desk && desk.offsetHeight) desk.classList.toggle('dark', dark && !desk.classList.contains('menu') && !desk.classList.contains('mopen'));
+    if (desk && desk.offsetHeight) desk.classList.toggle('dark', dark && !desk.classList.contains('menu') && !desk.classList.contains('mopen') && !desk.classList.contains('nethov'));
     if (ph) {
       var sheet = document.getElementById('pm-sheet');
       ph.classList.toggle('pm-dark', dark && !(sheet && sheet.classList.contains('open')));
