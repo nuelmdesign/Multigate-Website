@@ -9,7 +9,7 @@
   var T = 0;
   function tag(root) {
     (root || document).querySelectorAll('p, li').forEach(function (e) {
-      if (e.classList.contains('mg-body') || e.closest('#pf-nav, nav, button, h1, h2, h3, h4, h5, h6, script, style')) return;
+      if (e.classList.contains('mg-body') || e.closest('#pf-nav, nav, button, h1, h2, h3, h4, h5, h6, script, style, [data-own-type]')) return;
       var t = (e.textContent || '').trim();
       if (t.length < 40) return;
       var c = getComputedStyle(e), fs = parseFloat(c.fontSize);
@@ -20,14 +20,14 @@
   /* type scale: eyebrow 12px, hero headline 54/58 at -0.74px, body 16/24 at 0 */
   function scale(root) {
     if (innerWidth >= 768) (root || document).querySelectorAll('#header h1, #header p').forEach(function (e) {
-      if (e.closest('#ab-nav, #pf-nav') || e.hasAttribute('data-own-type')) return;
+      if (e.closest('#ab-nav, #pf-nav') || e.closest('[data-own-type]')) return;
       var c = getComputedStyle(e), fs = parseFloat(c.fontSize);
       if (/PT Serif/i.test(c.fontFamily) && fs >= 40 && fs <= 60) {
         e.classList.add('mg-h54'); e.style.setProperty('line-height', '58px', 'important'); e.style.setProperty('font-size', '54px', 'important'); e.style.setProperty('letter-spacing', '-.74px', 'important');
       }
     });
     (root || document).querySelectorAll('body *').forEach(function (e) {
-      if (e.children.length > 2 || e.closest('script, style, svg, #pf-nav')) return;
+      if (e.children.length > 2 || e.closest('script, style, svg, #pf-nav, [data-own-type]')) return;
       var t = (e.textContent || '').trim(); if (t.length < 4) return;
       var c = getComputedStyle(e), fs = parseFloat(c.fontSize), ff = c.fontFamily;
       if (/mono/i.test(ff)) { if (fs >= 13 && fs <= 15 && !e.classList.contains('mg-eb')) e.classList.add('mg-eb'); return; }
