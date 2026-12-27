@@ -346,7 +346,6 @@
         var go = function () { location.href = MENUS[k].link; };
         it.addEventListener('click', go); it.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
         it.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; close(); nav.classList.add('nethov'); });
-        it.addEventListener('pointerleave', function () { nav.classList.remove('nethov'); });
         it.setAttribute('data-link', '1');
         return;
       }

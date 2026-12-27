@@ -132,7 +132,8 @@
     if (!nv._mo) { nv._mo = 1; new MutationObserver(function () { queue(); }).observe(nv, { attributes: true, attributeFilter: ['class'] }); }
     [nv, pn].forEach(function (el) {
       if (!el || el._hl) return; el._hl = 1;
-      el.addEventListener('pointerenter', function () { clearTimeout(hoverGap); });
+      el.addEventListener('pointerenter', function (e) { clearTimeout(hoverGap); if (el === nv && e.pointerType === 'mouse') { nv.classList.add('nethov'); run(); } });
+      if (el === nv) el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { nv.classList.remove('nethov'); run(); } });
       el.addEventListener('pointerleave', function (e) {
         if (e.pointerType !== 'mouse') return;
         clearTimeout(hoverGap);
