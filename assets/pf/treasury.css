@@ -130,3 +130,34 @@ div.nw-in .tr-fh p { margin: 16px 0 0; width: 330px; font: 500 16px/22px "DM San
 
 div.nw-in.tr-flow .tr-hd p { width: 592px; }
 div.nw-in .tr-qt p.tr-qa, div.nw-in.tr-qt p.tr-qa { padding-right: 2px; }
+
+/* ---- load + hover interactions (subtle; JS adds .tr-js and .in, never under reduced motion) ---- */
+.tr-js .tr-rv { opacity: 0; transform: translateY(14px); transition: opacity .7s cubic-bezier(.23,1,.32,1) var(--d,0ms), transform .7s cubic-bezier(.23,1,.32,1) var(--d,0ms); }
+.tr-js .tr-rv.in { opacity: 1; transform: none; }
+.tr-js .tr-hr.tr-rv { transform: translateY(18px) scale(.985); transform-origin: 50% 60%; }
+.tr-js .tr-hr.tr-rv.in { transform: none; }
+.tr-cv > img, .tr-hr img, .tr-fv > img { transition: transform .9s cubic-bezier(.23,1,.32,1); }
+.tr-cv, .tr-hr, .tr-fc { transition: box-shadow .5s cubic-bezier(.23,1,.32,1), background-color .4s cubic-bezier(.23,1,.32,1), opacity .7s cubic-bezier(.23,1,.32,1) var(--d,0ms), transform .7s cubic-bezier(.23,1,.32,1) var(--d,0ms); }
+/* connect widget: tiles settle in one by one, hub glows softly */
+.tr-js .tr-cnx .cx-t { opacity: 0; transform: scale(.88); transition: opacity .6s cubic-bezier(.23,1,.32,1), transform .6s cubic-bezier(.23,1,.32,1), box-shadow .35s cubic-bezier(.23,1,.32,1); }
+.tr-js .tr-cnx.in .cx-t { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 70ms + 150ms), calc(var(--i, 0) * 70ms + 150ms), 0s; }
+.tr-js .tr-cnx .cx-hub, .tr-js .tr-cnx .cx-halo { opacity: 0; transform: scale(.9); transition: opacity .6s cubic-bezier(.23,1,.32,1), transform .6s cubic-bezier(.23,1,.32,1); }
+.tr-js .tr-cnx.in .cx-hub, .tr-js .tr-cnx.in .cx-halo { opacity: 1; transform: none; }
+.tr-js .tr-cnx.in .cx-halo { animation: trHalo 4.2s ease-in-out 1.2s infinite; }
+@keyframes trHalo { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+.tr-js .tr-cnx .cx-ln { opacity: 0; transition: opacity 1s ease .5s; }
+.tr-js .tr-cnx.in .cx-ln { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .tr-cv:hover > img, .tr-hr:hover img { transform: scale(1.02); }
+  .tr-cv:hover, .tr-hr:hover { box-shadow: 0 18px 44px rgba(20,30,50,.07); }
+  .tr-cnx:hover { box-shadow: none; }
+  .cx-t:hover { transform: translateY(-4px) !important; box-shadow: 0 14px 28px rgba(20,30,50,.12); transition-delay: 0s !important; }
+  .tr-fc:hover { background: #f3f4f6; }
+  .tr-fc:hover .tr-fv > img { transform: scale(1.03); }
+  .tr-fc:hover .ps { transform: scale(.859) translateY(-4px); }
+  .ps { transition: transform .6s cubic-bezier(.23,1,.32,1); }
+  .tr-ct li { transition: transform .4s cubic-bezier(.23,1,.32,1); }
+  .tr-ct li:hover { transform: translateX(3px); }
+  .tr-ct li svg circle, .tr-ct li svg rect, .tr-ct li svg path { transition: stroke .3s, fill .3s; }
+}
+@media (prefers-reduced-motion: reduce) { .tr-js .tr-rv, .tr-js .tr-cnx * { transition: none !important; animation: none !important; } }

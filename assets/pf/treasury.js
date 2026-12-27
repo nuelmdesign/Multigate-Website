@@ -11,6 +11,29 @@
   var fitCx = function () { $$('.cx').forEach(function (x) { var w = x.parentNode.clientWidth; x.style.transform = w && w < 600 ? 'scale(' + (w / 600) + ')' : ''; }); };
   fitCx(); addEventListener('resize', fitCx); setTimeout(fitCx, 600);
 
+  /* load reveals: fade-and-rise as sections enter; hero staggers in on load */
+  if (!reduce && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('tr-js');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+    var reveal = function (el, d) { if (!el || el.classList.contains('tr-rv')) return; el.classList.add('tr-rv'); if (d) el.style.setProperty('--d', d + 'ms'); io.observe(el); };
+    $$('.tr-hd > *').forEach(function (e, i) { reveal(e, i * 80); });
+    $$('.tr-row').forEach(function (r) {
+      reveal($$('.tr-ctt', r)[0], 0);
+      $$('li', r).forEach(function (l, i) { reveal(l, 160 + i * 90); });
+      var v = $$('.tr-cv', r)[0]; reveal(v, 120);
+      $$('.cx-t', r).forEach(function (t, i) { t.style.setProperty('--i', i); });
+    });
+    reveal($$('.tr-qt blockquote')[0], 0); reveal($$('.tr-qa')[0], 200);
+    $$('.tr-fc').forEach(function (c, i) { reveal(c, i * 90); });
+    reveal($$('.tr-mv')[0], 0);
+    /* hero (desktop): staggered entrance as soon as the page is ready */
+    if (!phone) {
+      var hero = [].slice.call(document.querySelectorAll('#header .nwh-l > *, #header .nwh-r.tr-hr'));
+      hero.forEach(function (e, i) { e.classList.add('tr-rv'); e.style.setProperty('--d', (80 + i * 90) + 'ms'); });
+      requestAnimationFrame(function () { requestAnimationFrame(function () { hero.forEach(function (e) { e.classList.add('in'); }); }); });
+    }
+  }
+
   /* cards: drag to scroll with a mouse, arrow keys when focused; touch and trackpads scroll natively */
   $$('.tr-fs').forEach(function (strip) {
     var dn = false, sx = 0, sl = 0;
