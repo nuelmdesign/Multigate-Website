@@ -1,4 +1,4 @@
-/* Multigate Treasury Management System page (Figma 205:17871).
+/* Multigate Treasury and Trade OS page (Figma 205:17871).
    Header (in the page) → Capabilities (four alternating rows) → quote band → "How a flow moves" cards → footer (in the page).
    Shared by the desktop (network.js) and phone (network-mobile.js) builds. */
 (function () {
@@ -10,7 +10,7 @@
 
   /* 1 hero (phone only; desktop uses the header section in the page) */
   S.push({ bg: '#fff', html:
-    '<div class="nw-b nw-hero tr-mh"><div class="nw-in">' + eb('Treasury Management System') + '<h1>See all your cash.<br>Move it with control.</h1>' +
+    '<div class="nw-b nw-hero tr-mh"><div class="nw-in">' + eb('Treasury and Trade OS') + '<h1>See all your cash.<br>Move it with control.</h1>' +
     '<p>Multigate gives you a real-time view of cash across banks, entities and currencies. Pay, collect and convert in one place, with your own approval rules.</p>' + btn('Book a Treasury Review') +
     '<div class="tr-mv"><img src="assets/pf/tr/d-hero.png" alt=""></div></div></div>' });
 
@@ -48,7 +48,7 @@
     '<div class="tr-capw">' +
     row(0, 'Connect', 'Connect everything.', 'Link your banks, ERPs and payment channels so treasury data flows without manual re-entry.', ['Connect to your banks through SWIFT messaging and direct channels.', 'Streamline the payment journey for any ERP, globally.', 'Bring statements and balances in automatically.'], CNX) + hr +
     row(1, 'Visibility', 'See every balance, live.', 'Bring every bank, entity and currency into one live view of your cash.', ['Watch balances and transactions update as they happen.', 'Slice cash positions by bank, entity and currency.', 'Plan liquidity with what is true now, not last month.'], 'assets/pf/tr/d-vis.png') + hr +
-    row(0, 'Movement', 'Move with control', 'Pay, collect and convert from one workflow, under your own approvals.', ['Send payments and track every status to settlement.', 'Convert currencies at competitive rates when you need to.', 'Follow your approval chains and limits on every payment.'], 'assets/pf/tr/d-mov.png') + hr +
+    row(0, 'Movement', 'Collect, convert and pay.', 'Collect from customers, convert currencies and pay out from one workflow, under your own approvals.', ['Collect payments into your accounts and see them as they land.', 'Convert currencies at competitive rates when you need to.', 'Send payments and track every status to settlement.'], 'assets/pf/tr/d-mov.png') + hr +
     row(1, 'Control', 'Stay in control.', 'Let matching run on its own and keep record of every action.', ['Reconcile bank transactions to your records automatically.', 'Set approvals, limits and permissions once.', 'Keep a complete audit trail from request to settlement.'], 'assets/pf/tr/d-ctl.png') +
     '</div></div></div>' });
 
@@ -75,7 +75,7 @@
   window.PF_NETWORK = { sections: S };
   window.PF_ARTICLE = {
     current: function () { return {}; },
-    titleFor: function () { document.title = 'Treasury Management System | Multigate'; },
+    titleFor: function () { document.title = 'Treasury and Trade OS | Multigate'; },
     html: function () { return S.map(function (s) { return '<section class="nw-s" style="background:' + s.bg + '"' + (s.id ? ' id="' + s.id + '"' : '') + '>' + s.html + '</section>'; }).join(''); }
   };
 })();

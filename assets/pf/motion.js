@@ -1040,8 +1040,9 @@
   };
   var MENUS = [
     { name: 'Solutions', secs: [
-      { l: 'Solutions', i: [['Treasury management system', 'Control your money across banks', 'chart', 'treasury.html'], ['Global accounts', 'Local accounts for your customers', 'acct', 'globalaccounts.html'], ['Working capital', 'Get suppliers paid early', 'coin']] },
-      { l: 'Use cases', i: [['Corporates', 'Banks, payments and financing', 'brief'], ['Financiers', 'Fund invoices buyers have approved', 'coin'], ['Banks', 'ERP connectivity and ISO 20022', 'bank'], ['Financial Institutions', 'Collections and payouts via one API', 'users']] }] },
+      { l: 'Solutions', i: [['Treasury and Trade OS', 'See, collect, convert and pay from one place', 'chart', 'treasury.html'], ['Vendor financing', 'Get vendors paid early', 'coin'], ['Payments and payouts', 'Collect and pay out locally through one API', 'acct', 'paymentsandpayouts.html']] }] },
+    { name: 'Use cases', secs: [
+      { l: 'Use cases', i: [['Corporates', '', 'brief'], ['Financiers', '', 'coin'], ['Banks', '', 'bank'], ['Financial institutions', '', 'users']] }] },
     { name: 'Network', link: 'network.html', secs: [] },
     { name: 'Company', secs: [
       { l: 'Company', i: [['About us', 'Who we are and why we exist', 'users', 'about.html'], ['Careers', 'Join the team', 'brief', 'careers.html'], ['Leadership', 'The people building the network', 'users', 'about.html#crew'], ['Licences and Regulations', 'Licences, certifications, security', 'shield', 'licences.html']] }] },
@@ -1051,11 +1052,10 @@
   window.PF_MENUS = MENUS;
   function megaMenu() {
     var items = $$('[class*="rounded-[8px]"]', nav);
-    if (items.length < 4) return;
+    if (items.length < 5) return;
     var chev = items[0].querySelector('[class*="w-[10px]"]');
-    if (items[4]) items[4].style.display = 'none';                       // Resources now lives inside Company
-    [2, 3].forEach(function (k) { var it = items[k]; it.style.display = 'flex'; it.style.alignItems = 'center'; it.style.gap = '4px'; if (chev) it.appendChild(chev.cloneNode(true)); });
-    items.slice(0, 4).forEach(function (it, k) { var p = it.querySelector('p'); if (p) p.textContent = MENUS[k].name; if (MENUS[k].link) [].slice.call(it.querySelectorAll('[class*="w-[10px]"]')).forEach(function (x) { x.remove(); }); });
+    [2, 3, 4].forEach(function (k) { var it = items[k]; it.style.display = 'flex'; it.style.alignItems = 'center'; it.style.gap = '4px'; if (chev) it.appendChild(chev.cloneNode(true)); });
+    items.slice(0, 5).forEach(function (it, k) { var p = it.querySelector('p'); if (p) p.textContent = MENUS[k].name; if (MENUS[k].link) [].slice.call(it.querySelectorAll('[class*="w-[10px]"]')).forEach(function (x) { x.remove(); }); });
     var ind = document.createElement('div'); ind.id = 'pf-ind'; document.body.appendChild(ind);
     var bd = document.createElement('div'); bd.id = 'pf-mbd'; document.body.appendChild(bd);
     var panel = document.createElement('div'); panel.id = 'pf-mega'; panel.setAttribute('role', 'region'); document.body.appendChild(panel);
@@ -1085,7 +1085,7 @@
       panel.style.left = Math.max(16, Math.min(cx - w / 2, vw - w - 16)) + 'px';
     }
     function mark(i) {
-      items.slice(0, 4).forEach(function (it, k) {
+      items.slice(0, 5).forEach(function (it, k) {
         if (MENUS[k].link) return;
         var on = k === i, ch = it.querySelector('[class*="w-[10px]"]');
         it.setAttribute('aria-expanded', String(on)); if (ch) { ch.style.transition = 'transform .35s cubic-bezier(.2,.7,.2,1)'; ch.style.transform = on ? 'rotate(180deg)' : ''; }
@@ -1114,7 +1114,7 @@
       menuOpen = false; menuIdx = -1; panel.classList.remove('open'); bd.classList.remove('open'); nav.classList.remove('mopen'); mark(-1);
     }
     window.__pfCloseMenu = close;
-    items.slice(0, 4).forEach(function (it, k) {
+    items.slice(0, 5).forEach(function (it, k) {
       if (MENUS[k].link) {
         it.setAttribute('role', 'link'); it.setAttribute('tabindex', '0'); it.style.cursor = 'pointer';
         var go = function () { location.href = MENUS[k].link; };

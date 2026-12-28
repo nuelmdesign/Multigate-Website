@@ -1,4 +1,4 @@
-/* Multigate Global Accounts page. Same structure as the Treasury page:
+/* Multigate Payments and Payouts page. Same structure as the Treasury page:
    header (in the page) -> capabilities (four alternating rows) -> statement band -> "How it works" cards -> footer (in the page).
    Visuals are built here and use illustrative sample data only. */
 (function () {
@@ -63,7 +63,7 @@
 
   /* ---- hero (phone only; desktop uses the header in the page) ---- */
   S.push({ bg: '#fff', html:
-    '<div class="nw-b nw-hero tr-mh"><div class="nw-in">' + eb('Global Accounts') + '<h1>Collect and pay out locally, through one API.</h1>' +
+    '<div class="nw-b nw-hero tr-mh"><div class="nw-in">' + eb('Payments and Payouts') + '<h1>Collect and pay out locally, through one API.</h1>' +
     '<p>Give your customers local accounts in the currencies they trade in. Collect, pay out and convert through one integration, and know the moment a payment lands.</p>' + btn('Book a Review') +
     '<div class="tr-mv">' + heroW + '</div></div></div>' });
 
@@ -76,7 +76,7 @@
   S.push({ bg: '#fff', html:
     '<div class="nw-b"><div class="nw-in tr-s tr-cap"><div class="tr-hd">' + lab('Cross-border collections and payment infrastructure') + '<h2>Africa is many markets. Your integration should not have to be.</h2><p>Four building blocks, one integration. Use one, or combine them into a full collect, convert and settle flow for your merchants and customers.</p></div>' +
     '<div class="tr-capw">' +
-    row(0, 'Pay-ins', 'Every customer, their own account.', 'No separate provider and contract for each country. Customers receive payments in-country, into a local account in their own name.', ['A dedicated local-currency account per customer.', 'Account number and name shown in your product.', 'Each receipt identified on arrival.'], v1) + hr +
+    row(0, 'Pay-ins &middot; Global Accounts', 'Every customer, their own account.', 'No separate provider and contract for each country. Customers receive payments in-country, into a local account in their own name.', ['A dedicated local-currency account per customer.', 'Account number and name shown in your product.', 'Each receipt identified on arrival.'], v1) + hr +
     row(1, 'Payouts', 'Pay out locally, and track it.', 'Domestic payouts in the markets we support, with a status from instruction to credit, so beneficiaries are never left guessing.', ['Local payouts in NGN, GHS and XOF.', 'A status on every payout, from instruction to credit.', 'One balance and one history for money in and out.'], v2) + hr +
     row(0, 'Notifications', 'Know who paid, the moment it lands.', 'Matching a bank transfer to a customer should not be manual. Every receipt carries who it is for, with a webhook to your system.', ['A webhook on every payment.', 'Payments tied to the right customer and order.', 'A notification you can pass on to your customer.'], v3) + hr +
     row(1, 'Cross-border and FX', 'Collect locally. Settle abroad.', 'Quote, book and settle conversions through the same API, and take the proceeds abroad when you need to.', ['Collect locally in African currencies, settle abroad.', 'See the rate before you commit to it.', 'Corridors and currency pairs confirmed at onboarding.'], v5) +
@@ -100,7 +100,7 @@
   window.PF_NETWORK = { sections: S };
   window.PF_ARTICLE = {
     current: function () { return {}; },
-    titleFor: function () { document.title = 'Global Accounts | Multigate'; },
+    titleFor: function () { document.title = 'Payments and Payouts | Multigate'; },
     html: function () { return S.map(function (s) { return '<section class="nw-s" style="background:' + s.bg + '"' + (s.id ? ' id="' + s.id + '"' : '') + '>' + s.html + '</section>'; }).join(''); }
   };
 })();
