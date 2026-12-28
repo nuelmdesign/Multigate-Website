@@ -30,7 +30,7 @@
   })();
 
   var v2 = (function () {
-    var rows = [['in', 'Received', 'Kofi Mensah &middot; INV-2041', '+2,400.00'], ['out', 'Sent', 'Local payout &middot; Supplier', '-850.00'], ['in', 'Received', 'Efua Nkrumah &middot; Subscription', '+310.00'], ['out', 'Sent', 'Local payout &middot; Refund', '-120.00']];
+    var rows = [['in', 'Received', 'Kofi Mensah &middot; INV-2041', '+2,400.00'], ['out', 'Sent', 'Local payout &middot; Vendor', '-850.00'], ['in', 'Received', 'Efua Nkrumah &middot; Subscription', '+310.00'], ['out', 'Sent', 'Local payout &middot; Refund', '-120.00']];
     return fit(600, 550, 'ga-v2', '<div class="ga-card m"><div class="top"><div><span class="ga-lbl">Balance &middot; GHS</span><div class="bl">18,420.00</div></div><div class="seg"><span class="on">All</span><span>In</span><span>Out</span></div></div><div class="rows">' +
       rows.map(function (r) { return '<div class="rw"><span class="ic' + (r[0] === 'out' ? ' o' : '') + '">' + (r[0] === 'in' ? inI : outI) + '</span><div class="x"><b>' + r[1] + '</b><i>' + r[2] + '</i></div><span class="a ' + r[0] + '">' + r[3] + '</span></div>'; }).join('') + '</div></div>');
   })();

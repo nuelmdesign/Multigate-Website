@@ -910,7 +910,7 @@
         var T = 9 + i * 1.7, ph = i * 1.9;
         e.style.translate = (Math.sin(t / T * TAU + ph) * 9).toFixed(2) + 'px ' + (Math.cos(t / (T * 1.3) * TAU + ph) * 7).toFixed(2) + 'px';
       });
-      // 2. one supplier at a time is picked up; "Matched" only arrives after a long pause
+      // 2. one vendor at a time is picked up; "Matched" only arrives after a long pause
       var P = 14, ph2 = (t % P) / P;
       sup.forEach(function (e, i) {
         var u = (ph2 - i * .17 + 1) % 1, k = bump(u, 0, .09, .2, .3);
@@ -926,7 +926,7 @@
         e.style.translate = ((u - .5) * 60).toFixed(2) + 'px 0'; e.style.opacity = Math.min(1, k * 1.8).toFixed(3);
       });
       blocks.forEach(function (e, i) { e.style.scale = (1 + .045 * (.5 + .5 * Math.sin(t / 7 * TAU + i * 1.3))).toFixed(4); });
-      // 4. a soft bar glides row to row, like a queue of suppliers being served
+      // 4. a soft bar glides row to row, like a queue of vendors being served
       if (bar && rows.length) {
         var cyc = 11, q = (t % cyc) / cyc * (rows.length + .6), idx = Math.min(rows.length - 1, Math.floor(q)), f = q - idx;
         var cur = rowY[idx], nxt = rowY[Math.min(rows.length - 1, idx + 1)], mv = sm((f - .55) / .45);

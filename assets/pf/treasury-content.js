@@ -58,17 +58,17 @@
 
   /* How a flow moves: cards that scroll sideways */
   var ps = function (ini, col, n, sub, amt, cur, early) { return '<div class="ps-r"><span class="ps-av" style="background:' + col + '">' + ini + '</span><span class="ps-x"><b>' + n + '</b><i>' + sub + '</i></span>' + (early ? '<span class="ps-ea">Paid early</span>' : '') + '<span class="ps-m">' + amt + '<i>' + cur + '</i></span></div>'; };
-  var psw = '<div class="ps"><div class="ps-card"><div class="ps-top"><div class="ps-t">Pay suppliers</div><div class="ps-bar"><div class="ps-st"><span class="ps-av" style="background:#f9c9ad">LF</span><span class="ps-av" style="background:#bfe5b1">NP</span><span class="ps-av" style="background:#c9d4f5">AL</span><span class="ps-av more">+2</span></div><div class="ps-add">Add supplier<i>+</i></div></div></div><div class="ps-sec"><b>Suppliers</b><span>Paid in their currency</span></div>' +
+  var psw = '<div class="ps"><div class="ps-card"><div class="ps-top"><div class="ps-t">Pay vendors</div><div class="ps-bar"><div class="ps-st"><span class="ps-av" style="background:#f9c9ad">LF</span><span class="ps-av" style="background:#bfe5b1">NP</span><span class="ps-av" style="background:#c9d4f5">AL</span><span class="ps-av more">+2</span></div><div class="ps-add">Add vendor<i>+</i></div></div></div><div class="ps-sec"><b>Vendors</b><span>Paid in their currency</span></div>' +
     ps('LF', '#f9c9ad', 'Lagos Foods Ltd', 'Lagos, Nigeria', '4,250,000', 'NGN') + ps('NP', '#bfe5b1', 'Nairobi Packaging', 'Nairobi, Kenya', '312,500', 'KES') + ps('AL', '#c9d4f5', 'Accra Logistics', 'Accra, Ghana', '86,400', 'GHS', 1) + ps('DT', '#f3d9a4', 'Dakar Textiles', 'Dakar, Senegal', '2,950,000', 'XOF') +
     '<div class="ps-go">Send payments<span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div></div>';
   var fc = function (n, ttl, body, vis, lh) { return '<div class="tr-fc"><div class="tr-fh"><span class="tr-fn"><i></i>' + n + '</span><h3>' + ttl + '</h3><p style="line-height:' + lh + 'px">' + body + '</p></div><div class="tr-fv">' + vis + '</div></div>'; };
   S.push({ bg: '#fff', html:
-    '<div class="nw-b"><div class="nw-in tr-s tr-flow"><div class="tr-hd">' + lab('How a flow moves') + '<h2>Built for every treasury team, from one entity to many.</h2><p>Whether you run cash for one entity or a whole group, Multigate fits how your team works, from daily visibility to supplier payments.</p></div>' +
+    '<div class="nw-b"><div class="nw-in tr-s tr-flow"><div class="tr-hd">' + lab('How a flow moves') + '<h2>Built for every treasury team, from one entity to many.</h2><p>Whether you run cash for one entity or a whole group, Multigate fits how your team works, from daily visibility to vendor payments.</p></div>' +
     '<div class="tr-fw"><div class="tr-fs" tabindex="0" aria-label="How a flow moves">' +
     fc('01', 'Multi-entity cash visibility', 'See cash across subsidiaries, banks and currencies in one view, without waiting on month-end reports.', '<img src="assets/pf/tr/d-c1.png" alt="">', 22) +
     fc('02', 'Payments with fewer touches', 'Send payments through one approved workflow, follow their status end to end, and reconcile automatically.', '<img src="assets/pf/tr/d-c2.png" alt="">', 22) +
     fc('03', 'Convert on your terms', 'Manage currency risk with competitive rates and instant conversions, and keep clear sight of what each transfer costs.', '<img src="assets/pf/tr/d-c3.png" alt="">', 24) +
-    fc('04', 'Pay suppliers in their currency', 'Send payments to suppliers across markets, and connect to Payables Financing when they want to be paid early.', psw, 24) +
+    fc('04', 'Pay vendors in their currency', 'Send payments to vendors across markets, and connect to Payables Financing when they want to be paid early.', psw, 24) +
     '</div></div></div></div>' });
 
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.tr-bk'); if (!b) return; e.preventDefault(); if (window.__pfBook) window.__pfBook(); });

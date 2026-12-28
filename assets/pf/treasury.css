@@ -69,7 +69,7 @@ div.nw-in .tr-fh h3 { margin: 20px 0 0; font: 500 24px/32px "DM Sans", sans-seri
 div.nw-in .tr-fh p { margin: 16px 0 0; width: 330px; font: 500 16px/22px "DM Sans", sans-serif; letter-spacing: -.32px; color: #76797f !important; }
 .tr-fv { position: absolute; left: 0; right: 0; top: 191px; bottom: 0; overflow: hidden; }
 .tr-fv > img { display: block; width: 100%; height: 100%; -webkit-user-drag: none; user-select: none; }
-/* pay suppliers widget (card 4) */
+/* pay vendors widget (card 4) */
 .ps { position: absolute; left: 33px; top: 34px; width: 384px; height: 488px; transform: scale(.859); transform-origin: 0 0; }
 .ps-card { position: relative; width: 384px; height: 488px; border-radius: 28px; background: #fff; box-shadow: 0 2px 0 rgba(20,30,50,.03), 0 20px 48px rgba(20,30,50,.09); overflow: hidden; }
 .ps-top { padding: 26px 26px 22px; border-bottom: 1.5px dashed #e6e8eb; }

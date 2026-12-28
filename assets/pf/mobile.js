@@ -53,7 +53,7 @@
   var top = el('div', 'pm');
   top.innerHTML =
     '<section id="pm-hero"><img class="pm-hg" src="' + GLOBE + '" alt=""><div class="pm-hfade"></div>' +
-    '<div class="pm-ht"><h1>One interface for treasury. One network for trade.</h1><p>Multigate offers a unified platform to manage cash across banks, facilitate payments, transfer funds between African currencies, and pay suppliers early.</p><button class="pm-pill" type="button">Book a Treasury Review' + arrow + '</button></div>' +
+    '<div class="pm-ht"><h1>One interface for treasury. One network for trade.</h1><p>Multigate offers a unified platform to manage cash across banks, facilitate payments, transfer funds between African currencies, and pay vendors early.</p><button class="pm-pill" type="button">Book a Treasury Review' + arrow + '</button></div>' +
     '<img class="pm-curve" src="' + CURVE + '" alt=""></section>' +
     '<section id="pm-mission"><div class="pm-eyebrow pm-rv"><i></i>Our mission</div><h2 class="pm-rv" style="--d:80ms">We connect African businesses and financial institutions on one network, helping businesses manage cash, move money and finance their trade.</h2><button class="pm-pill pm-rv" style="--d:160ms" type="button">Learn More' + arrow + '</button><canvas width="390" height="250"></canvas></section>';
   var hdr = document.getElementById('header'); hdr.parentNode.insertBefore(top, hdr);
@@ -105,7 +105,7 @@
   var xi = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.49l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg>';
   var foot = el('footer', 'pm'); foot.id = 'pm-footer';
   foot.innerHTML =
-    '<div class="pm-fcta"><h2 class="pm-rv">Start by seeing your money.</h2><p class="pm-rv" style="--d:80ms">Learn how Multigate can help your company see its cash clearly and get suppliers paid early.</p><button class="pm-pill pm-rv" style="--d:160ms" type="button">Book a Review' + arrow + '</button></div>' +
+    '<div class="pm-fcta"><h2 class="pm-rv">Start by seeing your money.</h2><p class="pm-rv" style="--d:80ms">Learn how Multigate can help your company see its cash clearly and get vendors paid early.</p><button class="pm-pill pm-rv" style="--d:160ms" type="button">Book a Review' + arrow + '</button></div>' +
     '<div class="pm-flogo"><img class="pm-wm" src="assets/pf/logo-white.png" alt="Multigate"></div><p class="pm-ftag">The trusted network powering African treasury and trade.</p>' +
     GROUPS.map(function (g) { return '<div class="pm-fa"><button type="button" aria-expanded="false"><span>' + g[0] + '</span>' + PLUS + '</button><div class="pm-pan"><div><div class="pm-pan-in">' + g[1].map(function (l) { return '<a href="' + (l === 'About' ? 'about.html' : l === 'Licences' ? 'licences.html' : l === 'Careers' ? 'careers.html' : l === 'Coverage' ? 'network.html' : '#') + '">' + l + '</a>'; }).join('') + '</div></div></div></div>'; }).join('') +
     '<div class="pm-fbot"><span>© 2026 Multigate Holdings Ltd</span><div class="pm-fsoc"><a href="#" aria-label="LinkedIn">' + li + '</a></div></div>' +
@@ -125,7 +125,7 @@
     mid.innerHTML =
       '<div class="pm-strip"><div class="pm-strip-v"><div class="pm-strip-t">' + stripHtml + '</div></div></div>' +
       '<section id="pm-prob"><div class="pm-eyebrow pm-rv"><i></i>The problem we solve</div><h2 class="pm-h pm-rv" style="--d:80ms">Running finance across Africa shouldn\'t take ten bank portals and a spreadsheet.</h2><p class="pm-sub pm-rv" style="--d:140ms">Here are four challenges businesses face every day.</p><div class="pm-car" id="pm-pcar"></div><div class="pm-dots" id="pm-pdots"></div></section>' +
-      '<div id="pm-sn"><section id="pm-sol"><div class="pm-eyebrow pm-rv"><i></i>Our solutions</div><h2 class="pm-h pm-rv" style="--d:80ms">Treasury, payments and financing. One platform, whichever banks you use.</h2><p class="pm-sub pm-rv" style="--d:140ms">See your cash, move money across African markets and get your suppliers paid early, all from one place.</p><div id="pm-scards"></div></section>' +
+      '<div id="pm-sn"><section id="pm-sol"><div class="pm-eyebrow pm-rv"><i></i>Our solutions</div><h2 class="pm-h pm-rv" style="--d:80ms">Treasury, payments and financing. One platform, whichever banks you use.</h2><p class="pm-sub pm-rv" style="--d:140ms">See your cash, move money across African markets and get your vendors paid early, all from one place.</p><div id="pm-scards"></div></section>' +
       '<section id="pm-net"><h2 class="pm-h left pm-rv">One network connecting businesses to the financial institutions that power them.</h2><p class="pm-sub left pm-rv" style="--d:80ms">We give businesses one place to manage banking, payments and financing, and lets banks, payment providers and financiers serve them.</p><div class="pm-car" id="pm-ncar"></div><div class="pm-arrows"><button type="button" aria-label="Previous">' + '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg></button><button type="button" aria-label="Next"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l6 6-6 6"/></svg></button></div></section></div>';
     content.parentNode.insertBefore(mid, content);
 
@@ -152,7 +152,7 @@
       host.appendChild(c); return c;
     }
     var p1 = document.querySelector('#content [class*="bg-[#f7f7f7]"]'), p2 = document.querySelector('#content [class*="h-[484.202px]"]'), p3 = document.querySelector('#content [class*="h-[557.059px]"]');
-    scard('Payables Financing', 'Get your suppliers paid early. Keep your terms.', 'Give eligible suppliers early payment from participating banks and lenders on invoices you’ve already approved, so their businesses keep moving while your payment terms stay unchanged.', p1, 464, 447, 0);
+    scard('Payables Financing', 'Get your vendors paid early. Keep your terms.', 'Give eligible vendors early payment from participating banks and lenders on invoices you’ve already approved, so their businesses keep moving while your payment terms stay unchanged.', p1, 464, 447, 0);
     scard('Payments & FX', 'Move and settle money across markets.', 'Collect locally, convert currencies and pay beneficiaries across African markets through one connection, with visibility and control for corporates and payment platforms.', p2, 502.168, 484.202, 0);
     scard('Treasury Management System', 'See and control your money across your banks', 'Connect your banks, entities and currencies into one live cash position. Then run treasury from the same screen: approve and send payments, manage liquidity and govern bank relationships whichever banks you use.', p3, 577.729, 557.059, 0);
     $$('.pm-sc .pm-pill', host).forEach(function (b) { b.addEventListener('click', function () { }); });
