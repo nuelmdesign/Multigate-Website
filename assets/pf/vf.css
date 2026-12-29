@@ -3721,3 +3721,6 @@ body .vf [class*="bg-[#1362f5"][class*="rounded-["] [class*="size-[6px]"]{displa
 .ppm.lt .rw .n{color:#041431}.ppm.lt .rw h3{color:#000}.ppm.lt .rw p{color:#707070}
 @media (max-width:767px){#vf-c{display:none}}
 .pp-lt .tb{top:70px}.pp-lt .rows{top:300px}
+/* hero buttons: Contact Sales matches Get Started */
+.vf [data-node-id="271:755"]{height:36px!important;box-sizing:border-box!important;padding:0 19px!important;min-width:134px}
+.vf [data-node-id="271:752"],.vf [data-node-id="271:755"]{height:36px!important}
