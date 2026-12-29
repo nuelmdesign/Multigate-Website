@@ -3651,7 +3651,7 @@ body .vf [class*="bg-[#1362f5"][class*="rounded-["] [class*="size-[6px]"]{displa
 .vf{--e:cubic-bezier(.2,.7,.2,1)}
 .vf .vf-par{translate:var(--dx,0px) calc(var(--py,0px) + var(--dy,0px));transition:translate .5s var(--e)}
 .vf [data-vp]{transition:translate .7s var(--e),filter .7s var(--e);cursor:default}
-.vf [data-vp]:hover{translate:0 -6px;filter:drop-shadow(0 26px 30px rgba(4,20,49,.26))}
+.vf [data-vp]:hover{translate:0 -4px;filter:drop-shadow(0 10px 14px rgba(4,20,49,.10))}
 .vf .vf-li{transition:translate .45s var(--e)}
 .vf .vf-li:hover{translate:6px 0}
 .vf .vf-li img{transition:transform .5s var(--e)}
