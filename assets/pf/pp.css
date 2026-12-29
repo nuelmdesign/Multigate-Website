@@ -82,8 +82,8 @@ body.pp-pg { margin: 0; background: #fff; }
 .pp-prob .vis { position: absolute; left: 477px; top: 100px; width: 450px; height: 500px; }
 .pp-prob .vis > .v { position: absolute; inset: 0; opacity: 0; filter: blur(10px); transition: opacity .55s cubic-bezier(.2,.7,.2,1), filter .55s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
 .pp-prob .vis > .v.on { opacity: 1; filter: blur(0); transition-delay: .12s; }
-.pp-prob .vis .pn { position: absolute; inset: 0; background: #e8f0ff; overflow: hidden; }
-.pp-prob .vis .pn > img { position: absolute; display: block; max-width: none; }
+.pp-prob .vis .pn, .ppm .pn { position: absolute; inset: 0; background: #e8f0ff; overflow: hidden; }
+.pp-prob .vis .pn > img, .ppm .pn > img { position: absolute; display: block; max-width: none; }
 .pp-prob .rt { position: absolute; left: 999px; top: 241px; width: 288px; }
 .pp-prob .rt > div { position: absolute; left: 0; top: 0; width: 288px; display: flex; flex-direction: column; gap: 40px; opacity: 0; filter: blur(6px); transform: translateY(8px); transition: opacity .45s cubic-bezier(.2,.7,.2,1), filter .45s cubic-bezier(.2,.7,.2,1), transform .45s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
 .pp-prob .rt > div.on { opacity: 1; filter: blur(0); transform: none; transition-delay: .18s; }
@@ -231,3 +231,68 @@ body.pp-pg { margin: 0; background: #fff; }
 .pp-ft .cp { position: absolute; left: 80px; top: 930px; font: 400 15px/22px 'Inter', sans-serif; letter-spacing: -.3px; color: #fff; white-space: nowrap; }
 .pp-ft .li { position: absolute; left: 1338px; top: 930px; width: 22px; height: 22px; display: block; }
 .pp-ft .lg2 { position: absolute; left: 80px; top: 976px; width: 920px; font: 400 13.5px/20.3px 'Inter', sans-serif; letter-spacing: -.41px; color: #ffffff8c; }
+
+/* phone: the design is desktop only, so the same pieces stack in one column */
+@media (max-width: 767px) {
+  .pf-sec.pp-s, .pp-pg .pf-sec { height: auto !important; }
+  .pp-pg .pf-in { zoom: 1 !important; width: 100% !important; height: auto !important; margin: 0 !important; }
+  #pp-nav { position: relative; width: 100%; padding: 14px 20px; }
+  #pp-nav .mn, #pp-nav .r .g { display: none; }
+  #pp-nav .r { width: auto; padding-left: 0; }
+  .pp-hc { position: static; padding: 36px 20px 28px; gap: 24px; }
+  .pp-hc .eb { padding: 0; }
+  .pp-hc h1 { width: 100%; font-size: 38px; line-height: 42px; letter-spacing: -1.4px; }
+  .pp-hc .sub { width: 100%; font-size: 16px; }
+  .pp-hp { position: relative; left: auto; top: auto; margin: 0 20px 40px; width: 620px; height: 520px; transform-origin: 0 0; }
+  .pp-hpw { height: 0; }
+  #intro .pf-in > div { position: static !important; width: auto !important; padding: 8px 20px 24px; }
+  #intro .pf-in > div > div:last-child > p { width: auto !important; font-size: 30px !important; }
+  #intro .pf-in > div > div:last-child > p + p { font-size: 16px !important; }
+  .pp-eb p { white-space: normal !important; }
+  #intro .pp-eb p { font-size: 14px !important; line-height: normal !important; }
+  #intro { height: auto !important; }
+  #intro .pf-in { height: auto !important; }
+  .pp-prob, .pp-blk { display: none; }
+  .ppm { padding: 0 20px 24px; display: flex; flex-direction: column; gap: 44px; }
+  .ppm .it { display: flex; flex-direction: column; gap: 20px; }
+  .ppm .qq { font: 400 28px/1.12 'PT Serif', serif; letter-spacing: -1px; color: #232426; }
+  .ppm .vw { position: relative; width: 100%; overflow: visible; }
+  .ppm .vw > .v { position: absolute; left: 0; top: 0; width: 450px; height: 500px; transform-origin: 0 0; opacity: 1 !important; filter: none !important; }
+  .ppm .rr { display: flex; flex-direction: column; gap: 24px; }
+  .ppm .rr .pr { font: 500 16px/22px 'DM Sans', sans-serif; letter-spacing: -.5px; color: #76797f; }
+  .ppm .rr img { width: 100%; height: 1px; display: block; }
+  .ppm .rr .an { display: flex; flex-direction: column; gap: 12px; }
+  .ppm .rr .an > p { font: 500 16px/22px 'DM Sans', sans-serif; letter-spacing: -.5px; color: #000; }
+  .ppm.d { background: #041431; padding: 56px 20px; gap: 0; }
+  .ppm .bh { display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center; margin-bottom: 32px; }
+  .ppm .bh h2 { margin: 0; font: 400 30px/1.2 'PT Serif', serif; letter-spacing: -1.2px; color: #fff; }
+  .ppm .bh p.d { font: 400 15px/24px 'Inter', sans-serif; color: #f8f8f8; }
+  .ppm .rw { border-top: 1px solid #bec1c914; padding: 24px 0; display: flex; gap: 20px; }
+  .ppm .rw:last-child { border-bottom: 1px solid #bec1c914; }
+  .ppm .rw .n { font: 600 13px/18px 'DM Sans', sans-serif; color: #a3a3a3; padding-top: 10px; }
+  .ppm .rw h3 { margin: 0 0 12px; font: 400 28px/34px 'PT Serif', serif; letter-spacing: -1px; color: #fff; }
+  .ppm .rw p { font: 400 15px/21px 'DM Sans', sans-serif; color: #bec1c9; }
+  .pp-fl { padding: 56px 20px; }
+  .pp-fl .t, .pp-fl .bt, .pp-fl .st { position: static; width: auto; }
+  .pp-fl .t { align-items: center; margin-bottom: 24px; } .pp-fl .t h2 { width: auto; font-size: 30px; line-height: 36px; letter-spacing: -1.2px; }
+  .pp-fl .bt { display: flex; width: max-content; margin: 0 auto 40px; }
+  .pp-fl .st > img { width: 100%; margin-bottom: 32px; }
+  .pp-fl .st .g { flex-direction: column; gap: 32px; padding-left: 0; }
+  .pp-fl .it, .pp-fl .it:first-child { width: auto; }
+  #flow { height: auto !important; } #flow .pf-in { height: auto !important; }
+  .pp-ft { padding: 48px 20px 32px; }
+  .pp-ft > * { position: static !important; }
+  .pp-ft .gl, .pp-ft .rule { display: none; }
+  .pp-ft .rb { height: 200px; margin: 24px -20px; width: calc(100% + 40px) !important; position: relative !important; }
+  .pp-ft .big { width: auto; font-size: 52px; line-height: 54px; letter-spacing: -2.4px; }
+  .pp-ft .sb { width: auto; margin: 20px 0; }
+  .pp-ft .bk { display: flex; margin-bottom: 8px; }
+  .pp-ft .lg { margin-top: 24px; }
+  .pp-ft .tg { width: auto; margin: 10px 0 24px; }
+  .pp-ft .fc { width: auto; margin-bottom: 24px; }
+  .pp-ft .cp { margin-top: 20px; } .pp-ft .li { margin: 12px 0; }
+  .pp-ft .lg2 { width: auto; margin-top: 12px; }
+}
+@media (min-width: 768px) { .ppm { display: none; } }
+
+@media (max-width: 767px) { html, body { overflow-x: hidden; } .ppm .vw { overflow: hidden; } }

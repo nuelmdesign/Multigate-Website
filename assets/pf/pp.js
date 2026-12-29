@@ -1,6 +1,8 @@
 /* Pay-ins and Payouts: the two pinned sections. Scroll drives a continuous position f; the active state is round(f). */
 (function () {
   'use strict';
+  var PH = matchMedia('(max-width: 767px)').matches;
+  if (PH) { phone(); return; }
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var secs = [].slice.call(document.querySelectorAll('.pp-ps'));
   var items = secs.map(function (el) {
@@ -61,3 +63,25 @@
   window.addEventListener('load', function () { layout(); kick(); });
   layout(); kick();
 })();
+
+/* Phone: one column. The pinned sections become plain stacked blocks; each visual is scaled to the screen width. */
+function phone() {
+  var W = document.documentElement.clientWidth;
+  var hp = document.querySelector('.pp-hp');
+  if (hp) { var z = (W - 40) / 620; hp.style.transform = 'scale(' + z + ')'; hp.style.margin = '0 20px ' + (520 * z - 520 + 40) + 'px'; }
+  var prob = document.getElementById('pp-prob'), blk = document.getElementById('pp-blk');
+  var qs = prob.querySelectorAll('.q p'), vs = prob.querySelectorAll('.vis > .v'), rs = prob.querySelectorAll('.rt > div');
+  var k = (W - 40) / 450, host = document.createElement('div'); host.className = 'ppm';
+  [].forEach.call(qs, function (q, i) {
+    var it = document.createElement('div'); it.className = 'it';
+    it.innerHTML = '<p class="qq">' + q.innerHTML + '</p><div class="vw" style="height:' + (500 * k) + 'px;padding-left:' + (37 * k) + 'px"></div><div class="rr">' + rs[i].innerHTML + '</div>';
+    var v = vs[i].cloneNode(true); v.className = 'v'; v.style.transform = 'scale(' + (k * 0.92) + ')'; v.style.left = (37 * k) + 'px';
+    it.querySelector('.vw').appendChild(v); host.appendChild(it);
+  });
+  prob.parentNode.insertBefore(host, prob);
+  var d = document.createElement('div'); d.className = 'ppm d';
+  var tb = blk.querySelector('.tb');
+  d.innerHTML = '<div class="bh"><div class="pp-eb w">' + tb.querySelector('.pp-eb').innerHTML + '</div><h2>' + tb.querySelector('h2').innerHTML + '</h2><p class="d">' + tb.querySelector('p.d').innerHTML + '</p></div>' +
+    [].map.call(blk.querySelectorAll('.row'), function (r) { return '<div class="rw"><span class="n">' + r.querySelector('.n').textContent + '</span><div><h3>' + r.querySelector('h3').innerHTML + '</h3><p>' + r.querySelector('.bd p').innerHTML + '</p></div></div>'; }).join('');
+  blk.parentNode.insertBefore(d, blk);
+}
