@@ -296,3 +296,37 @@ body.pp-pg { margin: 0; background: #fff; }
 
 @media (max-width: 767px) { html, body { overflow-x: hidden; } .ppm .vw { overflow: hidden; } }
 @media (max-width: 767px) { #pf-nav, #pf-mega, #pf-mbd, #pf-ind, #pf-bar { display: none !important; } #header, #footer { display: block !important; } #header { padding-top: 60px; } }
+
+/* ---------- life: hover and press states ---------- */
+.pp-hp .main, .pp-hp .bc { transition: box-shadow .45s cubic-bezier(.2,.7,.2,1), transform .45s cubic-bezier(.2,.7,.2,1); will-change: translate; }
+@media (hover: hover) and (pointer: fine) {
+  .pp-hp .main:hover { transform: translateY(-5px); box-shadow: 0 24px 40px -14px #585c5f33; }
+  .pp-hp .bc:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 20px 34px -12px #585c5f38; }
+  .pp-hp .bars b { transition: opacity .3s ease, transform .35s cubic-bezier(.2,.7,.2,1); transform-origin: 50% 100%; }
+  .pp-hp .bars:hover b { opacity: .45; }
+  .pp-hp .bars b:hover { opacity: 1; transform: scaleY(1.035); }
+  .pp-hp .lg > div { transition: transform .3s cubic-bezier(.2,.7,.2,1); cursor: default; }
+  .pp-hp .lg > div:hover { transform: translateX(2px); }
+  .pp-prob .vis .v > div, .pp-prob .vis .v > img { will-change: translate; }
+  .pp-prob .w-seg b { transition: background-color .25s ease, color .25s ease; cursor: pointer; }
+  .pp-prob .w-seg b:not(.on):hover { background: #eef2f9; color: #232426; }
+  .pp-prob .w-flags span { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+  .pp-prob .w-flags span:hover { transform: translateY(-4px) scale(1.12); position: relative; z-index: 2; }
+  .pp-prob .w-pay .lst > div { transition: background-color .25s ease; }
+  .pp-prob .w-pay .lst > div:hover { background: #f6f8fc; }
+  .pp-prob .w-fx .bk { transition: background-color .3s ease, transform .3s cubic-bezier(.2,.7,.2,1); cursor: pointer; }
+  .pp-prob .w-fx .bk:hover { background: #1362f5; transform: translateY(-1px); }
+  .pp-blk .row { transition: opacity .5s ease, background-color .4s ease; }
+  .pp-blk .row:not(.on):hover { opacity: .75; cursor: pointer; }
+  .pp-blk .row .n { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .pp-blk .row:hover .n { transform: translateX(4px); }
+  .pp-blk .row h3 { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+  .pp-blk .row:hover h3 { transform: translateX(6px); }
+  .pp-fl .it { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+  .pp-fl .it > img { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .pp-fl .it:hover > img { transform: translateY(-5px) scale(1.08); }
+  .pp-fl .it h4 { transition: color .3s ease; } .pp-fl .it:hover h4 { color: #8db3ff; }
+  .pp-ft .fc a { display: inline-block; transition: color .2s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
+  .pp-ft .fc a:hover { transform: translateX(4px); }
+}
+.pp-btn:active, .pp-ft .bk:active, #pf-nav a:active { transform: scale(.97); }
