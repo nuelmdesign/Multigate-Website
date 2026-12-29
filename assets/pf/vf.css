@@ -3705,3 +3705,19 @@ body .vf [class*="bg-[#1362f5"][class*="rounded-["] [class*="size-[6px]"]{displa
  .vfm .vf-step>div:last-child{flex:1 1 0!important;min-width:0!important;width:auto!important;height:auto!important}
  .vfm .vf-step>div:last-child [class*="w-["],.vfm .vf-step>div:last-child [class*="w-full"]{width:100%!important;max-width:100%!important;min-width:0}
 }
+/* full-bleed navy band behind the canvas section, and a transparent canvas so it shows */
+.vf [data-node-id="271:709"]{background:transparent!important}
+/* how it works: the same pinned accordion as Pay-ins, on white */
+.pp-lt .tb h2{color:#000}
+.pp-lt .tb p.d{color:#76797f}
+.pp-lt .pp-eb p{color:#9ea0a4d1}
+.pp-lt .row h3{color:#000}
+.pp-lt .row .n{color:#041431}
+.pp-lt .row .bd p{color:#707070}
+.pp-lt .rows>img{width:880px;height:1px}
+.ppm.d.lt{background:#fff}
+.ppm.lt .bh h2{color:#000}.ppm.lt .bh p.d{color:#76797f}
+.ppm.lt .rw{border-top-color:#eff0f2}.ppm.lt .rw:last-child{border-bottom-color:#eff0f2}
+.ppm.lt .rw .n{color:#041431}.ppm.lt .rw h3{color:#000}.ppm.lt .rw p{color:#707070}
+@media (max-width:767px){#vf-c{display:none}}
+.pp-lt .tb{top:70px}.pp-lt .rows{top:300px}

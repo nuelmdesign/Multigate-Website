@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var PH = matchMedia('(max-width: 767px)').matches;
-  if (PH) { phone(); return; }
+  if (PH) { if (document.getElementById('pp-prob')) phone(); return; }
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var secs = [].slice.call(document.querySelectorAll('.pp-ps'));
   var items = secs.map(function (el) {
