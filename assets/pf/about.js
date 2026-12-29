@@ -460,7 +460,7 @@
     if (vl) { rise(eb(P('Our core values', vl)), { y: 16, trigger: vl }); words(P('Five values', vl), { each: 60, trigger: vl }); rise(P('Treasury and trade', vl), { y: 20, delay: 300, trigger: vl }); }
 
     rise(eb(P('Executive Committee', crew)), { y: 16 });
-    words(P('Our Team.', crew), { each: 60 });
+    words(P('Our Executive Committee.', crew), { each: 60 });
     $$('.pf-leads > div', crew).forEach(function (d, i) { rise(d, { y: 46, delay: i * 120, trigger: $('.pf-leads', crew), dur: 1100 }); });
     $$('.pf-grp > div:first-child > p', crew).forEach(function (g) { rise(g, { y: 20, trigger: g }); });
     $$('.pf-people > div', crew).forEach(function (d, i) { rise(d, { y: 24, delay: (i % 4) * 90, trigger: d }); });

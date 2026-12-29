@@ -88,7 +88,7 @@
     '</section>' +
 
         '<section id="ab-team">' +
-    eb('Executive Committee', 'dk') + '<h2 class="ab-h pm-rv" style="--d:70ms">Our Team. The people behind Multigate.</h2>' + '<div class="ab-leads">' + leads.map(function (l, i) { return '<div class="ab-ld pm-rv" style="--d:' + ((i % 2) * 90) + 'ms"><div class="ab-ph"><div class="ab-phz"></div></div><h3>' + l.n + '</h3><p>' + l.r + '</p></div>'; }).join('') + '</div>' +
+    eb('Executive Committee', 'dk') + '<h2 class="ab-h pm-rv" style="--d:70ms">Our Executive Committee.</h2>' + '<div class="ab-leads">' + leads.map(function (l, i) { return '<div class="ab-ld pm-rv" style="--d:' + ((i % 2) * 90) + 'ms"><div class="ab-ph"><div class="ab-phz"></div></div><h3>' + l.n + '</h3><p>' + l.r + '</p></div>'; }).join('') + '</div>' +
     '<div class="ab-hr"></div>' + '<h3 class="ab-gh ab-gh2 pm-rv">Our Board of Directors</h3><p class="ab-gp pm-rv">The directors who guide our strategy and hold the business to account.</p>' + '<div class="ab-leads">' + board.map(function (l, i) { return '<div class="ab-ld pm-rv" style="--d:' + ((i % 2) * 90) + 'ms"><div class="ab-ph"><div class="ab-phz"></div></div><h3>' + l.n + '</h3><p>' + l.r + '</p></div>'; }).join('') + '</div>' +
     '<div class="ab-hr ab-hr2"></div></section>' +
 
