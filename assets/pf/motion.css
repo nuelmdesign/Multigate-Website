@@ -361,3 +361,11 @@ video.pf-vid { position: absolute; object-fit: cover; }
 .pf2 .pf2-row { position: absolute; left: 300px; top: 0; display: flex; gap: 52px; }
 .pf2 .pf2-row .pf2-c { position: relative; left: auto !important; width: auto; flex: none; }
 .pf2 .pf2-row .pf2-c a { white-space: nowrap; }
+
+/* seamless page changes: the old page eases out while the next eases in */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: pf-vt-out .26s cubic-bezier(.4,0,.6,1) both; }
+::view-transition-new(root) { animation: pf-vt-in .5s .04s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes pf-vt-out { to { opacity: 0; } }
+@keyframes pf-vt-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

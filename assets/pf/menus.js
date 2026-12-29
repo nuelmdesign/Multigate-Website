@@ -1,6 +1,6 @@
 /* One list of links for the footer, matching the navigation menu item for item. */
 window.PF_FOOT = [
-  ['Solutions', [['Treasury and Trade OS', 'treasury.html'], ['Vendor financing', '#'], ['Payments and payouts', 'paymentsandpayouts.html']]],
+  ['Solutions', [['Treasury and Trade OS', 'treasury.html'], ['Vendor financing', 'vendorfinancing.html'], ['Pay in and payouts', 'paymentsandpayouts.html']]],
   ['Use cases', [['Corporates', '#'], ['Financiers', '#'], ['Banks', '#'], ['Financial institutions', '#']]],
   ['Network', [['Network', 'network.html']]],
   ['Company', [['About us', 'about.html'], ['Careers', 'careers.html'], ['Leadership', 'about.html#crew'], ['Licences and Regulations', 'licences.html']]],

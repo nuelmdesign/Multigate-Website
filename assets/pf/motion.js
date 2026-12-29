@@ -1036,7 +1036,7 @@
   };
   var MENUS = [
     { name: 'Solutions', secs: [
-      { l: 'Solutions', i: [['Treasury and Trade OS', 'See, collect, convert and pay from one place', 'chart', 'treasury.html'], ['Vendor financing', 'Get vendors paid early', 'coin'], ['Payments and payouts', 'Collect and pay out locally through one API', 'acct', 'paymentsandpayouts.html']] }] },
+      { l: 'Solutions', i: [['Treasury and Trade OS', 'See, collect, convert and pay from one place', 'chart', 'treasury.html'], ['Vendor financing', 'Get vendors paid early', 'coin', 'vendorfinancing.html'], ['Pay in and payouts', 'Collect and pay out locally through one API', 'acct', 'paymentsandpayouts.html']] }] },
     { name: 'Use cases', secs: [
       { l: 'Use cases', i: [['Corporates', '', 'brief'], ['Financiers', '', 'coin'], ['Banks', '', 'bank'], ['Financial institutions', '', 'users']] }] },
     { name: 'Network', link: 'network.html', secs: [] },
