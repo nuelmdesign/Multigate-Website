@@ -101,7 +101,7 @@
 
   /* real photo boxes (cut-out portrait over its glow), scaled to the card width */
   var phz = $$('.ab-phz', top);
-  leads.concat(board).forEach(function (l, i) { phz[i].appendChild(l.box.cloneNode(true)); });
+  leads.concat(board).forEach(function (l, i) { var cl = l.box.cloneNode(true); cl.style.zoom = ''; cl.style.width = '293.491px'; phz[i].appendChild(cl); });
   function fitPhotos() {
     $$('.ab-ph', top).forEach(function (ph) { var k = ph.clientWidth / 293.491; ph.firstElementChild.style.transform = 'scale(' + k + ')'; });
   }
