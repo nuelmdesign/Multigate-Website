@@ -13,7 +13,7 @@ window.PF_href = function (label) {
 };
 /* desktop footer columns, six across */
 window.PF_footCols = function () {
-  return window.PF_FOOT.map(function (g, i) {
-    return '<div class="pf-fc pf2-c" style="left:' + (300 + i * 166) + 'px"><div class="pf2-g"><h5>' + g[0] + '</h5>' + g[1].map(function (l) { return '<a href="' + l[1] + '">' + l[0] + '</a>'; }).join('') + '</div></div>';
-  }).join('');
+  return '<div class="pf2-row">' + window.PF_FOOT.map(function (g) {
+    return '<div class="pf-fc pf2-c"><div class="pf2-g"><h5>' + g[0] + '</h5>' + g[1].map(function (l) { return '<a href="' + l[1] + '">' + l[0] + '</a>'; }).join('') + '</div></div>';
+  }).join('') + '</div>';
 };

@@ -330,3 +330,7 @@ body.pp-pg { margin: 0; background: #fff; }
   .pp-ft .fc a:hover { transform: translateX(4px); }
 }
 .pp-btn:active, .pp-ft .bk:active, #pf-nav a:active { transform: scale(.97); }
+
+.pp-ft .fr { position: absolute; left: 380px; top: 648px; display: flex; gap: 52px; }
+.pp-ft .fr .fc { position: relative; top: auto; width: auto; flex: none; }
+.pp-ft .fr .fc a { white-space: nowrap; }

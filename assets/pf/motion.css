@@ -356,3 +356,8 @@ video.pf-vid { position: absolute; object-fit: cover; }
 /* mega menu v5: text-only items (no icon tiles) */
 .pfm-ico { display: none !important; }
 .pfm-it { gap: 0; padding: 10px 12px; }
+
+/* footer columns flow with an even gap instead of fixed positions */
+.pf2 .pf2-row { position: absolute; left: 300px; top: 0; display: flex; gap: 52px; }
+.pf2 .pf2-row .pf2-c { position: relative; left: auto !important; width: auto; flex: none; }
+.pf2 .pf2-row .pf2-c a { white-space: nowrap; }
