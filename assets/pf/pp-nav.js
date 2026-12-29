@@ -58,7 +58,7 @@
       if (m.name === 'Product') secs = [{ l: 'Platform', i: [].concat.apply([], m.secs.map(function (s) { return s.i; })) }];
       var cols = secs.map(function (sec) {
         return '<div class="pfm-sec' + (sec.i.length > 5 ? ' two' : '') + '"><div class="pfm-l">' + sec.l + '</div><div class="pfm-items">' + sec.i.map(function (it) {
-          return '<a href="' + (it[3] || '#') + '" class="pfm-it"><span class="pfm-ico"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + (IC[it[2]] || IC.doc) + '</svg></span><span class="pfm-tx"><b>' + it[0] + '</b><i>' + it[1] + '</i></span></a>';
+          return '<a href="' + (it[3] || '#') + '" class="pfm-it"><span class="pfm-ico"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + (IC[it[2]] || IC.doc) + '</svg></span><span class="pfm-tx"><b>' + it[0] + '</b></span></a>';
         }).join('') + '</div></div>';
       }).join('');
       var f = m.feat;

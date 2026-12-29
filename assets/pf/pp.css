@@ -221,7 +221,7 @@ body.pp-pg { margin: 0; background: #fff; }
 .pp-ft .bk:hover img { transform: translateX(3px); }
 .pp-ft .lg { position: absolute; left: 80px; top: 650px; width: 129px; height: 20px; object-fit: cover; display: block; }
 .pp-ft .tg { position: absolute; left: 80px; top: 690px; width: 260px; font: 400 16px/22.4px 'DM Sans', sans-serif; letter-spacing: -.24px; color: #ffffff99; }
-.pp-ft .fc { position: absolute; top: 648px; width: 160px; display: flex; flex-direction: column; gap: 10px; }
+.pp-ft .fc { position: absolute; top: 648px; width: 150px; display: flex; flex-direction: column; gap: 10px; }
 .pp-ft .fc .h { font: 500 14px/20px 'Inter', sans-serif; letter-spacing: -.14px; color: #fffffff2; }
 .pp-ft .fc i { height: 5px; width: 1px; display: block; }
 .pp-ft .fc a { font: 400 14px/19px 'Inter', sans-serif; letter-spacing: -.14px; color: #ffffff9e; text-decoration: none; transition: color .2s ease; }

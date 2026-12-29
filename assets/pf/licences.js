@@ -157,11 +157,7 @@
       '<div class="pf2-top">' +
         '<div class="pf2-logo"><img class="pf-wm" src="assets/pf/logo-white.png" alt="Multigate"></div>' +
         '<p class="pf2-tag">The trusted network powering African treasury and trade.</p>' +
-        '<div class="pf-fc pf2-c" style="left:480px">' + grp('Platform', ['Multigate system', 'Payables Financing', 'For banks']) + '</div>' +
-        '<div class="pf-fc pf2-c" style="left:660px">' + grp('Network', ['Coverage', 'Financiers', 'For payment companies and platforms', 'Developers']) + '</div>' +
-        '<div class="pf-fc pf2-c" style="left:840px">' + grp('Trust', ['Licences', 'Certifications', 'Swift']) + '</div>' +
-        '<div class="pf-fc pf2-c" style="left:1020px">' + grp('Company', ['About', 'Leadership', 'Insights', 'Careers']) + '</div>' +
-        '<div class="pf-fc pf2-c" style="left:1200px">' + grp('Get started', ['Book a Review', 'Sign In']) + '</div>' +
+        window.PF_footCols() +
       '</div>' +
       '<div class="pf-frule"></div>' +
       '<div class="pf2-bot"><span>© 2026 Multigate Holdings Ltd</span><div class="pf-fsoc"><a href="#" aria-label="LinkedIn">' + li + '</a></div></div>' +
@@ -292,7 +288,7 @@
       if (m.name === 'Product') secs = [{ l: 'Platform', i: [].concat.apply([], m.secs.map(function (s) { return s.i; })) }];
       var cols = secs.map(function (sec) {
         return '<div class="pfm-sec' + (sec.i.length > 5 ? ' two' : '') + '"><div class="pfm-l">' + sec.l + '</div><div class="pfm-items">' + sec.i.map(function (it) {
-          return '<a href="' + (it[3] || '#') + '" class="pfm-it"><span class="pfm-ico"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + (IC[it[2]] || IC.doc) + '</svg></span><span class="pfm-tx"><b>' + it[0] + '</b><i>' + it[1] + '</i></span></a>';
+          return '<a href="' + (it[3] || '#') + '" class="pfm-it"><span class="pfm-ico"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + (IC[it[2]] || IC.doc) + '</svg></span><span class="pfm-tx"><b>' + it[0] + '</b></span></a>';
         }).join('') + '</div></div>';
       }).join('');
       var f = m.feat;
