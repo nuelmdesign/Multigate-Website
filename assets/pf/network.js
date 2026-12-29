@@ -474,3 +474,12 @@
   setTimeout(function () { layout(); update(); }, 80); setTimeout(layout, 600); update();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); update(); });
 })();
+
+/* the switches in the invoice list and the financing card really switch */
+(function () {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.nw-sw'); if (!b) return;
+    var on = !b.classList.contains('on'); b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on));
+    var li = b.closest('.nw-li'); if (li) li.style.opacity = '';
+  });
+})();
