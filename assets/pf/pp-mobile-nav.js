@@ -1,0 +1,52 @@
+/* Multigate Pay-ins and Payouts page: phone layout (under 768px). Nav sheet and footer are shared with the landing page.
+   On wider screens this script does nothing. Crossing the breakpoint reloads the page. */
+(function () {
+  'use strict';
+  var mq = matchMedia('(max-width: 767px)'), was = mq.matches;
+  if (mq.addEventListener) mq.addEventListener('change', function () { if (mq.matches !== was) location.reload(); });
+  if (!was) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LOGO = 'assets/pf/header-77157.svg', GLOBE = 'assets/pf/header-ac54a.svg', CURVE = 'assets/pf/header-5d2ec.svg';
+  var CHEV = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l5 5 5-5"/></svg>';
+  var PLUS = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg>';
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var book = function () { if (window.__pfBook) window.__pfBook(); };
+  var el = function (tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+
+  /* ---------- nav + menu sheet ---------- */
+  var nav = el('header', 'pm', '<a class="pm-logo" href="#"><img class="pm-wm" src="assets/pf/logo-navy.png" alt="Multigate"></a><div class="pm-right"><button class="pm-bookbtn" type="button">Book a Review</button><button class="pm-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="pm-sheet"><i></i><i></i></button></div>');
+  nav.id = 'pm-nav';
+  var sheet = el('div', 'pm'); sheet.id = 'pm-sheet';
+  var menus = window.PF_MENUS || [];
+  sheet.innerHTML = menus.map(function (m) {
+    if (m.link) return '<div class="pm-acc"><a class="pm-lone" href="' + m.link + '">' + m.name + '</a></div>';
+    return '<div class="pm-acc"><button type="button" aria-expanded="false"><span>' + m.name + '</span>' + CHEV + '</button><div class="pm-pan"><div><div class="pm-pan-in">' +
+      m.secs.map(function (s) { return '<div class="pm-sl">' + s.l + '</div>' + s.i.map(function (it) { return '<a class="pm-link" href="' + (it[3] || '#') + '"><b>' + it[0] + '</b><i>' + it[1] + '</i></a>'; }).join(''); }).join('') + '</div></div></div></div>';
+  }).join('') + '<div class="pm-cta"><button class="a" type="button">Sign In</button><button class="b pm-bookbtn2" type="button">Book a Review</button></div>';
+  document.body.appendChild(nav); document.body.appendChild(sheet);
+  var burger = nav.querySelector('.pm-burger');
+  function setSheet(open) {
+    burger.setAttribute('aria-expanded', String(open)); sheet.classList.toggle('open', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) nav.classList.remove('hide');
+  }
+  burger.addEventListener('click', function () { setSheet(!sheet.classList.contains('open')); });
+  $$('.pm-acc > button', sheet).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var acc = b.parentNode, willOpen = !acc.classList.contains('open');
+      $$('.pm-acc', sheet).forEach(function (a) { a.classList.remove('open'); a.firstChild.setAttribute('aria-expanded', 'false'); });
+      if (willOpen) { acc.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+  $$('.pm-link', sheet).forEach(function (a) { a.addEventListener('click', function (e) { if (a.getAttribute('href') === '#') e.preventDefault(); setSheet(false); }); });
+  nav.querySelector('.pm-bookbtn').addEventListener('click', book);
+  sheet.querySelector('.pm-bookbtn2').addEventListener('click', function () { setSheet(false); book(); });
+  var lastY = 0;
+  addEventListener('scroll', function () {
+    var y = scrollY, d = y - lastY; lastY = y;
+    if (sheet.classList.contains('open')) return;
+    if (y > 120 && d > 6) nav.classList.add('hide'); else if (d < -6 || y <= 120) nav.classList.remove('hide');
+  }, { passive: true });
+
+
+})();

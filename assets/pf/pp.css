@@ -296,3 +296,4 @@ body.pp-pg { margin: 0; background: #fff; }
 @media (min-width: 768px) { .ppm { display: none; } }
 
 @media (max-width: 767px) { html, body { overflow-x: hidden; } .ppm .vw { overflow: hidden; } }
+@media (max-width: 767px) { #pf-nav, #pf-mega, #pf-mbd, #pf-ind, #pf-bar { display: none !important; } #header, #footer { display: block !important; } #header { padding-top: 60px; } }
