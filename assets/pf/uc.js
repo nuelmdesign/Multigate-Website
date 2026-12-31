@@ -95,18 +95,18 @@
   function onView(el, fn) { if (!el) return; el._go = fn; io.observe(el); }
 
   /* hero on load */
-  var hc = $('.pp-hc'), hp = $('.pp-hp');
-  if (hc && hp) {
-    var eb = $('.eb', hc), h1 = $('h1', hc), dn = $('.down', hc), cards = $$('.uh', hp);
-    hide([eb, dn]); words(h1); cards.forEach(function (c) { c.style.opacity = '0'; });
+  var hc = $('.pp-hc'), hp = $('.pp-hp'), ph = $('.uc-ph');
+  if (hc) {
+    var eb = $('.eb', hc), h1 = $('h1', hc), cards = hp ? $$('.uh', hp) : [], pimg = ph ? $('img', ph) : null, art = $('.uc-hbg .art');
+    hide([eb]); words(h1); cards.forEach(function (c) { c.style.opacity = '0'; });
     requestAnimationFrame(function () {
-      up(eb, { y: 10, duration: 700 }); rise(h1, { delay: 120, each: 70, dur: 1100 }); up(dn, { delay: 700, duration: 800 });
-      anim(hp, [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)' }], { duration: 1100, delay: 150 });
-      cards.forEach(function (c, i) { anim(c, [{ opacity: 0, transform: 'translateY(26px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 950, delay: 550 + i * 170 }); });
-      $$('.bar i', hp).forEach(function (b, i) { var w = b.style.width; anim(b, [{ width: '0%' }, { width: w }], { duration: 1200, delay: 900 + i * 120 }); });
+      up(eb, { y: 10, duration: 700 }); rise(h1, { delay: 120, each: 70, dur: 1100 });
+      if (art) anim(art, [{ opacity: 0, transform: 'translateY(-16px)' }, { opacity: 1, transform: 'none' }], { duration: 1600, delay: 100 });
+      if (ph) anim(ph, [{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)' }], { duration: 1200, delay: 250 });
+      if (pimg) anim(pimg, [{ transform: 'scale(1.08)' }, { transform: 'none' }], { duration: 1800, delay: 250 });
+      cards.forEach(function (c, i) { anim(c, [{ opacity: 0, transform: 'translateY(26px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 950, delay: 900 + i * 170 }); });
     });
-    /* pointer depth on the tile */
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    if (hp && matchMedia('(hover: hover) and (pointer: fine)').matches) {
       hp.addEventListener('pointermove', function (e) {
         var r = hp.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
         cards.forEach(function (c, i) { c.style.translate = (x * (i ? -14 : 8)) + 'px ' + (y * (i ? -12 : 7)) + 'px'; });
