@@ -264,7 +264,7 @@
     { name: 'Solutions', secs: [
       { l: 'Solutions', i: [['Treasury and Trade OS', 'See, collect, convert and pay from one place', 'chart', 'treasury.html'], ['Vendor financing', 'Get vendors paid early', 'coin', 'vendorfinancing.html'], ['Pay in and payouts', 'Collect and pay out locally through one API', 'acct', 'paymentsandpayouts.html']] }] },
     { name: 'Use cases', secs: [
-      { l: 'Use cases', i: [['Corporates', '', 'brief', 'corporates.html'], ['Financiers', '', 'coin'], ['Banks', '', 'bank', 'banks.html'], ['Fintechs', '', 'users', 'fintechs.html']] }] },
+      { l: 'Use cases', i: [['Corporates', '', 'brief', 'corporates.html'], ['Financiers', '', 'coin', 'financiers.html'], ['Banks', '', 'bank', 'banks.html'], ['Fintechs', '', 'users', 'fintechs.html']] }] },
     { name: 'Network', link: 'network.html', secs: [] },
     { name: 'Company', secs: [
       { l: 'Company', i: [['About us', 'Who we are and why we exist', 'users', 'about.html'], ['Careers', 'Join the team', 'brief', 'careers.html'], ['Leadership', 'The people building the network', 'users', 'about.html#crew'], ['Licences and Regulations', 'Licences, certifications, security', 'shield', 'licences.html']] }] },

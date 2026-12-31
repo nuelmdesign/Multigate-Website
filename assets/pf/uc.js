@@ -33,6 +33,13 @@
       ap.dataset.done = '1'; dot.className = 'd'; ap.textContent = 'Approved'; ap.className = 'chip';
     });
   }
+  $$('[data-uc="fund"]').forEach(function (c) {
+    c.addEventListener('click', function () {
+      var on = c.dataset.on === '1'; c.dataset.on = on ? '' : '1';
+      c.textContent = on ? 'Fund' : 'Funded'; c.className = on ? 'chip b' : 'chip';
+      if (!reduce) c.animate([{ transform: 'scale(.88)' }, { transform: 'none' }], { duration: 380, easing: EASE });
+    });
+  });
   var cs = $('[data-uc="curs"]'), rs = $('[data-uc="rl"]');
   if (cs && rs) {
     var cur = $('[data-uc="cur"]'), rail = $('[data-uc="rail"]'), ok = $('#uc-ok'), fx = $('#uc-fx');
