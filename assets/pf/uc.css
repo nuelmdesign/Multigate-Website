@@ -104,3 +104,20 @@
  .uc .pp-hp{margin:0 20px 40px}
  .uc .down{margin-top:4px}
 }
+
+/* wider than the 1440 canvas: the hero background and photo run edge to edge, the 1440 artwork stays centred */
+@media (min-width:1441px){
+ #header.uc-header,.uc-header{overflow:hidden}
+ .uc-hbg{left:calc(50% - 50vw);width:100vw;background:radial-gradient(ellipse 1000px 420px at calc(50% - 300px) 0,rgba(168,198,250,.42),rgba(168,198,250,0) 100%),linear-gradient(180deg,#f5f7fa,#fff 85%)}
+ .uc-hbg .art{margin-left:calc(50vw - 720px)}
+ .uc-ph{left:calc(50% - 50vw);width:100vw}
+ .uc-ph>img{position:absolute;left:calc(50% - 720px);top:0}
+ .uc-ph::before,.uc-ph::after{content:"";position:absolute;top:0;bottom:0;width:calc(50% - 719px);background-image:var(--ph);background-size:10000% 100%;background-repeat:no-repeat;filter:blur(14px);transform:scaleY(1.04)}
+ .uc-ph::before{left:0;background-position:0 0}
+ .uc-ph::after{right:0;background-position:100% 0}
+ .uc-ph.fin::before,.uc-ph.fin::after{filter:none;transform:none;background:#041431;background-image:none;-webkit-mask-image:var(--ph);mask-image:var(--ph);-webkit-mask-size:10000% 100%;mask-size:10000% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+ .uc-ph.fin::before{-webkit-mask-position:0 0;mask-position:0 0}
+ .uc-ph.fin::after{-webkit-mask-position:100% 0;mask-position:100% 0}
+ .uc-ph.fin .mk{left:calc(50% - 720px);right:auto;width:1440px}
+ .uc-ph.fin .pp-hp{left:calc(50% - 310px)}
+}
