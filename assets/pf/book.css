@@ -55,3 +55,5 @@
  .bk-fm .imp{margin-top:4px}.bk-fm .ft{margin-top:20px}
  .bk-bg .g1,.bk-bg .g2{width:700px;height:700px}
 }
+
+@media (min-width:1441px){.bk-bg{left:calc(50% - 50vw);right:auto;width:100vw}.bk-header{overflow:hidden}.bk-bg .g1{left:calc(50% - 1080px)}.bk-bg .g2{left:calc(50% - 72px)}.bk-bg .g3{left:calc(50% - 720px)}.bk-bg .sh{left:calc(50% - 432px)}}
