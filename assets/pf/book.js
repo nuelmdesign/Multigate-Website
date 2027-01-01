@@ -6,9 +6,11 @@
   if (/book-a-review/.test(location.pathname)) return;
   function label(n) { var r = n.querySelector('.rl-a'); return ((r || n).textContent || '').replace(/\s+/g, ' '); }
   function match(el) {
-    var t = el.closest && el.closest('a,button');
-    if (!t) return null;
-    return RE.test(label(t)) ? t : null;
+    /* the button may be a link, a button or a styled div: walk up until the label matches */
+    for (var n = el, i = 0; n && n !== document.body && i < 8; n = n.parentElement, i++) {
+      if (n.nodeType === 1 && RE.test(label(n))) return n;
+    }
+    return null;
   }
   window.addEventListener('click', function (e) {
     var t = match(e.target);
