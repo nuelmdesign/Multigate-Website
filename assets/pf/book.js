@@ -10,10 +10,10 @@
     if (!t) return null;
     return RE.test(label(t)) ? t : null;
   }
-  document.addEventListener('click', function (e) {
+  window.addEventListener('click', function (e) {
     var t = match(e.target);
     if (!t) return;
-    e.preventDefault();
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); /* the old pop-up form must not open */
     location.href = URL;
   }, true);
   /* real hrefs too, so middle-click and long-press work */
