@@ -8,7 +8,7 @@
 .bk-bg .sh{left:288px;top:351px;width:930px;height:654px;background:radial-gradient(closest-side,rgba(4,20,49,.85),rgba(4,20,49,0))}
 .bk-l{position:absolute;left:100px;top:172px;width:520px;display:flex;flex-direction:column;gap:48px}
 .bk-l h1{margin:0;font:400 54px/54px 'PT Serif',serif;letter-spacing:-2px;color:#fff}
-.bk-l .lead{margin:-20px 0 0;width:509px;font:500 20px/24px 'DM Sans',sans-serif;letter-spacing:-.5px;color:#edf2f8}
+.bk-l .lead{margin:-20px 0 0;width:509px;font:500 16px/22px 'DM Sans',sans-serif;letter-spacing:-.5px;color:#edf2f8}
 .bk-l>div:first-child,.bk-l h1+.lead{margin-bottom:0}
 .bk-l .nx{display:flex;flex-direction:column;gap:18px}
 .bk-l .nx h2{margin:0;font:500 18px/28px 'DM Sans',sans-serif;letter-spacing:-.3px;color:#fff}
@@ -49,7 +49,7 @@
  .bk-pg #header .pf-in,.bk-pg #header{height:auto!important}
  .bk-l{position:relative;left:auto;top:auto;width:auto;padding:40px 20px 28px;gap:32px}
  .bk-l h1{font-size:38px;line-height:42px;letter-spacing:-1.4px}
- .bk-l .lead{width:auto;font-size:18px;line-height:24px}
+ .bk-l .lead{width:auto;font-size:16px;line-height:22px}
  .bk-card{position:relative;left:auto;top:auto;width:auto;height:auto;margin:0 20px 40px;padding:24px 20px}
  .bk-fm .r{grid-template-columns:1fr;gap:16px}
  .bk-fm .imp{margin-top:4px}.bk-fm .ft{margin-top:20px}
